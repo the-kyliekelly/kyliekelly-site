@@ -1,0 +1,363 @@
+---
+// kyliekelly.com/coursequestions
+// Drop this file into the site at src/pages/coursequestions.astro
+// To add a video: paste its embed address into `video` below.
+//   Loom:    https://www.loom.com/embed/VIDEO_ID
+//   YouTube: https://www.youtube-nocookie.com/embed/VIDEO_ID
+//   Vimeo:   https://player.vimeo.com/video/VIDEO_ID?h=CODE
+// Leave `video` as '' and the question shows the written answer only.
+// The pre-sale switches itself off at `presaleEnds`, even on a page built days earlier: the countdown goes, the price
+// lines change to $997, the buttons say "Join now" and any question marked `presaleOnly` disappears.
+import { Image } from 'astro:assets';
+import Layout from '../layouts/Layout.astro';
+import heroPhoto from '../assets/kylie-headshot-sitting.jpg';
+
+const presaleEnds = '2026-12-01T04:59:00Z'; // 11:59pm ET, Monday 30 November (the same moment the checkout page counts down to)
+const presale = Date.now() < Date.parse(presaleEnds); // true if the pre-sale is still on when the site is built
+
+const checkout =
+  'https://system.kyliekelly.com/join?utm_source=website&utm_medium=page&utm_campaign=mmes-close&utm_content=course-questions';
+
+// What changes when the pre-sale ends.
+const price = {
+  before: "$297 (or 3 payments of $99) until 11:59pm ET on Monday 30 November. From 1 December it's $997.",
+  after: 'The price is $997.',
+};
+const join = { before: 'Join + get your Money Map →', after: 'Join now →' };
+const priceLine = presale ? price.before : price.after;
+const joinLabel = presale ? join.before : join.after;
+
+const questions = [
+  {
+    id: 'no-list',
+    q: "I don't have a list yet (or it's tiny).",
+    video: 'https://player.vimeo.com/video/1250765653?h=d64e257433',
+    a: [
+      "You do not need 1,000 subscribers to make your first sale. You don't even need 500!",
+      'The course starts right at the beginning, and the quiz points you to your first step.',
+    ],
+  },
+  {
+    id: 'never-worked',
+    q: "I've built a list before, and it's never worked.",
+    video: 'https://player.vimeo.com/video/1250765652?h=f2e1f99c7b',
+    a: [
+      "Then I'd send you straight to the selling part: hand-raiser emails (the ones that start a conversation), and how to turn a reply into a sale, step by step.",
+      "I sell to my list every single week, and I'll show you how to do it without it feeling icky (yes, it's possible!!)",
+    ],
+  },
+  {
+    id: 'off-the-cuff',
+    q: "I write best off the cuff. Structure isn't for me.",
+    video: 'https://player.vimeo.com/video/1250765654?h=3453a00ec7',
+    a: [
+      "Keep writing off the cuff! The structure is just knowing which of the four types of email you're sending each week, so the story you're telling leads somewhere.",
+      "And I'll show you how I draft a week of emails in one sitting with voice notes and AI, and still sound like me.",
+    ],
+  },
+  {
+    id: 'no-time',
+    q: "I don't have time for another course.",
+    video: 'https://player.vimeo.com/video/1250765651?h=956b4112f3',
+    a: [
+      "You don't have to go start to finish. The quiz sends you to the part that fits, and you can jump in anywhere.",
+      'The first weekend you open it, you can have your Start Here email live and your first weekly newsletter written and scheduled.',
+    ],
+  },
+  {
+    id: 'email-platform',
+    q: 'Which email service provider do I need?',
+    video: 'https://player.vimeo.com/video/1250765921?h=5a3693e247',
+    a: [
+      "Any of them! Flodesk, Kit, MailerLite... everything in the system works with whatever you're on, so you don't need to change platforms unless you want to.",
+      "I use Flodesk, so that's what you'll see in the screen recordings, but the strategy is exactly the same wherever your list lives.",
+    ],
+  },
+  {
+    id: 'after-you-pay',
+    presaleOnly: true,
+    q: 'When does it open, and what happens after I pay?',
+    video: 'https://player.vimeo.com/video/1250765821?h=b78c2e00cd',
+    a: [
+      "It all opens at once on 1 December. I'll email you that morning (Eastern time) with your access link, plus the link to your 2027 Email Money Map.",
+      "It's hosted in Teachery, and you've got access for as long as you want it, including any updates I add.",
+    ],
+  },
+  {
+    id: 'stuck',
+    q: 'What if I get stuck?',
+    video: 'https://player.vimeo.com/video/1250765899?h=ff7d8ae387',
+    a: [
+      "This is a self-study system, so there isn't support built in. What you do get is my shelf of short answers (three to five minutes each), and I'll keep adding to it. If yours isn't there, there's a button to ask it, and I'll record an answer.",
+      "If you'd like direct access to me, my coaching group is offered at checkout, for the lowest price I ever offer it.",
+    ],
+  },
+  {
+    id: 'social-media',
+    q: 'Do I still need social media?',
+    video: 'https://player.vimeo.com/video/1250765822?h=12a29105dd',
+    a: [
+      "You don't need it. But if you love Instagram, of course you can keep it! Point it at your email list, and let your emails do the selling.",
+      "I'm not anti-social, I'm just anti social-ONLY. So let's build your email list at the same time, on land you actually own.",
+    ],
+  },
+  {
+    id: 'price',
+    presaleOnly: true,
+    q: '$297 is a lot right now.',
+    video: 'https://player.vimeo.com/video/1250765805?h=8033c40ce6',
+    a: [
+      'You can do 3 payments of $99, and you still get the Money Map.',
+      "From 1 December it's $997.",
+    ],
+  },
+  {
+    id: 'money-map',
+    presaleOnly: true,
+    q: 'What is the 2027 Email Money Map?',
+    video: 'https://player.vimeo.com/video/1250765818?h=5dc28cbae1',
+    a: [
+      'It\'s my brand new tool, free when you join by Monday night. Pop in where your list is today and what you sell, and it plans out your first 13 weeks of next year: what to send, what to offer and one way to grow your list, every single week.',
+    ],
+  },
+];
+
+// The speech bubbles around my photo. Each one jumps to its answer.
+const bubbles = [
+  { id: 'social-media', look: '-left-2 top-4 bg-white text-black sm:-left-10', delay: '0s' },
+  { id: 'stuck', look: '-right-2 top-[69%] bg-black text-white sm:-right-6', delay: '-1.7s' },
+  { id: 'no-time', look: '-left-2 bottom-4 bg-pink-deep text-white sm:-left-12', delay: '-3.4s' },
+].map((b) => ({ ...b, q: questions.find((item) => item.id === b.id)!.q }));
+
+const shown = questions.filter((item) => presale || !item.presaleOnly);
+
+const units = [
+  { key: 'days', name: 'Days' },
+  { key: 'hours', name: 'Hours' },
+  { key: 'minutes', name: 'Mins' },
+  { key: 'seconds', name: 'Secs' },
+];
+---
+<Layout
+  title="Course questions | The Money-Making Email System | Kylie Kelly"
+  description="Quick answers (and short videos) to the questions I get asked most about The Money-Making Email System."
+>
+  <!-- ABOVE THE FOLD -->
+  <section class="relative overflow-hidden bg-offwhite px-6 py-10 lg:py-12">
+    <div class="pointer-events-none absolute -right-40 top-1/2 h-[38rem] w-[38rem] -translate-y-1/2 rounded-full bg-pink/20 blur-[110px]" aria-hidden="true"></div>
+    <div class="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:gap-20">
+      <div class="text-center lg:text-left">
+        <p class="mb-4 text-xs font-semibold uppercase tracking-[0.25em] text-pink-deep">The Money-Making Email System</p>
+        <h1 class="mb-4 text-[clamp(2.6rem,6.2vw,4.5rem)] font-bold leading-[1.05] text-balance">
+          Your questions, <span class="italic text-pink">answered.</span>
+        </h1>
+        <p class="mx-auto mb-7 max-w-xl text-lg leading-relaxed lg:mx-0">
+          These are the questions I get asked ALL the time, so I recorded a quick answer to each one.
+        </p>
+
+        {presale && (
+          <div class="mb-6" data-countdown={presaleEnds} data-presale-only hidden>
+            <p class="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">Pre-sale price ends in</p>
+            <div class="flex justify-center gap-2 sm:gap-3 lg:justify-start" aria-hidden="true">
+              {units.map((u) => (
+                <div class="text-center">
+                  <div class="fc" data-unit={u.key}>
+                    <span class="fc-half fc-top"><b>00</b></span>
+                    <span class="fc-half fc-bottom"><b>00</b></span>
+                    <span class="fc-half fc-fall"><b>00</b></span>
+                    <span class="fc-half fc-land"><b>00</b></span>
+                  </div>
+                  <span class="mt-2 block text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">{u.name}</span>
+                </div>
+              ))}
+            </div>
+            <p class="sr-only" data-spoken></p>
+          </div>
+        )}
+
+        <p class="mx-auto mb-6 max-w-xl lg:mx-0" data-after={price.after}>{priceLine}</p>
+        <a href={checkout} class="btn-pink" data-after={join.after}>{joinLabel}</a>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-sm lg:max-w-md">
+        <Image
+          src={heroPhoto}
+          alt="Kylie Kelly smiling, sitting in an armchair in a lilac top"
+          widths={[480, 640, 900]}
+          sizes="(min-width: 1024px) 28rem, (min-width: 640px) 24rem, 85vw"
+          loading="eager"
+          fetchpriority="high"
+          class="block aspect-[900/1022] h-auto w-full rotate-2 object-cover object-[50%_40%] rounded-[2rem] border-8 border-white shadow-[0_28px_60px_-12px_rgba(0,0,0,0.35)]"
+        />
+        {bubbles.map((b) => (
+          <a href={`#${b.id}`} class={`bubble absolute max-w-[72%] rounded-2xl px-4 py-2.5 text-sm font-semibold leading-snug shadow-[0_12px_28px_-8px_rgba(0,0,0,0.35)] ${b.look}`} style={`animation-delay:${b.delay}`}>
+            {b.q}
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-6xl px-6 py-16">
+    <nav aria-label="Jump to a question" class="mb-12">
+      <ul class="flex flex-wrap justify-center gap-2.5">
+        {shown.map((item) => (
+          <li data-presale-only={item.presaleOnly}><a href={`#${item.id}`} class="block rounded-full border border-black/20 px-4 py-2 text-sm leading-snug transition-colors hover:border-pink hover:text-pink-deep">{item.q}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="q-grid grid gap-6 md:grid-cols-2 lg:gap-8">
+      {shown.map((item) => (
+        <article id={item.id} data-presale-only={item.presaleOnly} class="flex scroll-mt-6 flex-col rounded-3xl bg-offwhite p-4 pb-6 sm:p-5 sm:pb-7">
+          {item.video && (
+            <div class="relative mb-5 w-full overflow-hidden rounded-2xl bg-black" style="padding-top:56.25%;">
+              <iframe
+                src={item.video}
+                title={item.q}
+                class="absolute inset-0 h-full w-full"
+                loading="lazy"
+                allow="autoplay; fullscreen; picture-in-picture; clipboard-write; encrypted-media; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+              ></iframe>
+            </div>
+          )}
+          <div class="flex flex-1 flex-col px-1 sm:px-2">
+            <h2 class="mb-3 text-xl font-bold leading-snug text-balance sm:text-2xl">"{item.q}"</h2>
+            {item.a.map((p) => (
+              <p class="mb-3 text-[15px] leading-relaxed">{p}</p>
+            ))}
+            <a href={checkout} class="mt-auto self-start pt-2 text-xs font-semibold uppercase tracking-[0.1em] text-pink-deep underline underline-offset-4" data-after={join.after}>{joinLabel}</a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="px-6 py-16 text-center" style="background-color:#111;">
+    <h2 class="text-white text-3xl font-bold italic mb-4 max-w-xl mx-auto">
+      Still got a question?
+    </h2>
+    <p class="text-warmgray max-w-xl mx-auto mb-8">
+      Reply to any of my emails and ask me. <span data-after={price.after}>{priceLine}</span>
+    </p>
+    <a href={checkout} class="btn-pink" data-after={join.after}>{joinLabel}</a>
+    <p class="text-white text-sm mt-12">Cheering you on always, Kylie xx</p>
+  </section>
+</Layout>
+
+<script is:inline>
+  // The flip countdown to the end of the pre-sale (hidden without JavaScript). At zero the page switches to the regular price.
+  (function () {
+    var box = document.querySelector('[data-countdown]');
+    if (!box) return;
+    var end = new Date(box.getAttribute('data-countdown')).getTime();
+    var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var cards = box.querySelectorAll('[data-unit]');
+    var spoken = box.querySelector('[data-spoken]');
+    var timer;
+
+    function face(card, half) { return card.querySelector('.fc-' + half + ' b'); }
+
+    cards.forEach(function (card) {
+      card.querySelector('.fc-land').addEventListener('animationend', function () {
+        face(card, 'bottom').textContent = face(card, 'fall').textContent = card.getAttribute('data-value');
+        card.classList.remove('flipping');
+      });
+    });
+
+    function show(card, value) {
+      var old = card.getAttribute('data-value');
+      if (old === value) return;
+      card.setAttribute('data-value', value);
+      card.classList.remove('flipping');
+      if (still || old === null) {
+        ['top', 'bottom', 'fall', 'land'].forEach(function (half) { face(card, half).textContent = value; });
+        return;
+      }
+      face(card, 'top').textContent = value;   // uncovered as the old flap falls
+      face(card, 'fall').textContent = old;
+      face(card, 'bottom').textContent = old;  // covered as the new flap lands
+      face(card, 'land').textContent = value;
+      void card.offsetWidth;                   // restarts the animation
+      card.classList.add('flipping');
+    }
+
+    function endPresale() {
+      document.querySelectorAll('[data-presale-only]').forEach(function (el) { el.remove(); });
+      document.querySelectorAll('[data-after]').forEach(function (el) { el.textContent = el.getAttribute('data-after'); });
+    }
+
+    function tick() {
+      var left = Math.floor((end - Date.now()) / 1000);
+      if (left <= 0) { clearInterval(timer); endPresale(); return; }
+      var now = {
+        days: Math.floor(left / 86400),
+        hours: Math.floor((left % 86400) / 3600),
+        minutes: Math.floor((left % 3600) / 60),
+        seconds: left % 60
+      };
+      cards.forEach(function (card) { show(card, String(now[card.getAttribute('data-unit')]).padStart(2, '0')); });
+      var words = 'Time left: ' + now.days + ' days, ' + now.hours + ' hours and ' + now.minutes + ' minutes.';
+      if (spoken.textContent !== words) spoken.textContent = words;
+      box.hidden = false;
+    }
+
+    timer = setInterval(tick, 250);
+    tick();
+  })();
+</script>
+
+<style>
+  /* Flip clock: each card is two still halves, plus a flap that falls from the top and one that lands on the bottom. */
+  .fc {
+    --w: clamp(3.75rem, 17vw, 4.75rem);
+    position: relative;
+    width: var(--w);
+    height: calc(var(--w) * 1.12);
+    perspective: 18rem;
+    border-radius: 0.75rem;
+    box-shadow: 0 14px 24px -12px rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-size: calc(var(--w) * 0.56);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .fc::after {
+    content: '';
+    position: absolute;
+    z-index: 2;
+    left: 0;
+    right: 0;
+    top: calc(50% - 1px);
+    height: 2px;
+    background: #000;
+    box-shadow: 0 1px 0 rgba(255, 255, 255, 0.14);
+  }
+  .fc-half { position: absolute; left: 0; right: 0; height: 50%; overflow: hidden; backface-visibility: hidden; }
+  .fc-half b { position: absolute; left: 0; right: 0; height: 200%; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .fc-top, .fc-fall { top: 0; border-radius: 0.75rem 0.75rem 0 0; background: #262626; }
+  .fc-top b, .fc-fall b { top: 0; }
+  .fc-bottom, .fc-land { bottom: 0; border-radius: 0 0 0.75rem 0.75rem; background: #141414; }
+  .fc-bottom b, .fc-land b { bottom: 0; }
+  .fc-fall { transform-origin: bottom; }
+  .fc-land { transform-origin: top; transform: rotateX(90deg); }
+  .fc.flipping .fc-fall { z-index: 1; animation: fc-fall 0.3s ease-in forwards; }
+  .fc.flipping .fc-land { z-index: 1; animation: fc-land 0.3s ease-out 0.3s forwards; }
+  @keyframes fc-fall { to { transform: rotateX(-90deg); } }
+  @keyframes fc-land { to { transform: rotateX(0deg); } }
+
+  /* If there's an odd number of answers, the last one sits in the middle. */
+  @media (min-width: 768px) {
+    .q-grid > article:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc(50% - 0.75rem); }
+  }
+  @media (min-width: 1024px) {
+    .q-grid > article:last-child:nth-child(odd) { width: calc(50% - 1rem); }
+  }
+
+  /* Question bubbles drift gently (switched off for anyone who prefers less motion). */
+  .bubble { animation: bob 5.2s ease-in-out infinite; }
+  .bubble:hover { animation-play-state: paused; text-decoration: underline; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+</style>
