@@ -11,6 +11,10 @@
 import { Image } from 'astro:assets';
 import Layout from '../layouts/Layout.astro';
 import heroPhoto from '../assets/kylie-headshot-sitting.jpg';
+import amandaPhoto from '../assets/students/amanda-m.png';
+import vanessaPhoto from '../assets/students/vanessa-r.png';
+import loriPhoto from '../assets/students/lori-young.png';
+import welcomeShot from '../assets/mmes-course-welcome.webp';
 
 const presaleEnds = '2026-12-01T04:59:00Z'; // 11:59pm ET, Monday 30 November (the same moment the checkout page counts down to)
 const presale = Date.now() < Date.parse(presaleEnds); // true if the pre-sale is still on when the site is built
@@ -20,8 +24,8 @@ const checkout =
 
 // What changes when the pre-sale ends.
 const price = {
-  before: "$297 (or 3 payments of $99) until 11:59pm ET on Monday 30 November. From 1 December it's $997.",
-  after: 'The price is $997.',
+  before: "$297 USD (or 3 payments of $99) until 11:59pm ET on Monday 30 November. From 1 December it's $997 USD.",
+  after: 'The price is $997 USD.',
 };
 const join = { before: 'Join + get your Money Map →', after: 'Join now →' };
 const priceLine = presale ? price.before : price.after;
@@ -120,6 +124,16 @@ const questions = [
       'It\'s my brand new tool, free when you join by Monday night. Pop in where your list is today and what you sell, and it plans out your first 13 weeks of next year: what to send, what to offer and one way to grow your list, every single week.',
     ],
   },
+  {
+    id: 'refund',
+    q: 'Can I get a refund?',
+    video: '',
+    // `before` only shows during the pre-sale.
+    before: "This is a pre-sale, so you're buying before the course opens. If the course isn't open by the end of 1 December (ET), you'll get a full refund.",
+    a: [
+      "Due to the digital nature of this product, we don't offer refunds for change of mind, except where required under the Australian Consumer Law.",
+    ],
+  },
 ];
 
 // The speech bubbles around my photo. Each one jumps to its answer.
@@ -130,6 +144,58 @@ const bubbles = [
 ].map((b) => ({ ...b, q: questions.find((item) => item.id === b.id)!.q }));
 
 const shown = questions.filter((item) => presale || !item.presaleOnly);
+
+// Questions with a video go in the two-column grid; written-only ones sit full width underneath.
+const withVideo = shown.filter((item) => item.video);
+const textOnly = shown.filter((item) => !item.video);
+
+// What past students say (word for word from the quote pictures on my checkout page). Every second piece is highlighted.
+const quotes = [
+  {
+    name: 'Amanda M.',
+    role: 'Facebook Ads Strategist',
+    photo: amandaPhoto,
+    parts: ['Within a month I went from ', 'not knowing anything about email marketing', ' to knowing exactly how to grow my list & what emails to send.'],
+  },
+  {
+    name: 'Vanessa R.',
+    role: '',
+    photo: vanessaPhoto,
+    parts: ['I have ', 'close to 500 people on my email list', " AND I've just gotten ", 'two course sales!', ' In 2 months, I have had more success with this than I did in 5 years of blogging & waiting passively for subscribers (& income) to find me!'],
+  },
+  {
+    name: 'Lori Young',
+    role: 'Offer and Positioning Strategist',
+    photo: loriPhoto,
+    parts: ["Even though I've been doing email for a long time, Kylie gave me ", 'fresh insights', ' on how to grow my list, keep them engaged and actually ', 'writing much better emails.', ''],
+  },
+];
+
+// What's inside: the course's three parts (items taken from the checkout page), then everything around them.
+const pillars = [
+  {
+    word: 'Grow',
+    line: 'Get the right people onto your list.',
+    card: 'bg-white',
+    rule: 'border-black/10',
+    items: ['Freebies and opt-ins', 'Collaborations: bundles, summits, swaps, podcast guesting, sponsored newsletters', 'Search and SEO', 'Hosting your own bundle or summit', 'List-building ads on a small daily budget'],
+  },
+  {
+    word: 'Nurture',
+    line: 'Build the relationship, so they feel like they know you.',
+    card: 'bg-[#f3d9ef]',
+    rule: 'border-black/15',
+    items: ['Your Start Here email', 'The four types of emails', 'A rhythm you can keep up even in a messy week', 'How to write it', 'A week of emails in one sitting, with voice notes and AI', 'The automations worth having'],
+  },
+  {
+    word: 'Sell',
+    line: 'Turn your list into sales, without it feeling icky.',
+    card: 'bg-black text-white',
+    rule: 'border-white/25',
+    items: ['The weekly sales email', 'Hand-raiser emails', 'Flash sales and email launches', 'The three-day launch', 'Turning a reply into a sale, step by step'],
+  },
+];
+const extras = ['Start Here quiz', 'Weekend fast track', 'Email marketing foundations', 'Scaling and your monthly check-in', 'A shelf of short answers'];
 
 const units = [
   { key: 'days', name: 'Days' },
@@ -198,17 +264,44 @@ const units = [
     </div>
   </section>
 
+  <!-- STUDENT QUOTES -->
+  <section class="mx-auto max-w-6xl px-6 pt-16" aria-labelledby="students-title">
+    <h2 id="students-title" class="mb-8 text-center text-2xl font-bold leading-snug text-balance sm:text-3xl">
+      What past students say about <span class="italic text-pink">learning from me</span>
+    </h2>
+    <ul class="grid gap-5 lg:grid-cols-3">
+      {quotes.map((quote) => (
+        <li class="flex">
+          <figure class="flex flex-1 flex-col rounded-3xl border-l-4 border-pink bg-offwhite p-6">
+            <blockquote class="mb-5 font-serif text-lg leading-relaxed">
+              “{quote.parts.map((part, i) => (i % 2 ? <strong class="text-pink-deep">{part}</strong> : part))}”
+            </blockquote>
+            <figcaption class="mt-auto flex items-center gap-3">
+              <Image src={quote.photo} alt="" widths={[86]} class="h-12 w-12 shrink-0 rounded-full border-2 border-pink object-cover" />
+              <span class="text-sm leading-snug">
+                <span class="block font-semibold">{quote.name}</span>
+                {quote.role && <span class="block text-muted">{quote.role}</span>}
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-4 text-center text-xs text-muted">Results may vary and are not guaranteed.</p>
+  </section>
+
   <section class="mx-auto max-w-6xl px-6 py-16">
     <nav aria-label="Jump to a question" class="mb-12">
       <ul class="flex flex-wrap justify-center gap-2.5">
         {shown.map((item) => (
           <li data-presale-only={item.presaleOnly}><a href={`#${item.id}`} class="block rounded-full border border-black/20 px-4 py-2 text-sm leading-snug transition-colors hover:border-pink hover:text-pink-deep">{item.q}</a></li>
         ))}
+        <li><a href="#whats-inside" class="block rounded-full bg-black px-4 py-2 text-sm leading-snug text-white transition-colors hover:bg-pink-deep">See what's inside ↓</a></li>
       </ul>
     </nav>
 
     <div class="q-grid grid gap-6 md:grid-cols-2 lg:gap-8">
-      {shown.map((item) => (
+      {withVideo.map((item) => (
         <article id={item.id} data-presale-only={item.presaleOnly} class="flex scroll-mt-6 flex-col rounded-3xl bg-offwhite p-4 pb-6 sm:p-5 sm:pb-7">
           {item.video && (
             <div class="relative mb-5 w-full overflow-hidden rounded-2xl bg-black" style="padding-top:56.25%;">
@@ -232,6 +325,58 @@ const units = [
           </div>
         </article>
       ))}
+    </div>
+
+    {textOnly.map((item) => (
+      <article id={item.id} data-presale-only={item.presaleOnly} class="mx-auto mt-6 max-w-3xl scroll-mt-6 rounded-3xl bg-offwhite px-6 py-8 text-center sm:px-10 lg:mt-8">
+        <h2 class="mb-3 text-xl font-bold leading-snug text-balance sm:text-2xl">"{item.q}"</h2>
+        {presale && item.before && <p data-presale-only class="mb-3 text-[15px] leading-relaxed">{item.before}</p>}
+        {item.a.map((p) => (
+          <p class="mb-3 text-[15px] leading-relaxed">{p}</p>
+        ))}
+        <a href={checkout} class="mt-2 inline-block text-xs font-semibold uppercase tracking-[0.1em] text-pink-deep underline underline-offset-4" data-join data-after={join.after}>{joinLabel}</a>
+      </article>
+    ))}
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section id="whats-inside" class="scroll-mt-4 bg-offwhite px-6 py-16">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="mb-8 text-center text-3xl font-bold sm:text-4xl">What's <span class="italic text-pink">inside.</span></h2>
+      <Image
+        src={welcomeShot}
+        alt="The welcome screen of The Money-Making Email System: 100 lessons, 3 bonus lessons, 11 parts"
+        widths={[480, 800, 1200]}
+        sizes="(min-width: 832px) 48rem, 100vw"
+        class="mx-auto mb-10 block h-auto w-full max-w-3xl -rotate-1 rounded-2xl border-4 border-white shadow-[0_24px_50px_-18px_rgba(0,0,0,0.35)] sm:border-8"
+      />
+      <div class="grid gap-4 md:grid-cols-3">
+        {pillars.map((p) => (
+          <div class={`rounded-3xl p-6 ${p.card}`}>
+            <h3 class="font-serif text-5xl font-bold italic leading-none">{p.word}</h3>
+            <p class="mt-3 text-sm leading-snug md:min-h-[3.75rem] lg:min-h-10">{p.line}</p>
+            <ul class={`mt-5 space-y-2.5 border-t pt-5 text-[15px] leading-snug ${p.rule}`}>
+              {p.items.map((item) => (
+                <li class="flex gap-2"><span class="text-pink" aria-hidden="true">✦</span><span>{item}</span></li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="mt-8 text-center text-xs font-semibold uppercase tracking-[0.2em]">Plus</p>
+      <ul class="mx-auto mt-3 flex max-w-3xl flex-wrap justify-center gap-2">
+        {extras.map((item) => (
+          <li class="rounded-full border border-black/20 bg-white px-4 py-1.5 text-sm">{item}</li>
+        ))}
+      </ul>
+      {presale && (
+        <p data-presale-only class="mx-auto mt-6 w-fit rounded-3xl bg-pink-deep px-6 py-2.5 text-center text-sm font-semibold text-white">
+          The 2027 Email Money Map, free when you join by 30 November
+        </p>
+      )}
+      <div class="mt-6 text-center">
+        <a href={checkout} class="btn-pink" data-join data-after={join.after}>{joinLabel}</a>
+      </div>
     </div>
   </section>
 
