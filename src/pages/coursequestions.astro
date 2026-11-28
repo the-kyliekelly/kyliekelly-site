@@ -176,7 +176,7 @@ const units = [
         )}
 
         <p class="mx-auto mb-6 max-w-xl lg:mx-0" data-after={price.after}>{priceLine}</p>
-        <a href={checkout} class="btn-pink" data-after={join.after}>{joinLabel}</a>
+        <a href={checkout} class="btn-pink" data-join data-after={join.after}>{joinLabel}</a>
       </div>
 
       <div class="relative mx-auto w-full max-w-sm lg:max-w-md">
@@ -228,7 +228,7 @@ const units = [
             {item.a.map((p) => (
               <p class="mb-3 text-[15px] leading-relaxed">{p}</p>
             ))}
-            <a href={checkout} class="mt-auto self-start pt-2 text-xs font-semibold uppercase tracking-[0.1em] text-pink-deep underline underline-offset-4" data-after={join.after}>{joinLabel}</a>
+            <a href={checkout} class="mt-auto self-start pt-2 text-xs font-semibold uppercase tracking-[0.1em] text-pink-deep underline underline-offset-4" data-join data-after={join.after}>{joinLabel}</a>
           </div>
         </article>
       ))}
@@ -242,20 +242,52 @@ const units = [
     <p class="text-warmgray max-w-xl mx-auto mb-8">
       Reply to any of my emails and ask me. <span data-after={price.after}>{priceLine}</span>
     </p>
-    <a href={checkout} class="btn-pink" data-after={join.after}>{joinLabel}</a>
+    <a href={checkout} class="btn-pink" data-join data-after={join.after}>{joinLabel}</a>
     <p class="text-white text-sm mt-12">Cheering you on always, Kylie xx</p>
   </section>
+
+  {presale && (
+    <dialog class="leaving m-auto w-[min(30rem,calc(100%-2rem))] rounded-[2rem] bg-offwhite p-0 text-black shadow-[0_30px_80px_rgba(0,0,0,0.45)]" aria-labelledby="leaving-title" data-leaving data-presale-only>
+      <div class="relative px-6 pb-7 pt-10 text-center sm:px-9">
+        <button type="button" data-close aria-label="Close" class="absolute right-3 top-3 grid h-10 w-10 place-items-center rounded-full text-2xl leading-none hover:bg-black hover:text-white">×</button>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-[0.25em] text-pink-deep">Before you go...</p>
+        <h2 id="leaving-title" class="mb-5 text-3xl font-bold leading-tight text-balance sm:text-4xl">
+          The $297 price ends <span class="italic text-pink">Monday night.</span>
+        </h2>
+        <div class="mb-5" data-countdown={presaleEnds} hidden>
+          <div class="pop-clock flex justify-center gap-2" aria-hidden="true">
+            {units.map((u) => (
+              <div class="text-center">
+                <div class="fc" data-unit={u.key}>
+                  <span class="fc-half fc-top"><b>00</b></span>
+                  <span class="fc-half fc-bottom"><b>00</b></span>
+                  <span class="fc-half fc-fall"><b>00</b></span>
+                  <span class="fc-half fc-land"><b>00</b></span>
+                </div>
+                <span class="mt-2 block text-[10px] font-semibold uppercase tracking-[0.18em] text-muted">{u.name}</span>
+              </div>
+            ))}
+          </div>
+          <p class="sr-only" data-spoken></p>
+        </div>
+        <p class="mb-3 text-[15px] leading-relaxed">{price.before}</p>
+        <p class="mb-6 text-[15px] leading-relaxed">Join by then and my 2027 Email Money Map is yours too, free.</p>
+        <a href={`${checkout}-popup`} class="btn-pink !px-5 !tracking-[0.03em] sm:!px-8 sm:!tracking-[0.08em]" data-join>{join.before}</a>
+        <button type="button" data-close class="mx-auto mt-4 block text-sm underline underline-offset-4">No thanks, I'll keep reading</button>
+      </div>
+    </dialog>
+  )}
 </Layout>
 
 <script is:inline>
   // The flip countdown to the end of the pre-sale (hidden without JavaScript). At zero the page switches to the regular price.
   (function () {
-    var box = document.querySelector('[data-countdown]');
-    if (!box) return;
-    var end = new Date(box.getAttribute('data-countdown')).getTime();
+    var boxes = document.querySelectorAll('[data-countdown]');
+    if (!boxes.length) return;
+    var end = new Date(boxes[0].getAttribute('data-countdown')).getTime();
     var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var cards = box.querySelectorAll('[data-unit]');
-    var spoken = box.querySelector('[data-spoken]');
+    var cards = document.querySelectorAll('[data-countdown] [data-unit]');
+    var spoken = document.querySelectorAll('[data-spoken]');
     var timer;
 
     function face(card, half) { return card.querySelector('.fc-' + half + ' b'); }
@@ -300,12 +332,59 @@ const units = [
       };
       cards.forEach(function (card) { show(card, String(now[card.getAttribute('data-unit')]).padStart(2, '0')); });
       var words = 'Time left: ' + now.days + ' days, ' + now.hours + ' hours and ' + now.minutes + ' minutes.';
-      if (spoken.textContent !== words) spoken.textContent = words;
-      box.hidden = false;
+      spoken.forEach(function (el) { if (el.textContent !== words) el.textContent = words; });
+      boxes.forEach(function (box) { box.hidden = false; });
     }
 
     timer = setInterval(tick, 250);
     tick();
+  })();
+
+  // The "before you go" pop-up. Once per visit, only during the pre-sale, and never after someone has tapped a join button.
+  (function () {
+    var pop = document.querySelector('[data-leaving]');
+    if (!pop || typeof pop.showModal !== 'function') return;
+    var key = 'kk-coursequestions-leaving';
+    var done = false;
+    try { done = sessionStorage.getItem(key) === '1'; } catch (e) {}
+    var arrived = Date.now();
+    function remember() {
+      done = true;
+      try { sessionStorage.setItem(key, '1'); } catch (e) {}
+    }
+    function open(afterSeconds) {
+      if (done || !pop.isConnected || Date.now() - arrived < afterSeconds * 1000 || document.fullscreenElement) return;
+      remember();
+      pop.showModal();
+    }
+
+    // Computer: the mouse heads out of the top of the window, towards the tabs and the close button.
+    document.documentElement.addEventListener('mouseleave', function (e) { if (e.clientY <= 0) open(5); });
+
+    // Phone: there's no mouse to watch, so it's a quick flick back up the page after reading for a while.
+    if (window.matchMedia('(pointer: coarse)').matches) {
+      var trail = [];
+      var quietUntil = 0;
+      var hush = function () { quietUntil = Date.now() + 1500; trail = []; };
+      // Taps (such as "back to top"), turning the phone and leaving full screen all move the page by themselves.
+      ['click', 'resize', 'orientationchange'].forEach(function (type) { window.addEventListener(type, hush, true); });
+      document.addEventListener('fullscreenchange', hush);
+      window.addEventListener('scroll', function () {
+        var now = Date.now();
+        if (now < quietUntil) return;
+        trail.push({ at: now, y: window.scrollY });
+        while (trail.length && now - trail[0].at > 600) trail.shift();
+        var highest = Math.max.apply(null, trail.map(function (s) { return s.y; }));
+        if (highest > window.innerHeight * 1.5 && highest - window.scrollY > 450) open(15);
+      }, { passive: true });
+    }
+
+    document.querySelectorAll('[data-join]').forEach(function (a) {
+      a.addEventListener('click', function () { remember(); if (pop.open) pop.close(); });
+    });
+    pop.addEventListener('click', function (e) {
+      if (e.target === pop || e.target.closest('[data-close]')) pop.close();
+    });
   })();
 </script>
 
@@ -355,6 +434,12 @@ const units = [
   @media (min-width: 1024px) {
     .q-grid > article:last-child:nth-child(odd) { width: calc(50% - 1rem); }
   }
+
+  /* The "before you go" pop-up */
+  .leaving::backdrop { background: rgba(0, 0, 0, 0.65); }
+  .leaving[open] { animation: pop-in 0.35s cubic-bezier(0.22, 0.61, 0.36, 1); }
+  @keyframes pop-in { from { opacity: 0; transform: translateY(20px) scale(0.97); } }
+  .pop-clock .fc { --w: clamp(3.25rem, 15vw, 4rem); }
 
   /* Question bubbles drift gently (switched off for anyone who prefers less motion). */
   .bubble { animation: bob 5.2s ease-in-out infinite; }
