@@ -487,6 +487,36 @@
       "permanent": true
     },
     {
+      "source": "/inside",
+      "destination": "/podcast/episodes/the-results-from-inside-the-inbox-how-it-really-went-down/",
+      "permanent": true
+    },
+    {
+      "source": "/inside/",
+      "destination": "/podcast/episodes/the-results-from-inside-the-inbox-how-it-really-went-down/",
+      "permanent": true
+    },
+    {
+      "source": "/free50",
+      "destination": "/free",
+      "permanent": true
+    },
+    {
+      "source": "/free50/",
+      "destination": "/free",
+      "permanent": true
+    },
+    {
+      "source": "/blog-posts/the-pregnant-ceo-virtual-summit-wrapup-and-will-i-ever-do-it-again",
+      "destination": "/podcast/episodes/the-pregnant-ceo-virtual-summit-wrap-up-will-i-ever-do-it-again/",
+      "permanent": true
+    },
+    {
+      "source": "/blog-posts/the-pregnant-ceo-virtual-summit-wrapup-and-will-i-ever-do-it-again/",
+      "destination": "/podcast/episodes/the-pregnant-ceo-virtual-summit-wrap-up-will-i-ever-do-it-again/",
+      "permanent": true
+    },
+    {
       "source": "/sitemap.xml",
       "destination": "/sitemap-index.xml",
       "permanent": true
