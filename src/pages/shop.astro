@@ -53,28 +53,10 @@ const priceBands = [
 ].filter((b) => products.some((p) => b.test(p.price)));
 const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0]).id;
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: 'The KK Digital Product Shop',
-  itemListElement: products.map((p, i) => ({
-    '@type': 'ListItem',
-    position: i + 1,
-    item: {
-      '@type': 'Product',
-      name: p.title,
-      description: p.short,
-      brand: { '@type': 'Brand', name: 'Kylie Kelly' },
-      offers: { '@type': 'Offer', url: p.buy, price: String(p.price), priceCurrency: 'USD', availability: 'https://schema.org/InStock' },
-    },
-  })),
-};
+// No Product structured data here on purpose: Google only gives product results to single-product pages (and
+// merchant listings to pages you can buy on), so labelling this list only produced Search Console warnings.
 ---
 <Layout title="Digital Product Shop: Email Marketing Courses & Templates | Kylie Kelly" description="Courses, templates and coaching for growing your email list without social media. Filter by topic or price, pick the one thing you need and start today.">
-  <Fragment slot="head">
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-  </Fragment>
-
   <!-- HERO -->
   <section class="relative overflow-hidden bg-black px-6 pt-14 pb-14 text-center text-white sm:pt-20 sm:pb-16">
     <div class="pointer-events-none absolute -left-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-pink/25 blur-[120px]" aria-hidden="true"></div>
