@@ -14,4 +14,13 @@ import Layout from '../layouts/Layout.astro';
     </div>
   </section>
 
+  <!-- Records which missing address someone tried, and where they came from, as a "404" event in Vercel Web Analytics (Events panel). -->
+  <script>
+    import { track } from '@vercel/analytics';
+    track('404', {
+      path: window.location.pathname,
+      from: document.referrer ? new URL(document.referrer).hostname : 'direct or email',
+    });
+  </script>
+
 </Layout>
