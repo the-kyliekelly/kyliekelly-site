@@ -8,6 +8,9 @@ export const blogCovers: Record<string, { image?: string; topic: string; placeho
   'visibility-vs-traffic': {
     topic: 'Visibility',
   },
+  'get-subscribers-to-reply-to-your-emails': {
+    topic: 'Email marketing',
+  },
   'should-i-run-a-black-friday-sale': {
     image: '/images/blog/should-i-run-a-black-friday-sale.jpg',
     topic: 'Launching & selling',
