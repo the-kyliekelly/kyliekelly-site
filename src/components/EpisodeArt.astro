@@ -17,8 +17,10 @@ interface Props {
   /** The guest's name, when the episode has one. Shown only if their headshot is on the cover. */
   guest?: string | null;
   class?: string;
+  /** Describes the photo. Left empty on lists of covers, where the title beside it already says enough. */
+  alt?: string;
 }
-const { num, title, guest = null, class: className = '' } = Astro.props;
+const { num, title, guest = null, class: className = '', alt = '' } = Astro.props;
 
 const found = import.meta.glob<{ default: ImageMetadata }>('../assets/episode-photos/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}', { eager: true });
 const photos = Object.entries(found)
@@ -52,7 +54,7 @@ const band = bands[(n + Math.floor(n / Math.max(photos.length, 1))) % bands.leng
     </div>
     <div class="relative aspect-[0.88] bg-[#dcd7dc]">
       {photo && (
-        <Image src={photo} alt="" widths={[320, 480, 640]} sizes="(min-width: 768px) 300px, 70vw" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
+        <Image src={photo} alt={alt} widths={[320, 480, 640]} sizes="(min-width: 768px) 300px, 70vw" class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" />
       )}
     </div>
     <div class:list={['flex h-[124px] flex-col items-center justify-center px-3 text-center', band]}>

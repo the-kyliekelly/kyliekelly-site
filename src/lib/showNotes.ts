@@ -10,6 +10,10 @@ import episodeWriteUps from '../data/episode-writeups.json';
 export interface PageOverride {
   quickAnswer?: string;
   metaDescription?: string;
+  /** The title shown in search results and the browser tab, when it should differ from the episode title. */
+  titleTag?: string;
+  /** Alt text for the header image at the top of the page. */
+  imageAlt?: string;
   cta?: { eyebrow: string; headline: string; text: string; label: string; href: string };
   replaceLinks?: Array<{ match: string; html: string }>;
   cutHtml?: Array<{ find: string; replace?: string }>;
