@@ -14,6 +14,9 @@ export const blogCovers: Record<string, { image?: string; topic: string; placeho
   'grow-your-email-list-with-collaborations': {
     topic: 'List growth',
   },
+  'how-to-make-money-with-email-marketing': {
+    topic: 'Launching & selling',
+  },
   'should-i-run-a-black-friday-sale': {
     image: '/images/blog/should-i-run-a-black-friday-sale.jpg',
     topic: 'Launching & selling',
