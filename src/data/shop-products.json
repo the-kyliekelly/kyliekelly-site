@@ -46,7 +46,8 @@
       "20 Re-engagement emails, a gentle check-in for subscribers who've gone quiet"
     ],
     "buy": "https://emailvault.kyliekelly.com/",
-    "login": "https://emailvault.kyliekelly.com/the-email-vault-200-done-for-you-email-templates/session/new"
+    "login": "https://emailvault.kyliekelly.com/the-email-vault-200-done-for-you-email-templates/session/new",
+    "shelf": "tools"
   },
   {
     "slug": "black-friday-made-simple",
@@ -165,5 +166,77 @@
     ],
     "buy": "https://coaching.kyliekelly.com/join",
     "login": "https://coaching.kyliekelly.com/session/new"
+  },
+  {
+    "slug": "email-calendar",
+    "title": "My Live Email Calendar",
+    "kicker": "Every email I send, live",
+    "short": "A live look at the emails I actually send: every broadcast with its subject line, type, day and time, who got it and how it performed. Updated daily, so you never plan from a blank page again.",
+    "category": "Email planning",
+    "type": "Tool",
+    "price": 97,
+    "badge": "",
+    "added": "2026-12-12",
+    "order": 8,
+    "look": "white",
+    "shelf": "tools",
+    "image": { "src": "/images/shop/email-calendar", "w": 1200, "h": 630, "alt": "My Live Email Calendar: a week-by-week calendar with coloured blocks for each email, next to the words See every email I send" },
+    "tags": ["email calendar", "what to send", "broadcasts", "open rates", "click rates", "subject lines", "planning", "promo mix"],
+    "inside": [
+      "A month-by-month calendar of every broadcast email I've sent since July 2026, so you can see my real rhythm",
+      "The type of every email, from selling my own offers to stories, teaching and podcast promos. Filter by type to see my promo mix",
+      "Who got each email: the whole list, the list with some groups held back, or a small segment",
+      "Open and click rates for every send, plus the average for each type of email",
+      "Send times in US Eastern and Sydney",
+      "Updated daily, so new sends show up without you doing a thing"
+    ],
+    "buy": "https://emailcalendar.kyliekelly.com/join",
+    "login": "https://hello-53.teachery.co/the-email-vault-200-done-for-you-email-templates-copy/session/new"
+  },
+  {
+    "slug": "lead-magnet-canva-templates",
+    "title": "80+ Lead Magnet Canva Templates",
+    "kicker": "Your freebie, already designed",
+    "short": "An 80-page, fully designed guide template in Canva, built to solve one problem for your person. No blank page and no design skills: drop in your words and it's ready to go out into the world.",
+    "category": "Canva templates",
+    "type": "Templates",
+    "price": 27,
+    "badge": "",
+    "added": "2026-12-12",
+    "order": 9,
+    "look": "white",
+    "shelf": "tools",
+    "image": { "src": "/images/shop/lead-magnet-canva-templates", "w": 1200, "h": 500, "alt": "Lead magnet eBook template pages fanned out: a cover, a 30 day challenge, a toolkit and a workbook" },
+    "tags": ["lead magnet", "freebie", "opt-in", "canva", "ebook", "guide", "design", "template"],
+    "inside": [
+      "80+ fully designed lead magnet page templates",
+      "Import straight into your Canva account",
+      "Covers, checklists, challenges and workbook pages, ready for your words",
+      "One-time purchase, no expiry"
+    ],
+    "buy": "https://lead-magnet-canva-template.teachery.co/join"
+  },
+  {
+    "slug": "digital-product-mockups",
+    "title": "100+ Digital Product Mockups",
+    "kicker": "Make your freebie look worth it",
+    "short": "People decide almost instantly whether something is worth their email address, and a flat, boring image says no thanks. Get 100+ ready-to-use Canva mockups so your lead magnet looks worth opting in for.",
+    "category": "Canva templates",
+    "type": "Templates",
+    "price": 11,
+    "badge": "",
+    "added": "2026-12-12",
+    "order": 10,
+    "look": "white",
+    "shelf": "tools",
+    "image": { "src": "/images/shop/digital-product-mockups", "w": 1200, "h": 675, "alt": "A grid of Canva mockup templates showing digital products on tablets, phones and laptops" },
+    "tags": ["mockups", "canva", "lead magnet", "freebie", "opt-in page", "product images", "design", "template"],
+    "inside": [
+      "100+ done-for-you Canva mockup templates",
+      "Import straight into your Canva account",
+      "Tablet, phone, laptop and printable layouts for any digital product",
+      "One-time purchase, no expiry"
+    ],
+    "buy": "https://100-digital-product-mockups.teachery.co/checkout"
   }
 ]

@@ -6,6 +6,7 @@
 import Layout from '../layouts/Layout.astro';
 import FreebieReveal from '../components/FreebieReveal.astro';
 import ArrowButton from '../components/ArrowButton.astro';
+import ShopReviews from '../components/ShopReviews.astro';
 import allProducts from '../data/shop-products.json';
 import settings from '../data/shop-settings.json';
 import allReviews from '../data/shop-reviews.json';
@@ -21,6 +22,13 @@ const products = allProducts
   .sort((a, b) => effOrder(a) - effOrder(b));
 // The Filters button and panel only appear once there are enough products to need them.
 const showFilters = products.length >= 9;
+// Two shelves: big cards for courses and coaching, and a shelf of smaller cards for templates and tools
+// (a product with "shelf": "tools" in shop-products.json). Search, chips, filters and sorting work across both.
+const shelfOf = (p: object) => (p as { shelf?: string }).shelf ?? 'main';
+const shelves = [
+  { id: 'main', title: 'Courses and coaching', small: false, list: products.filter((p) => shelfOf(p) !== 'tools') },
+  { id: 'tools', title: 'Templates and tools', small: true, list: products.filter((p) => shelfOf(p) === 'tools') },
+].filter((s) => s.list.length);
 
 // The featured Money-Making Email System block shows the presale price until presaleEnds, then the regular price.
 const feat = settings.featured;
@@ -40,7 +48,8 @@ const summary = (slug: string) => {
   return { list, count, avg, bars };
 };
 const reviewFormUrl = settings.reviews.formUrl;
-const niceDate = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-AU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+// Reviews for the featured course use the product slug "money-making-email-system" in shop-reviews.json.
+const featRv = summary('money-making-email-system');
 
 const arrow = 'M4 12L12 4M5.5 4H12v6.5';
 const money = (n: number) => `$${n}`;
@@ -77,7 +86,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
 
   <!-- FEATURED: THE MONEY-MAKING EMAIL SYSTEM -->
   <section class="bg-white px-6 pt-10 sm:pt-12" aria-label="Featured course">
-    <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border-2 border-black bg-white">
+    <div class="mx-auto max-w-6xl overflow-hidden rounded-[2rem] border-2 border-black bg-white" data-card-detail>
       {presaleLive && (
         <p class="bg-black px-6 py-3.5 text-center text-[15px] font-semibold text-white sm:text-base" data-presale data-ends={feat.presaleEnds}><span class="mr-2 text-pink" aria-hidden="true">&#10022;</span>{feat.presaleBar}<span class="ml-2 text-pink" aria-hidden="true">&#10022;</span></p>
       )}
@@ -91,18 +100,30 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
             class="absolute inset-0 h-full w-full object-cover object-left-top" loading="lazy" decoding="async"
           />
           <div class="absolute inset-y-0 right-0 w-1/3 bg-gradient-to-r from-transparent to-[#070605] max-md:hidden" aria-hidden="true"></div>
-          <p class="absolute bottom-4 left-4 -rotate-3 rounded-full border-2 border-black bg-pink px-5 py-2 text-2xl font-bold leading-none text-black shadow-[3px_3px_0_0_#000] sm:bottom-6 sm:left-6">{presaleLive ? <s class="mr-2 text-base font-semibold opacity-60" data-presale>{money(feat.regularPrice)}</s> : null}<span data-price-now data-regular={money(feat.regularPrice)}>{money(presaleLive ? feat.presalePrice : feat.regularPrice)}</span></p>
         </div>
         <div class="flex flex-col justify-center px-7 pb-9 pt-2 text-white sm:px-10 md:py-12 lg:pr-14">
           <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-pink">{presaleLive ? feat.eyebrowPresale : feat.kicker}</p>
           <h2 class="mb-5 font-serif text-[2.4rem] font-bold leading-[1.05] text-balance sm:text-5xl">{feat.title} {feat.accent}</h2>
           <p class="mb-2 text-lg text-white">{feat.subtitle}</p>
-          <p class="mb-6 text-[15px] text-pink">{feat.byline}</p>
+          <p class="mb-5 text-[15px] text-pink">{feat.byline}</p>
+          <p class="mb-5 font-serif text-4xl font-bold leading-none">{presaleLive ? <s class="mr-3 text-2xl font-semibold text-white/60" data-presale>{money(feat.regularPrice)}</s> : null}<span data-price-now data-regular={money(feat.regularPrice)}>{money(presaleLive ? feat.presalePrice : feat.regularPrice)}</span></p>
+          {featRv.count > 0 && (
+            <button type="button" class="mb-6 inline-flex items-center gap-2 self-start text-[15px] hover:underline" data-quick="money-making-email-system" data-open-tab="reviews" aria-haspopup="dialog" aria-label={`${featRv.avg.toFixed(1)} out of 5 from ${featRv.count} ${featRv.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
+              <span class="tracking-wide text-pink" aria-hidden="true">{stars(Math.round(featRv.avg))}</span>
+              <span class="font-semibold">{featRv.avg.toFixed(1)}</span>
+              <span class="text-white/80">({featRv.count} {featRv.count === 1 ? 'review' : 'reviews'})</span>
+            </button>
+          )}
           {presaleLive && <p class="mb-5 text-[15px] font-semibold" data-presale>{money(feat.presalePrice)} until 30 November, then {money(feat.regularPrice)}. That's {money(savings)} off.</p>}
           <div data-cta data-regular-label={feat.regularLabel}><ArrowButton href={feat.buy} label={presaleLive ? feat.presaleLabel : feat.regularLabel} variant="light" sameTab /></div>
           <p class="mt-6 max-w-md text-[13px] text-warmgray">{feat.proof}</p>
         </div>
       </div>
+      <template data-detail>
+        <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-pink">Reviews</p>
+        <h2 class="mb-5 font-serif text-3xl font-bold leading-tight text-balance">{feat.title} {feat.accent}</h2>
+        <div role="tabpanel" data-panel="reviews"><ShopReviews {...featRv} formUrl={reviewFormUrl} /></div>
+      </template>
     </div>
   </section>
 
@@ -179,27 +200,29 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
   <section class="bg-white px-6 pb-20 sm:pb-24" aria-label="Products">
     <div class="mx-auto max-w-6xl">
       {season && settings.season.note && <p class="mb-6 rounded-full bg-black px-6 py-3.5 text-center text-[15px] font-semibold text-white sm:text-base" data-season-note><span class="mr-2 text-pink" aria-hidden="true">&#10022;</span>{settings.season.note}</p>}
-      <ul class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-grid>
-        {products.map((p) => {
+      {shelves.map((shelf) => (
+      <div class="mb-14 last:mb-0" data-shelf={shelf.id}>
+      {shelves.length > 1 && <h2 class="mb-6 font-serif text-3xl font-bold leading-tight sm:text-4xl">{shelf.title}</h2>}
+      <ul class={`grid gap-6 sm:grid-cols-2 ${shelf.small ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`} data-grid>
+        {shelf.list.map((p) => {
           const img = (p as { image?: { src: string; w: number; h: number; alt: string } }).image;
           const compareAt = (p as { compareAt?: number }).compareAt;
           const rv = summary(p.slug);
           return (
-            <li class="shop-card group flex flex-col overflow-hidden rounded-[2rem] border-2 border-black bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-[7px_7px_0_0_#e040fb]" data-card data-slug={p.slug} data-category={p.category} data-type={p.type} data-price={p.price} data-band={bandOf(p.price)} data-title={p.title} data-added={p.added} data-order={effOrder(p)} data-search={[p.title, p.kicker, p.short, p.category, p.type, ...p.tags].join(' ').toLowerCase()}>
+            <li data-card-detail class="shop-card group flex flex-col overflow-hidden rounded-[2rem] border-2 border-black bg-white transition duration-300 hover:-translate-y-1.5 hover:shadow-[7px_7px_0_0_#e040fb]" data-card data-slug={p.slug} data-category={p.category} data-type={p.type} data-price={p.price} data-band={bandOf(p.price)} data-title={p.title} data-added={p.added} data-order={effOrder(p)} data-search={[p.title, p.kicker, p.short, p.category, p.type, ...p.tags].join(' ').toLowerCase()}>
               {img ? (
-                <div class={`relative aspect-[3/2] bg-white`}>
+                <div class={`relative bg-white ${shelf.small ? 'aspect-[16/10]' : 'aspect-[3/2]'}`}>
                   {p.look === 'black' && <div class="absolute inset-x-4 bottom-4 top-12 rounded-2xl bg-black" aria-hidden="true"></div>}
                   <img
                     src={`${img.src}-800.webp`}
                     srcset={`${img.src}-480.webp 480w, ${img.src}-800.webp 800w, ${img.src}-1200.webp 1200w`}
-                    sizes="(min-width: 1024px) 370px, (min-width: 640px) 45vw, 92vw"
+                    sizes={shelf.small ? '(min-width: 1024px) 270px, (min-width: 640px) 45vw, 92vw' : '(min-width: 1024px) 370px, (min-width: 640px) 45vw, 92vw'}
                     width={img.w} height={img.h} alt={img.alt}
-                    class={`absolute inset-x-4 bottom-4 top-12 h-[calc(100%-4rem)] w-[calc(100%-2rem)] object-contain ${p.look === 'black' ? 'p-3' : ''}`}
+                    class={`absolute object-contain ${shelf.small ? 'inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)]' : 'inset-x-4 bottom-4 top-12 h-[calc(100%-4rem)] w-[calc(100%-2rem)]'} ${p.look === 'black' ? 'p-3' : ''}`}
                     loading="lazy" decoding="async"
                   />
-                  <p class="absolute left-5 top-4 rounded-full bg-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">{p.category}</p>
+                  {!shelf.small && <p class="absolute left-5 top-4 rounded-full bg-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">{p.category}</p>}
                   {p.badge && <span class="absolute right-5 top-4 rounded-full bg-pink px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-black">{p.badge}</span>}
-                  <p class="absolute bottom-3 right-4 -rotate-3 rounded-full border-2 border-black bg-pink px-4 py-1.5 text-xl font-bold leading-none text-black shadow-[3px_3px_0_0_#000] transition-transform duration-300 group-hover:rotate-0 group-hover:scale-105">{compareAt && <s class="mr-1.5 text-sm font-semibold opacity-60">{money(compareAt)}</s>}{money(p.price)}</p>
                 </div>
               ) : (
                 <div class="relative flex aspect-[3/2] flex-col justify-between bg-white p-6">
@@ -208,11 +231,13 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                     {p.badge && <span class="rounded-full bg-pink px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-black">{p.badge}</span>}
                   </div>
                   <p class="font-serif text-2xl italic leading-tight text-pink text-balance">{p.kicker}</p>
-                  <p class="absolute bottom-3 right-4 -rotate-3 rounded-full border-2 border-black bg-pink px-4 py-1.5 text-xl font-bold leading-none text-black shadow-[3px_3px_0_0_#000]">{money(p.price)}</p>
                 </div>
               )}
-              <div class="flex flex-1 flex-col p-6">
-                <h2 class="mb-2 font-serif text-[1.85rem] font-bold leading-[1.02] text-balance sm:text-[2rem]">{p.title}</h2>
+              <div class={`flex flex-1 flex-col ${shelf.small ? 'p-5' : 'p-6'}`}>
+                <div class="mb-2 flex items-baseline justify-between gap-4">
+                  <h3 class={`font-serif font-bold leading-[1.02] text-balance ${shelf.small ? 'text-[1.45rem]' : 'text-[1.85rem] sm:text-[2rem]'}`}>{p.title}</h3>
+                  <p class={`shrink-0 font-serif font-bold leading-none ${shelf.small ? 'text-[1.45rem]' : 'text-[1.85rem] sm:text-[2rem]'}`}>{compareAt && <s class="mr-1.5 text-base font-semibold text-black/50">{money(compareAt)}</s>}{money(p.price)}</p>
+                </div>
                 {rv.count > 0 && (
                   <button type="button" class="mb-2 inline-flex items-center gap-2 self-start text-sm hover:underline" data-quick={p.slug} data-open-tab="reviews" aria-haspopup="dialog" aria-label={`${rv.avg.toFixed(1)} out of 5 from ${rv.count} ${rv.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
                     <span class="tracking-wide text-pink" aria-hidden="true">{stars(Math.round(rv.avg))}</span>
@@ -221,7 +246,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                   </button>
                 )}
                 <p class="mb-1 text-sm font-semibold text-pink">{p.kicker}</p>
-                <p class="mb-6 mt-2 line-clamp-3 flex-1 text-[15px] text-black">{p.short}</p>
+                {shelf.small ? <div class="mb-5 flex-1"></div> : <p class="mb-6 mt-2 line-clamp-3 flex-1 text-[15px] text-black">{p.short}</p>}
                 <a href={p.buy} target="_self" aria-label={`Buy ${p.title}, ${money(p.price)}`} class="group/btn flex items-center justify-between gap-3 rounded-full bg-black px-6 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-pink hover:text-black">
                   <span>Buy now</span>
                   <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
@@ -241,46 +266,18 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                     {p.inside.map((item) => <li class="flex gap-3"><span class="text-pink" aria-hidden="true">&#9679;</span><span>{item}</span></li>)}
                   </ul>
                 </div>
-                <div role="tabpanel" data-panel="reviews" hidden>
-                  {rv.count > 0 ? (
-                    <div class="mb-6">
-                      <div class="mb-5 grid items-center gap-4 rounded-2xl bg-offwhite p-5 sm:grid-cols-[auto_1fr] sm:gap-8">
-                        <div class="text-center">
-                          <p class="font-serif text-4xl font-bold leading-none">{rv.avg.toFixed(1)}</p>
-                          <p class="mt-1 tracking-wide text-pink" aria-hidden="true">{stars(Math.round(rv.avg))}</p>
-                          <p class="mt-1 text-xs">Based on {rv.count} {rv.count === 1 ? 'review' : 'reviews'}</p>
-                        </div>
-                        <ul class="space-y-1 text-xs" aria-label="Rating breakdown">
-                          {rv.bars.map((b) => (
-                            <li class="flex items-center gap-2"><span class="w-4 text-right">{b.n}</span><span class="h-2 flex-1 overflow-hidden rounded-full bg-black/10"><span class="block h-full rounded-full bg-pink" style={`width:${b.pct}%`}></span></span><span class="w-9 text-right">{b.pct}%</span></li>
-                          ))}
-                        </ul>
-                      </div>
-                      <ul class="space-y-5">
-                        {rv.list.map((r) => (
-                          <li class="border-b border-black/10 pb-5 last:border-0 last:pb-0">
-                            <p class="tracking-wide text-pink" aria-label={`${r.rating} out of 5 stars`}>{stars(r.rating)}</p>
-                            <p class="mt-1 font-semibold">{r.name}{r.tagline && <span class="font-normal text-black/70">, {r.tagline}</span>} <span class="text-sm font-normal text-black/60">&middot; {niceDate(r.date)}</span></p>
-                            {r.title && <p class="mt-2 font-serif text-lg font-bold leading-snug">{r.title}</p>}
-                            <p class="mt-1 text-[15px]">{r.text}</p>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  ) : (
-                    <p class="mb-6 text-[15px]">No reviews here yet. If you've bought this, I'd love to hear what you thought.</p>
-                  )}
-                  <p class="mb-7"><a href={reviewFormUrl} target="_blank" rel="noopener" class="inline-flex rounded-full border-2 border-black px-6 py-3 text-[15px] font-semibold transition-colors hover:bg-black hover:text-white">Write a review</a></p>
-                </div>
+                <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...rv} formUrl={reviewFormUrl} /></div>
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
                   <ArrowButton href={p.buy} label={`Buy now, ${money(p.price)}`} variant="dark" sameTab />
-                  <a href={p.login} target="_blank" rel="noopener" class="text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black">Existing student log in</a>
+                  {(p as { login?: string }).login && <a href={(p as { login?: string }).login} target="_blank" rel="noopener" class="text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black">Existing student log in</a>}
                 </div>
               </template>
             </li>
           );
         })}
       </ul>
+      </div>
+      ))}
 
       <!-- nothing matched -->
       <div class="mx-auto hidden max-w-md py-16 text-center" data-empty>
@@ -311,10 +308,9 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
           <div class="relative aspect-[3/2] bg-white">
             <img src={`${freeImg.quiz.src}-800.webp`} srcset={`${freeImg.quiz.src}-480.webp 480w, ${freeImg.quiz.src}-800.webp 800w`} sizes="(min-width: 640px) 400px, 92vw" width="1254" height="1049" alt={freeImg.quiz.alt} class="absolute inset-x-4 bottom-4 top-12 h-[calc(100%-4rem)] w-[calc(100%-2rem)] object-contain" loading="lazy" decoding="async" />
             <p class="absolute left-5 top-4 rounded-full bg-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">The 60-second quiz</p>
-            <p class="absolute bottom-3 right-4 -rotate-3 rounded-full border-2 border-black bg-pink px-4 py-1.5 text-xl font-bold leading-none text-black shadow-[3px_3px_0_0_#000]">Free</p>
           </div>
           <div class="flex flex-1 flex-col p-6">
-            <h3 class="mb-2 font-serif text-[1.85rem] font-bold leading-[1.02] text-balance">Find your next step</h3>
+            <div class="mb-2 flex items-baseline justify-between gap-4"><h3 class="font-serif text-[1.85rem] font-bold leading-[1.02] text-balance">Find your next step</h3><p class="shrink-0 font-serif text-[1.85rem] font-bold leading-none">Free</p></div>
             <p class="mb-6 flex-1 text-[15px]">Answer 6 quick questions and get the list-building strategy most likely to work for your business right now.</p>
             <a href="/guide" class="group/btn flex items-center justify-between gap-3 rounded-full bg-black px-6 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-pink hover:text-black"><span>Take the quiz</span><svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg></a>
           </div>
@@ -323,10 +319,9 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
           <div class="relative aspect-[3/2] bg-white">
             <img src={`${freeImg.skool.src}-484.webp`} srcset={`${freeImg.skool.src}-480.webp 480w`} sizes="(min-width: 640px) 400px, 92vw" width="484" height="290" alt={freeImg.skool.alt} class="absolute inset-x-4 bottom-4 top-12 h-[calc(100%-4rem)] w-[calc(100%-2rem)] rounded-xl object-contain" loading="lazy" decoding="async" />
             <p class="absolute left-5 top-4 rounded-full bg-black px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-white">The free community</p>
-            <p class="absolute bottom-3 right-4 -rotate-3 rounded-full border-2 border-black bg-pink px-4 py-1.5 text-xl font-bold leading-none text-black shadow-[3px_3px_0_0_#000]">Free</p>
           </div>
           <div class="flex flex-1 flex-col p-6">
-            <h3 class="mb-2 font-serif text-[1.85rem] font-bold leading-[1.02] text-balance">Learn with me for free</h3>
+            <div class="mb-2 flex items-baseline justify-between gap-4"><h3 class="font-serif text-[1.85rem] font-bold leading-[1.02] text-balance">Learn with me for free</h3><p class="shrink-0 font-serif text-[1.85rem] font-bold leading-none">Free</p></div>
             <p class="mb-6 flex-1 text-[15px]">Join the free Email Marketing Skool community, where I teach and answer your questions.</p>
             <a href="https://www.skool.com/email-marketing-skool/about" target="_self" class="group/btn flex items-center justify-between gap-3 rounded-full bg-black px-6 py-3.5 text-base font-semibold text-white transition-colors duration-300 hover:bg-pink hover:text-black"><span>Join for free</span><svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg></a>
           </div>
@@ -381,9 +376,9 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
 
 <script>
   const root = document.querySelector<HTMLElement>('[data-shop]');
-  const grid = document.querySelector<HTMLElement>('[data-grid]');
-  if (root && grid) {
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-card]'));
+  const grids = Array.from(document.querySelectorAll<HTMLElement>('[data-grid]'));
+  if (root && grids.length) {
+    const cards = grids.flatMap((g) => Array.from(g.querySelectorAll<HTMLElement>('[data-card]')));
     const search = root.querySelector<HTMLInputElement>('[data-search]')!;
     const sortEl = root.querySelector<HTMLSelectElement>('[data-sort]')!;
     const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-chip]'));
@@ -444,7 +439,11 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
         return words.every((w) => hay.includes(w));
       });
       cards.forEach((c) => { c.style.display = shown.includes(c) ? '' : 'none'; });
-      [...cards].sort(sorters[state.sort]).forEach((c) => grid.appendChild(c));
+      grids.forEach((g) => {
+        const own = Array.from(g.querySelectorAll<HTMLElement>('[data-card]'));
+        own.sort(sorters[state.sort]).forEach((c) => g.appendChild(c));
+        g.closest('[data-shelf]')?.classList.toggle('hidden', !own.some((c) => shown.includes(c)));
+      });
 
       count.textContent = shown.length === cards.length ? `${cards.length} products` : `${shown.length} of ${cards.length} products`;
       const panelFilters = state.types.length + (state.price ? 1 : 0);
@@ -455,7 +454,6 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
       const anyFilter = Boolean(state.q || state.cat || panelFilters);
       clearBtns.forEach((b) => { if (!b.closest('[data-empty]')) b.classList.toggle('hidden', !anyFilter); });
       empty.classList.toggle('hidden', shown.length > 0);
-      grid.classList.toggle('hidden', shown.length === 0);
       writeUrl();
     };
 
@@ -475,10 +473,10 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
     const dialog = document.querySelector<HTMLDialogElement>('[data-dialog]');
     const body = document.querySelector<HTMLElement>('[data-dialog-body]');
     if (dialog && body && typeof dialog.showModal === 'function') {
-      grid.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach((btn) => {
+      document.querySelectorAll<HTMLButtonElement>('[data-quick]').forEach((btn) => {
         btn.classList.remove('hidden');
         btn.addEventListener('click', () => {
-          const tpl = btn.closest('[data-card]')?.querySelector<HTMLTemplateElement>('[data-detail]');
+          const tpl = btn.closest('[data-card-detail]')?.querySelector<HTMLTemplateElement>(':scope > [data-detail]');
           if (!tpl) return;
           body.replaceChildren(tpl.content.cloneNode(true));
           showTab(btn.dataset.openTab ?? 'inside');
