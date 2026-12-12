@@ -218,7 +218,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                     srcset={`${img.src}-480.webp 480w, ${img.src}-800.webp 800w, ${img.src}-1200.webp 1200w`}
                     sizes={shelf.small ? '(min-width: 1024px) 270px, (min-width: 640px) 45vw, 92vw' : '(min-width: 1024px) 370px, (min-width: 640px) 45vw, 92vw'}
                     width={img.w} height={img.h} alt={img.alt}
-                    class={`absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] object-contain ${p.look === 'black' ? 'p-3' : ''}`}
+                    class={`absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] object-contain ${p.look === 'black' ? 'p-3' : 'mix-blend-multiply'}`}
                     loading="lazy" decoding="async"
                   />
                   {p.badge && <span class="absolute right-5 top-4 rounded-full bg-pink px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-black">{p.badge}</span>}
@@ -304,7 +304,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
       <ul class="grid gap-6 sm:grid-cols-2 lg:gap-8">
         <li class="group flex flex-col overflow-hidden rounded-[2rem] border border-black/15 bg-white transition duration-300 hover:-translate-y-1 hover:border-pink hover:shadow-[5px_5px_0_0_#e040fb]">
           <div class="relative mx-2.5 mt-2.5 aspect-[3/2] overflow-hidden rounded-[1.5rem] bg-[#f7f3f8]">
-            <img src={`${freeImg.quiz.src}-800.webp`} srcset={`${freeImg.quiz.src}-480.webp 480w, ${freeImg.quiz.src}-800.webp 800w`} sizes="(min-width: 640px) 400px, 92vw" width="1254" height="1049" alt={freeImg.quiz.alt} class="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] object-contain" loading="lazy" decoding="async" />
+            <img src={`${freeImg.quiz.src}-800.webp`} srcset={`${freeImg.quiz.src}-480.webp 480w, ${freeImg.quiz.src}-800.webp 800w`} sizes="(min-width: 640px) 400px, 92vw" width="1254" height="1049" alt={freeImg.quiz.alt} class="absolute inset-4 h-[calc(100%-2rem)] w-[calc(100%-2rem)] object-contain mix-blend-multiply" loading="lazy" decoding="async" />
           </div>
           <div class="flex flex-1 flex-col p-6">
             <div class="mb-2 flex items-baseline justify-between gap-4"><h3 class="font-serif text-[1.85rem] font-bold leading-[1.02] text-balance">Find your next step</h3><p class="shrink-0 font-serif text-[1.85rem] font-bold leading-none">Free</p></div>
