@@ -16,10 +16,10 @@
     "regularLabel": "See what's inside",
     "presaleLabel": "Join at the presale price",
     "image": {
-      "src": "/images/shop/money-making-email-system-mockup",
-      "w": 1200,
-      "h": 1200,
-      "alt": "The Money-Making Email System course on a desktop and tablet, with its worksheets and planners fanned out behind"
+      "src": "/images/shop/money-making-email-system",
+      "w": 640,
+      "h": 630,
+      "alt": "Kylie Kelly smiling, in a pink top"
     },
     "eyebrowPresale": "Pre-sale · now open",
     "subtitle": "From your first subscriber to your first sale and beyond",
@@ -28,6 +28,12 @@
       "text": "Since purchasing, I've sent out 2 emails based on lessons from the program. One had 8 replies, which is more than I've had before.",
       "name": "Krystal",
       "tagline": "Life and Mindset coach"
+    },
+    "mockup": {
+      "src": "/images/shop/money-making-email-system-mockup",
+      "w": 1200,
+      "h": 1200,
+      "alt": "The Money-Making Email System course on a desktop and tablet, with its worksheets and planners fanned out behind"
     }
   },
   "start_free": {
