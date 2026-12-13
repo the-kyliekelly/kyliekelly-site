@@ -1,6 +1,7 @@
 [
   {
     "slug": "50-a-day",
+    "blurb": "Bite-sized video lessons on the exact system I used to grow my list without posting or ads.",
     "title": "50 A Day",
     "kicker": "My no-social email list growth system",
     "short": "The exact system I used to grow my list without posting, without ads, and without an audience to start with. Step-by-step, bite-sized videos so you can take action today.",
@@ -25,6 +26,7 @@
   },
   {
     "slug": "email-vault",
+    "blurb": "Welcome, collab, nurture and sales emails, ready for you to swap in your details and send.",
     "title": "The Email Vault",
     "kicker": "200 done-for-you email templates",
     "short": "200 plug-and-play email templates, ready for you to swap in your details and send. Welcome emails, collaboration pitches, nurture emails, sales emails and more, all in one place.",
@@ -124,6 +126,7 @@
   },
   {
     "slug": "break-up-with-instagram",
+    "blurb": "Build a profile that makes the right people want to know more, without posting every day.",
     "title": "Break Up With Instagram",
     "kicker": "Not about deleting the app",
     "short": "A plan for building an Instagram profile that does one job: make the right people want to know more, without you posting every day. It's about finally not needing it to grow your business.",
@@ -148,7 +151,8 @@
   },
   {
     "slug": "coaching-group",
-    "title": "Kylie Kelly's Coaching Group",
+    "blurb": "Direct access to me when you're stuck, straight to your phone. One payment, and I'm in your corner.",
+    "title": "Kylie's Coaching Group",
     "kicker": "Weekly voice-note coaching",
     "short": "Direct access to me when you're stuck: weekly voice-note coaching, straight to your phone. One payment, and I'm in your corner.",
     "category": "Coaching",
@@ -170,6 +174,7 @@
   },
   {
     "slug": "email-calendar",
+    "blurb": "Every broadcast I send, with its subject line, day, time and how it performed. Updated daily.",
     "title": "My Live Email Calendar",
     "kicker": "Every email I send, live",
     "short": "A live look at the emails I actually send: every broadcast with its subject line, type, day and time, who got it and how it performed. Updated daily, so you never plan from a blank page again.",
@@ -196,6 +201,7 @@
   },
   {
     "slug": "lead-magnet-canva-templates",
+    "blurb": "An 80-page guide template in Canva. Drop in your words, no design skills needed.",
     "title": "80+ Lead Magnet Canva Templates",
     "kicker": "Your freebie, already designed",
     "short": "An 80-page, fully designed guide template in Canva, built to solve one problem for your person. No blank page and no design skills: drop in your words and it's ready to go out into the world.",
@@ -219,6 +225,7 @@
   },
   {
     "slug": "digital-product-mockups",
+    "blurb": "100+ ready-to-use Canva mockups so your lead magnet looks worth opting in for.",
     "title": "100+ Digital Product Mockups",
     "kicker": "Make your freebie look worth it",
     "short": "People decide almost instantly whether something is worth their email address, and a flat, boring image says no thanks. Get 100+ ready-to-use Canva mockups so your lead magnet looks worth opting in for.",
