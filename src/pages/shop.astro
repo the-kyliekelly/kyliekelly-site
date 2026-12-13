@@ -269,7 +269,6 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
               <div class={`flex flex-1 flex-col ${shelf.small ? 'p-5' : 'p-6'}`}>
                 <div class="mb-2 flex items-baseline justify-between gap-4">
                   <h3 class={`font-serif font-bold leading-[1.02] text-balance ${shelf.small ? 'text-[1.45rem]' : 'text-[1.85rem] sm:text-[2rem]'}`}>{p.title}</h3>
-                  {!shelf.small && <p class="shrink-0 font-serif text-[1.85rem] font-bold leading-none sm:text-[2rem]">{compareAt && <s class="mr-1.5 text-base font-semibold text-black/50">{money(compareAt)}</s>}{money(p.price)}</p>}
                 </div>
                 {rv.count > 0 && (
                   <button type="button" class="mb-2 inline-flex items-center gap-2 self-start text-sm hover:underline" data-quick={p.slug} data-open-tab="reviews" aria-haspopup="dialog" aria-label={`${rv.avg.toFixed(1)} out of 5 from ${rv.count} ${rv.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
@@ -281,7 +280,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                 <p class="mb-1 text-sm font-semibold text-pink">{p.kicker}</p>
                 <div class={`flex-1 ${shelf.small ? 'mb-5' : 'mb-6'}`}>{p.blurb && <p class="mt-1 text-[15px] leading-relaxed text-black/75">{p.blurb}</p>}</div>
                 <a href={p.buy} target="_self" aria-label={`Buy ${p.title}, ${money(p.price)}`} class="group/btn flex items-center justify-between gap-3 rounded-full border-[1.5px] border-black bg-white px-6 py-3.5 text-base font-semibold text-black transition-colors duration-300 hover:bg-black hover:text-white">
-                  <span>Buy now{shelf.small && <> &middot; {compareAt && <s class="mr-1 font-normal opacity-60">{money(compareAt)}</s>}{money(p.price)}</>}</span>
+                  <span>Buy now &middot; {compareAt && <s class="mr-1 font-normal opacity-60">{money(compareAt)}</s>}{money(p.price)}</span>
                   <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover/btn:rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
                 </a>
                 <button type="button" class="mt-4 hidden self-center text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black" data-quick={p.slug} aria-haspopup="dialog">Quick look: what's inside</button>
