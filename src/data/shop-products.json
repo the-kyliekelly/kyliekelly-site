@@ -101,6 +101,7 @@
   },
   {
     "slug": "sales-pages-with-claude",
+    "hidden": true,
     "title": "Sales Pages With Claude",
     "kicker": "Build a live page with your voice",
     "short": "Build a live sales page for any offer you're testing, using just your voice and Claude. No code, no developers, no waiting around.",
