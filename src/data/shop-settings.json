@@ -34,6 +34,40 @@
       "w": 1200,
       "h": 1200,
       "alt": "The Money-Making Email System course on a desktop and tablet, with its worksheets and planners fanned out behind"
+    },
+    "inside": {
+      "lead": "Wherever you are with your email marketing right now, there's a place to start.",
+      "text": "A short quiz points you to the part of the course that fits, so you never have to wonder where to begin.",
+      "items": [
+        [
+          "Foundations:",
+          "your set-up, deliverability and the numbers that matter"
+        ],
+        [
+          "Freebies and opt-ins",
+          "that turn visitors into subscribers"
+        ],
+        [
+          "List building",
+          "through collabs and search, without social media"
+        ],
+        [
+          "Nurture:",
+          "your Start Here email and the four types of email to send each week"
+        ],
+        [
+          "Selling with email",
+          "every week, without it feeling icky"
+        ],
+        [
+          "Automations and scaling:",
+          "only the automations worth having, plus your 90-day plan"
+        ],
+        [
+          "A weekend Fast Track",
+          "and a shelf of short answers for when you get stuck"
+        ]
+      ]
     }
   },
   "start_free": {

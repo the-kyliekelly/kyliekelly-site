@@ -143,8 +143,18 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
             srcset={`${feat.mockup.src}-800.webp 800w, ${feat.mockup.src}-1200.webp 1200w`}
             sizes="(min-width: 640px) 560px, 84vw"
             width={feat.mockup.w} height={feat.mockup.h} alt={feat.mockup.alt}
-            class="mb-7 h-auto w-full rounded-[1.5rem] bg-[#f7f3f8] p-3" decoding="async"
+            class="mb-6 h-auto w-full rounded-[1.5rem] bg-[#f7f3f8] p-3" decoding="async"
           />
+          {feat.inside && (
+            <div class="mb-7 text-[15px] leading-relaxed text-black">
+              <p class="mb-4"><strong class="font-semibold">{feat.inside.lead}</strong> {feat.inside.text}</p>
+              <ul class="space-y-2">
+                {feat.inside.items.map(([label, rest]) => (
+                  <li class="flex gap-3"><span class="mt-[0.6em] h-1.5 w-1.5 flex-none rounded-full bg-pink" aria-hidden="true"></span><span><strong class="font-semibold">{label}</strong> {rest}</span></li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
         <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...featRv} formUrl={reviewFormUrl} /></div>
         <ArrowButton href={feat.buy} label={presaleLive ? feat.presaleLabel : feat.regularLabel} variant="dark" sameTab />
