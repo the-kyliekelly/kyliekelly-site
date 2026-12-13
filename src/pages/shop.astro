@@ -96,8 +96,8 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
       <div class="grid bg-[#070605] md:grid-cols-[0.9fr_1.1fr]">
         <div class="relative aspect-[4/3] md:aspect-auto md:min-h-[22rem]">
           <img
-            src={`${feat.image.src}-640.webp`}
-            srcset={`${feat.image.src}-480.webp 480w, ${feat.image.src}-640.webp 640w`}
+            src={`${feat.image.src}-800.webp`}
+            srcset={`${feat.image.src}-480.webp 480w, ${feat.image.src}-800.webp 800w, ${feat.image.src}-1200.webp 1200w`}
             sizes="(min-width: 768px) 48vw, 92vw"
             width={feat.image.w} height={feat.image.h} alt={feat.image.alt}
             class="absolute inset-0 h-full w-full object-cover object-top" loading="lazy" decoding="async"
