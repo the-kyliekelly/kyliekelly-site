@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 // Policy text carried over word for word from the previous kyliekelly.com site.
-// Added since: Contact Form Messages, Voice Messages, Email Sign-up Forms and Spam Protection, How We Use AI, and the Google Analytics / Vercel Web Analytics / Meta Pixel wording (updated 11 Nov 2026).
+// Added since: Contact Form Messages, Voice Messages, Email Sign-up Forms and Spam Protection, How We Use AI, and the Google Analytics / Vercel Web Analytics / Meta Pixel wording (updated 11 Nov 2026), and the Senja / Mux testimonials wording (20 Dec 2026).
 type Block = string | { lead: string; text: string } | { list: string[] };
 interface Section {
   id?: string;
@@ -169,6 +169,7 @@ const privacy: Section[] = [
     blocks: [
       { lead: 'Google Analytics', text: 'We use Google Analytics to understand how visitors use our website, such as which pages are popular and how people find us. Google Analytics only runs if you click “Accept” on our cookie banner. It may use cookies or other tracking technologies to analyse visitors’ use of our website and to determine the popularity of our content. We do not transfer personal information to Google Analytics ourselves. You should review Google’s Privacy Policy and contact Google directly if you have questions. If you do not want any information to be collected and used by tracking technologies, click “No thanks” on our cookie banner, or visit the Network Advertising Initiative Opt-Out Tool or Digital Advertising Alliance Opt-Out Tool.' },
       { lead: 'Vercel Web Analytics', text: 'We also use Vercel Web Analytics, which is built into our website host (Vercel). It counts page views and visitors without using cookies, and it runs whether or not you accept cookies. For each page view it may record the page visited, the page you came from, your approximate location (such as your country or city), your device type, operating system and browser. It does not collect personal identifiers and does not track you across other websites or apps. Visitors are told apart by an anonymous code created from the request, which Vercel discards after 24 hours. You can read more in Vercel’s privacy information for Web Analytics: https://vercel.com/docs/analytics/privacy-policy.' },
+      { lead: 'Testimonials and videos (Senja and Mux)', text: 'Some of our pages, such as our event registration pages, show reviews from our customers using Senja, a testimonial service. Video reviews are played through Mux, the video service Senja uses. These load whether or not you accept cookies. When they do, Senja and Mux may record that a review was shown or a video was played, along with technical details such as your IP address, browser and device, so they can deliver the videos and count views and plays. We do not use this to advertise to you. You can read more in Senja’s privacy policy (https://senja.io/privacy) and Mux’s privacy policy (https://www.mux.com/privacy).' },
     ],
   },
   {
@@ -297,7 +298,7 @@ const privacy: Section[] = [
     <div class="max-w-2xl mx-auto">
       <p class="text-pink text-xs uppercase tracking-widest font-semibold mb-3">The fine print</p>
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">Privacy Policy &amp; Terms and Conditions</h1>
-      <p class="text-sm text-black/70 mb-8">Last updated: 11 November 2026</p>
+      <p class="text-sm text-black/70 mb-8">Last updated: 20 December 2026</p>
       <p class="text-black mb-8">
         By using this website, you agree to the following Terms and Conditions and Privacy Policy. Please read them carefully before using this website.
       </p>
