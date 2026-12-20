@@ -287,6 +287,16 @@
       "permanent": true
     },
     {
+      "source": "/zoom",
+      "destination": "https://us06web.zoom.us/j/8508702195?pwd=f7CjLYvJEdB7sR4ZcmAh2XSLGRhgfr.1",
+      "permanent": false
+    },
+    {
+      "source": "/zoom/",
+      "destination": "https://us06web.zoom.us/j/8508702195?pwd=f7CjLYvJEdB7sR4ZcmAh2XSLGRhgfr.1",
+      "permanent": false
+    },
+    {
       "source": "/50-a-day",
       "destination": "https://kyliekelly.thrivecart.com/50-a-day",
       "permanent": false
