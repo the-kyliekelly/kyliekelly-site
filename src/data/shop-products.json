@@ -22,7 +22,8 @@
       "A list growth calculator that turns your subscriber goal into a real weekly pace"
     ],
     "buy": "https://50aday.kyliekelly.com/checkout",
-    "login": "https://50aday.kyliekelly.com/login"
+    "login": "https://50aday.kyliekelly.com/login",
+    "details": "https://shop50aday.kyliekelly.com/"
   },
   {
     "slug": "email-vault",

@@ -301,6 +301,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                 <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...rv} formUrl={reviewFormUrl} /></div>
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
                   <ArrowButton href={p.buy} label={`Buy now, ${money(p.price)}`} variant="dark" />
+                  {(p as { details?: string }).details && <a href={(p as { details?: string }).details} target="_blank" rel="noopener" class="text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black">More details</a>}
                   {(p as { login?: string }).login && <a href={(p as { login?: string }).login} target="_blank" rel="noopener" class="text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black">Existing student log in</a>}
                 </div>
               </template>
