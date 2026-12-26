@@ -1,6 +1,7 @@
 [
   {
     "slug": "50-a-day",
+    "forYou": "you want more people joining your list and you don’t want to post or run ads to get them.",
     "blurb": "Bite-sized video lessons on the exact system I used to grow my list without posting or ads.",
     "title": "50 A Day",
     "kicker": "My no-social email list growth system",
@@ -27,6 +28,7 @@
   },
   {
     "slug": "email-vault",
+    "forYou": "you stare at a blank page every time it’s time to email your list.",
     "blurb": "Welcome, collab, nurture and sales emails, ready for you to swap in your details and send.",
     "title": "The Email Vault",
     "kicker": "200 done-for-you email templates",
@@ -127,6 +129,7 @@
   },
   {
     "slug": "break-up-with-instagram",
+    "forYou": "posting every day is wearing you out and you still want your profile to work for you.",
     "blurb": "Build a profile that makes the right people want to know more, without posting every day.",
     "title": "Break Up With Instagram",
     "kicker": "Not about deleting the app",
@@ -152,6 +155,7 @@
   },
   {
     "slug": "coaching-group",
+    "forYou": "you want to be able to ask me when you get stuck.",
     "blurb": "Direct access to me when you're stuck, straight to your phone. One payment, and I'm in your corner.",
     "title": "Kylie's Coaching Group",
     "kicker": "Weekly voice-note coaching",
@@ -175,6 +179,7 @@
   },
   {
     "slug": "email-calendar",
+    "forYou": "you want to see what I actually send, and when, before you plan your own emails.",
     "blurb": "Every broadcast I send, with its subject line, day, time and how it performed. Updated daily.",
     "title": "My Live Email Calendar",
     "kicker": "Every email I send, live",
@@ -202,6 +207,7 @@
   },
   {
     "slug": "lead-magnet-canva-templates",
+    "forYou": "you need a freebie and you don’t want to design it from scratch.",
     "blurb": "An 80-page guide template in Canva. Drop in your words, no design skills needed.",
     "title": "80+ Lead Magnet Canva Templates",
     "kicker": "Your freebie, already designed",
@@ -226,6 +232,7 @@
   },
   {
     "slug": "digital-product-mockups",
+    "forYou": "your freebie is ready but the picture of it isn’t doing it any favours.",
     "blurb": "100+ ready-to-use Canva mockups so your lead magnet looks worth opting in for.",
     "title": "100+ Digital Product Mockups",
     "kicker": "Make your freebie look worth it",
@@ -247,5 +254,33 @@
       "One-time purchase, no expiry"
     ],
     "buy": "https://100-digital-product-mockups.teachery.co/checkout"
+  },
+  {
+    "slug": "first-sales-email-system",
+    "forYou": "your list likes your emails but you haven’t been asking them to buy.",
+    "blurb": "Write a clear sales email that still sounds like you, then plan your next four.",
+    "title": "Your First Sales Email System",
+    "kicker": "Ask your list to buy, and still sound like you",
+    "short": "Your list likes your emails, but sales still feel quiet? People can't buy an offer you don't make. This walks you through making one, step by step, with a real sales email of mine to learn from and a template to fill in.",
+    "category": "Email sales",
+    "type": "Tool",
+    "price": 19,
+    "badge": "",
+    "added": "2026-12-24",
+    "order": 11,
+    "look": "white",
+    "shelf": "tools",
+    "image": { "src": "/images/shop/first-sales-email-system", "w": 1200, "h": 630, "alt": "Your First Sales Email System shown on a laptop, with an annotated sales email on a tablet and a fill-in template on a phone" },
+    "tags": ["sales email", "selling", "offer", "email template", "write a sales email", "plan", "checklist"],
+    "inside": [
+      "The four lines of a clear offer, so you can ask for the sale without dancing around it",
+      "A real sales email of mine, marked up part by part, so you can see exactly how it's built",
+      "A blank template to fill in on screen, then copy into your email platform",
+      "Six ways to start your email (a story, a customer result, an objection and more)",
+      "A same-person check, so your sales email still sounds like you",
+      "My pause button, so people who aren't shopping can skip the sales emails and stay on your list",
+      "A plan for your next four sales emails, plus a checklist for before you hit send"
+    ],
+    "buy": "https://hello-53.teachery.co/your-first-sales-email-system-2"
   }
 ]
