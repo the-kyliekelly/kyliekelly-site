@@ -45,27 +45,29 @@ const money = (n: number) => `$${n}`;
 // product list, so they only change in one place. A product that is hidden simply drops out of its path.
 const pick = (slug: string) => {
   const found = products.find((p) => p.slug === slug);
-  return found ? [{ label: found.title, price: money(found.price), href: found.buy, out: true }] : [];
+  if (!found) return [];
+  const img = (found as { image?: { src: string } }).image;
+  return [{ label: found.title, price: money(found.price), href: found.buy, out: true, img: img ? `${img.src}-480.webp` : '' }];
 };
-const system = [{ label: 'Money-Making Email System', price: `$${feat.regularPrice} ${feat.paymentPlan}`, href: feat.buy, out: true }];
+const system = [{ label: 'Money-Making Email System', price: money(feat.regularPrice), note: feat.paymentPlan, href: feat.buy, out: true, img: `${feat.mockup.src}-480.webp` }];
 const free = [
-  { label: 'Free quiz', price: 'Free', href: '/guide', out: false },
-  { label: 'Free Skool community', price: 'Free', href: 'https://www.skool.com/email-marketing-skool/about', out: true },
+  { label: 'Free quiz', price: 'Free', href: '/guide', out: false, img: `${freeImg.quiz.src}-480.webp` },
+  { label: 'Free Skool community', price: 'Free', href: 'https://www.skool.com/email-marketing-skool/about', out: true, img: `${freeImg.skool.src}-480.webp` },
 ];
 // Reviews are quoted word for word. Add one here when a path gets a new one.
 const paths = [
-  { title: 'I’m just getting started', forYou: 'you haven’t got a list yet, or it’s only a handful of people.',
+  { title: 'I’m just getting started', icon: 'M12 21v-9M12 12c0-4 3-6 8-6 0 4-3 6-8 6zM12 15c0-3-2.5-5-7-5 0 3 2.5 5 7 5z', forYou: 'you haven’t got a list yet, or it’s only a handful of people.',
     steps: [{ label: 'Start here', items: free, either: true }, { label: 'Then', items: pick('50-a-day'), either: false }],
     review: { text: 'Email marketing isn’t so scary any more...', name: 'Rona De Witt', about: 'on the Skool community' } },
-  { title: 'My list isn’t growing', forYou: 'you’ve got a list, but new sign-ups have slowed right down.',
+  { title: 'My list isn’t growing', icon: 'M4 19h16M5 15l5-5 3 3 6-7M14 6h5v5', forYou: 'you’ve got a list, but new sign-ups have slowed right down.',
     steps: [{ label: 'Start here', items: pick('50-a-day'), either: false }, { label: 'Then', items: system, either: false }],
     review: { text: 'Within a month I went from not knowing anything about email marketing to knowing exactly how to grow my list & what emails to send.', name: 'Amanda Mitchell', about: 'on the Money-Making Email System' } },
-  { title: 'I have a list but it isn’t making money', forYou: 'people are on your list and your emails aren’t turning into sales.',
+  { title: 'I have a list but it isn’t making money', icon: 'M12 3v18M16.5 7.5C15.5 6 14 5.5 12 5.5c-2.5 0-4.2 1.2-4.2 3.1 0 4.4 9 2.2 9 6.6 0 2-1.9 3.3-4.8 3.3-2.2 0-4-.8-4.8-2.3', forYou: 'people are on your list and your emails aren’t turning into sales.',
     steps: [{ label: 'Start here', items: pick('first-sales-email-system'), either: false }, { label: 'Then', items: system, either: false }],
     review: { text: 'Since purchasing, I’ve sent out 2 emails based on lessons from the program. One had 8 replies which is more than I’ve had before.', name: 'Krystal', about: 'on the Money-Making Email System' } },
-  { title: 'I want the whole system, start to sales', forYou: 'you’d rather have it all in order than piece it together.',
+  { title: 'I want the whole system, start to sales', icon: 'M5 21V4M5 4h11l-2 4 2 4H5', forYou: 'you’d rather have it all in order than piece it together.',
     steps: [{ label: 'Start here', items: system, either: false }, { label: 'Then, if you want me too', items: pick('coaching-group'), either: false }],
-    review: null },
+    review: { text: 'What I love about this coaching group is how genuine, real and quiet it is.', name: 'Anne', about: 'on Kylie’s Coaching Group', unrated: true } },
 ];
 
 // Reviews live in src/data/shop-reviews.json (one entry per review, matched to a product by its slug).
@@ -74,9 +76,11 @@ const stars = (n: number) => '\u2605'.repeat(n) + '\u2606'.repeat(5 - n);
 const summary = (slug: string) => {
   const list = reviewsFor(slug);
   const count = list.length;
-  const avg = count ? list.reduce((s, r) => s + r.rating, 0) / count : 0;
-  const bars = [5, 4, 3, 2, 1].map((n) => ({ n, pct: count ? Math.round((list.filter((r) => r.rating === n).length / count) * 100) : 0 }));
-  return { list, count, avg, bars };
+  const scores = list.flatMap((r) => ('rating' in r && r.rating ? [r.rating] : []));
+  const rated = scores.length;
+  const avg = rated ? scores.reduce((s, n) => s + n, 0) / rated : 0;
+  const bars = [5, 4, 3, 2, 1].map((n) => ({ n, pct: rated ? Math.round((scores.filter((x) => x === n).length / rated) * 100) : 0 }));
+  return { list, count, rated, avg, bars };
 };
 const reviewFormUrl = settings.reviews.formUrl;
 // Reviews for the featured course use the product slug "money-making-email-system" in shop-reviews.json.
@@ -100,56 +104,66 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
 // merchant listings to pages you can buy on), so labelling this list only produced Search Console warnings.
 ---
 <Layout title="Digital Product Shop: Email Marketing Courses & Templates | Kylie Kelly" description="Courses, templates and coaching for growing your email list without social media. Pick the one thing you need and start today.">
-  <!-- HERO -->
-  <section class="relative overflow-hidden bg-black px-6 pt-14 pb-14 text-center text-white sm:pt-20 sm:pb-16">
+  <!-- HERO: kept short so the four starting points show on the first screen -->
+  <section class="relative overflow-hidden bg-black px-6 py-6 text-center text-white sm:py-9">
     <div class="pointer-events-none absolute -left-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-pink/25 blur-[120px]" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -right-24 top-0 h-[22rem] w-[22rem] rounded-full bg-pink/20 blur-[120px]" aria-hidden="true"></div>
-    <div class="relative mx-auto max-w-3xl">
-      <p class="mb-5 text-xs font-semibold uppercase tracking-widest text-white">&mdash; The KK Digital Product Shop &mdash;</p>
-      <h1 class="font-serif text-[clamp(2.75rem,7.4vw,6rem)] leading-[0.95] text-balance">
+    <div class="relative mx-auto max-w-5xl">
+      <p class="mb-3 text-[11px] font-semibold uppercase tracking-widest text-white">&mdash; The KK Digital Product Shop &mdash;</p>
+      <h1 class="font-serif text-[clamp(2.25rem,5.2vw,3.75rem)] leading-[1.05] text-balance">
         Grab what you need, <span class="script-accent font-bold italic text-pink">start today.</span>
       </h1>
-      <p class="mx-auto mt-6 max-w-xl text-lg text-white">Courses, templates and coaching for growing your email list without social media.</p>
-      <p class="mt-7"><a href={studentHub} target="_blank" rel="noopener" class="inline-block text-xs font-semibold uppercase tracking-widest text-white underline decoration-pink decoration-2 underline-offset-[6px] transition-colors hover:text-pink">Already a student? Log in here</a></p>
+      <p class="mx-auto mt-3 max-w-3xl text-[15px] text-white text-balance sm:text-[17px]">Courses, templates and coaching for growing your email list without social media.</p>
+      <p class="mt-3"><a href={studentHub} target="_blank" rel="noopener" class="inline-block text-[13px] text-white/75 underline decoration-pink underline-offset-4 transition-colors hover:text-pink">Already a student? Log in here</a></p>
     </div>
   </section>
 
-  <!-- WHERE ARE YOU AT: four buttons, one path open at a time -->
-  <section class="bg-offwhite px-6 py-14 sm:py-16" aria-label="Where are you at">
+  <!-- WHERE ARE YOU AT: four cards, one path open at a time -->
+  <section class="path-section px-4 py-7 sm:px-6 sm:py-10" aria-label="Where are you at">
     <div class="mx-auto max-w-5xl">
-      <h2 class="mb-3 text-center font-serif text-3xl font-bold italic leading-tight text-balance sm:text-5xl">I&rsquo;m at the point where&hellip;</h2>
-      <p class="mb-8 text-center text-[17px]">Tap the one that sounds like you.</p>
-      <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4" role="group" aria-label="Where you are at">
+      <h2 class="mb-1 text-center font-serif text-[1.75rem] font-bold italic leading-tight text-balance sm:text-5xl">I&rsquo;m at the point where&hellip;</h2>
+      <p class="mb-5 text-center text-[15px] sm:mb-7 sm:text-[17px]">Tap the one that sounds like you.</p>
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4" role="group" aria-label="Where you are at">
         {paths.map((path, n) => (
-          <button type="button" class="path-btn" data-path={n} aria-pressed={n === 0 ? 'true' : 'false'} aria-controls={`path-${n}`}>{path.title}</button>
+          <button type="button" class="path-btn" data-path={n} aria-pressed={n === 0 ? 'true' : 'false'} aria-controls={`path-${n}`}>
+            <span class="path-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d={path.icon} /></svg></span>
+            <span class="path-title">{path.title}</span>
+          </button>
         ))}
       </div>
       {paths.map((path, n) => (
         <div id={`path-${n}`} data-panel-path={n} hidden={n !== 0}>
-          <div class="mt-6 grid gap-8 rounded-[2rem] border-2 border-black bg-white p-7 sm:p-10 md:grid-cols-2">
-            <div>
-              <h3 class="mb-3 font-serif text-[1.8rem] font-bold leading-tight text-balance max-md:sr-only">{path.title}</h3>
-              <p class="mb-6 text-[17px] leading-relaxed"><strong class="font-semibold">This is for you if</strong> {path.forYou}</p>
-              {path.review && (
-                <figure class="border-l-2 border-pink pl-4">
-                  <p class="mb-1 tracking-wide text-pink" aria-label="5 out of 5">{stars(5)}</p>
-                  <blockquote class="text-[15px] leading-relaxed">&ldquo;{path.review.text}&rdquo;</blockquote>
-                  <figcaption class="mt-2 text-sm text-black/70"><span class="font-semibold text-black">{path.review.name}</span>, {path.review.about}</figcaption>
-                </figure>
-              )}
+          <div class="path-panel mt-6 sm:mt-8">
+            <div class="path-for">
+              <h3 class="sr-only">{path.title}</h3>
+              <p class="font-serif text-[1.45rem] italic leading-snug sm:text-[1.9rem]"><strong class="font-bold">This is for you if</strong> {path.forYou}</p>
             </div>
-            <div>
-              {path.steps.filter((step) => step.items.length).map((step) => (
-                <div class="mb-5 last:mb-0">
-                  <p class="mb-2 text-xs font-semibold uppercase tracking-widest text-pink">{step.label}</p>
+            <ol class="path-steps">
+              {path.steps.filter((step) => step.items.length).map((step, s) => (
+                <li class="path-step">
+                  <span class="path-num" aria-hidden="true">{s + 1}</span>
+                  <p class="mb-2.5 text-xs font-semibold uppercase tracking-widest text-pink-deep">{step.label}</p>
                   {step.items.map((it, i) => (
                     <div>
-                      {step.either && i > 0 && <p class="my-1 text-center text-sm font-semibold">or</p>}
-                      <a href={it.href} target={it.out ? '_blank' : undefined} rel={it.out ? 'noopener' : undefined} class="flex flex-wrap items-center justify-between gap-x-3 rounded-2xl border-[1.5px] border-black px-5 py-3.5 text-[15px] font-semibold transition-colors hover:bg-black hover:text-white"><span>{it.label}</span><span>{it.price}</span></a>
+                      {step.either && i > 0 && <p class="my-2 text-center text-sm font-semibold">or</p>}
+                      <a href={it.href} target={it.out ? '_blank' : undefined} rel={it.out ? 'noopener' : undefined} class:list={['path-item group', s === 0 && 'path-item-first']}>
+                        {it.img && <span class="path-thumb"><img src={it.img} alt="" loading="lazy" decoding="async" /></span>}
+                        <span class="min-w-0 flex-1"><span class="block text-[15px] font-semibold leading-snug sm:text-base">{it.label}</span><span class="mt-0.5 block font-serif text-lg font-bold">{it.price}{'note' in it && <span class="ml-2 whitespace-nowrap font-sans text-[13px] font-normal">{it.note}</span>}</span></span>
+                        <span class="path-go" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={arrow} /></svg></span>
+                      </a>
                     </div>
                   ))}
-                </div>
+                </li>
               ))}
+            </ol>
+            <div class="path-quote">
+              {path.review && (
+                <figure class="rounded-[1.5rem] bg-white p-5 sm:p-6">
+                  {!('unrated' in path.review) && <p class="mb-2 tracking-wide text-pink" aria-label="5 out of 5">{stars(5)}</p>}
+                  <blockquote class="text-[15px] leading-relaxed">&ldquo;{path.review.text}&rdquo;</blockquote>
+                  <figcaption class="mt-3 text-sm text-black/70"><span class="font-semibold text-black">{path.review.name}</span>, {path.review.about}</figcaption>
+                </figure>
+              )}
             </div>
           </div>
         </div>
@@ -207,7 +221,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
         <p class="mb-6 text-black">{feat.subtitle}.</p>
         <div role="tablist" class="mb-5 flex gap-6 border-b border-black/15" aria-label="About this course">
           <button type="button" role="tab" class="shop-tab" aria-selected="true" data-tab="inside">What's inside</button>
-          <button type="button" role="tab" class="shop-tab" aria-selected="false" data-tab="reviews">Reviews ({featRv.count})</button>
+          {featRv.count > 0 && <button type="button" role="tab" class="shop-tab" aria-selected="false" data-tab="reviews">Reviews ({featRv.count})</button>}
         </div>
         <div role="tabpanel" data-panel="inside">
           <img
@@ -228,7 +242,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
             </div>
           )}
         </div>
-        <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...featRv} formUrl={reviewFormUrl} /></div>
+        {featRv.count > 0 && <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...featRv} formUrl={reviewFormUrl} /></div>}
         <ArrowButton href={feat.buy} label={presaleLive ? feat.presaleLabel : feat.regularLabel} variant="dark" />
       </template>
     </div>
@@ -343,10 +357,10 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                   <h3 class={`font-serif font-bold leading-[1.02] text-balance ${shelf.small ? 'text-[1.45rem]' : 'text-[1.85rem] sm:text-[2rem]'}`}>{p.title}</h3>
                 </div>
                 {rv.count > 0 && (
-                  <button type="button" class="mb-2 inline-flex items-center gap-2 self-start text-sm hover:underline" data-quick={p.slug} data-open-tab="reviews" aria-haspopup="dialog" aria-label={`${rv.avg.toFixed(1)} out of 5 from ${rv.count} ${rv.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
-                    <span class="tracking-wide text-pink" aria-hidden="true">{stars(Math.round(rv.avg))}</span>
-                    <span class="font-semibold">{rv.avg.toFixed(1)}</span>
-                    <span class="text-black/70">({rv.count} {rv.count === 1 ? 'review' : 'reviews'})</span>
+                  <button type="button" class="mb-2 inline-flex items-center gap-2 self-start text-sm hover:underline" data-quick={p.slug} data-open-tab="reviews" aria-haspopup="dialog" aria-label={`${rv.rated ? `${rv.avg.toFixed(1)} out of 5 from ` : ''}${rv.count} ${rv.count === 1 ? 'review' : 'reviews'}. Read the reviews`}>
+                    {rv.rated > 0 && <span class="tracking-wide text-pink" aria-hidden="true">{stars(Math.round(rv.avg))}</span>}
+                    {rv.rated > 0 && <span class="font-semibold">{rv.avg.toFixed(1)}</span>}
+                    <span class="text-black/70">{rv.rated > 0 ? `(${rv.count} ${rv.count === 1 ? 'review' : 'reviews'})` : `${rv.count} ${rv.count === 1 ? 'review' : 'reviews'}`}</span>
                   </button>
                 )}
                 <p class="mb-1 text-sm font-semibold text-pink">{p.kicker}</p>
@@ -364,18 +378,19 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                 <p class="mb-6 text-black">{p.short}</p>
                 <div role="tablist" class="mb-5 flex gap-6 border-b border-black/15" aria-label="About this product">
                   <button type="button" role="tab" class="shop-tab" aria-selected="true" data-tab="inside">What's inside</button>
-                  <button type="button" role="tab" class="shop-tab" aria-selected="false" data-tab="reviews">Reviews ({rv.count})</button>
+                  {rv.count > 0 && <button type="button" role="tab" class="shop-tab" aria-selected="false" data-tab="reviews">Reviews ({rv.count})</button>}
                 </div>
                 <div role="tabpanel" data-panel="inside">
                   <ul class="mb-7 space-y-2.5 text-[15px]">
                     {p.inside.map((item) => <li class="flex gap-3"><span class="text-pink" aria-hidden="true">&#9679;</span><span>{item}</span></li>)}
                   </ul>
                 </div>
-                <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...rv} formUrl={reviewFormUrl} /></div>
+                {rv.count > 0 && <div role="tabpanel" data-panel="reviews" hidden><ShopReviews {...rv} formUrl={reviewFormUrl} /></div>}
                 <div class="flex flex-wrap items-center gap-x-6 gap-y-4">
                   <ArrowButton href={p.buy} label={`Buy now, ${money(p.price)}`} variant="dark" />
                   {(p as { details?: string }).details && <a href={(p as { details?: string }).details} target="_blank" rel="noopener" class="text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black">More details</a>}
                   {(p as { login?: string }).login && <a href={(p as { login?: string }).login} target="_blank" rel="noopener" class="text-[15px] font-semibold underline decoration-pink decoration-2 underline-offset-4 hover:decoration-black">Existing student log in</a>}
+                  {rv.count === 0 && <a href={reviewFormUrl} target="_blank" rel="noopener" class="text-[15px] underline decoration-black/30 underline-offset-4 hover:decoration-black">Write a review</a>}
                 </div>
               </template>
             </li>
@@ -454,9 +469,42 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
 </style>
 
 <style>
-  .path-btn { border: 1.5px solid #000; border-radius: 1.25rem; background: #fff; padding: 1.1rem 1rem; font-size: 16px; font-weight: 600; line-height: 1.35; transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease; }
-  .path-btn:hover { border-color: #e040fb; }
-  .path-btn[aria-pressed='true'] { background: #000; color: #fff; border-color: #000; }
+  .path-section { background: radial-gradient(40rem 22rem at 8% 0%, rgba(224, 64, 251, 0.12), transparent 70%), radial-gradient(36rem 24rem at 96% 100%, rgba(213, 185, 219, 0.45), transparent 70%), #f9f1f2; }
+  .path-btn { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.4rem; border: 2px solid #000; border-radius: 1.5rem; background: #fff; padding: 0.7rem 0.5rem; text-align: center; transition: background-color 0.25s ease, color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease; }
+  .path-btn:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 0 #e040fb; }
+  .path-btn[aria-pressed='true'] { background: #000; color: #fff; box-shadow: 5px 5px 0 0 #e040fb; }
+  /* the little pointer joining the chosen card to its path */
+  .path-btn[aria-pressed='true']::after { content: ''; position: absolute; left: 50%; bottom: -11px; width: 16px; height: 16px; background: #000; transform: translateX(-50%) rotate(45deg); border-radius: 3px; }
+  .path-icon { display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: #f4e4f8; color: #000; }
+  .path-icon svg { width: 1.3rem; height: 1.3rem; }
+  .path-btn[aria-pressed='true'] .path-icon { background: #e040fb; }
+  .path-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.25; text-wrap: balance; }
+  @media (min-width: 640px) { .path-btn { padding: 1.4rem 1rem; gap: 0.85rem; } .path-title { font-size: 1.15rem; } .path-icon { width: 2.75rem; height: 2.75rem; } .path-icon svg { width: 1.5rem; height: 1.5rem; } }
+
+  /* phone: who it's for, then the steps, then the quote. Wider screens: the words on the left, the steps on the right. */
+  .path-panel { display: grid; overflow: hidden; border: 2px solid #000; border-radius: 2rem; background: #fff; }
+  .path-for, .path-quote { background: #f4e4f8; padding: 1.5rem; }
+  .path-quote:empty { display: none; }
+  .path-steps { padding: 1.75rem 1.25rem; }
+  @media (min-width: 768px) {
+    .path-panel { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
+    .path-for { grid-column: 1; grid-row: 1; padding: 2.5rem 2.5rem 1.5rem; }
+    .path-quote, .path-quote:empty { display: block; grid-column: 1; grid-row: 2; padding: 0 2.5rem 2.5rem; }
+    .path-steps { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 2.5rem; }
+  }
+  /* numbered steps joined by a line */
+  .path-step { position: relative; padding-left: 2.75rem; padding-bottom: 1.5rem; }
+  .path-step:last-child { padding-bottom: 0; }
+  .path-step:not(:last-child)::before { content: ''; position: absolute; left: calc(1rem - 1px); top: 2rem; bottom: 0; width: 2px; background: #e040fb; }
+  .path-num { position: absolute; left: 0; top: -0.45rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; background: #000; color: #fff; font-size: 14px; font-weight: 600; }
+  .path-item { display: flex; align-items: center; gap: 0.85rem; border: 1.5px solid #000; border-radius: 1.25rem; background: #fff; padding: 0.7rem 0.75rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .path-item:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 0 #e040fb; }
+  .path-item-first { box-shadow: 4px 4px 0 0 #e040fb; }
+  .path-thumb { flex: none; width: 4rem; height: 4rem; overflow: hidden; border-radius: 0.85rem; background: #f7f3f8; }
+  .path-thumb img { width: 100%; height: 100%; object-fit: contain; padding: 0.25rem; mix-blend-mode: multiply; }
+  .path-go { flex: none; display: grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 9999px; background: #000; color: #fff; transition: background-color 0.25s ease, color 0.25s ease; }
+  .path-item:hover .path-go { background: #e040fb; color: #000; }
+  @media (prefers-reduced-motion: reduce) { .path-btn, .path-item { transition: none; transform: none !important; } }
   .shop-chip {
     display: inline-flex;
     align-items: center;
