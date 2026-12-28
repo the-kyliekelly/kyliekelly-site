@@ -53,20 +53,20 @@ const system = [{ label: 'Money-Making Email System', price: money(feat.regularP
 const free = [
   { label: 'Audience Growth Quiz', price: 'Free', href: '/guide', out: false, img: `${freeImg.quiz.src}-480.webp` },
 ];
-// Reviews are quoted word for word. Add one here when a path gets a new one.
+// Reviews are the customer's own words (some shortened). A path can show more than one.
 const paths = [
   { title: 'I’m just getting started', icon: 'M12 21v-9M12 12c0-4 3-6 8-6 0 4-3 6-8 6zM12 15c0-3-2.5-5-7-5 0 3 2.5 5 7 5z', forYou: 'you haven’t got a list yet, or it’s only a handful of people.',
     steps: [{ label: 'Start here', items: free, either: false }, { label: 'Then', items: pick('50-a-day'), either: false }],
-    review: null },
+    reviews: [{ text: 'I went from stuck and overwhelmed to 122 new subscribers - in just days of working with Kylie (all without social media!!) She is great at what she does!! Thank you Kylie!!', name: 'Erin K' }] },
   { title: 'My list isn’t growing', icon: 'M4 19h16M5 15l5-5 3 3 6-7M14 6h5v5', forYou: 'you’ve got a list, but new signups have slowed right down.',
     steps: [{ label: 'Start here', items: pick('50-a-day'), either: false }, { label: 'Then', items: system, either: false }],
-    review: { text: 'Within a month I went from not knowing anything about email marketing to knowing exactly how to grow my list & what emails to send.', name: 'Amanda Mitchell', about: 'on the Money-Making Email System' } },
+    reviews: [{ text: 'Within a month I went from not knowing anything about email marketing to knowing exactly how to grow my list & what emails to send.', name: 'Amanda Mitchell' }] },
   { title: 'I have a list but it isn’t making money', icon: 'M12 3v18M16.5 7.5C15.5 6 14 5.5 12 5.5c-2.5 0-4.2 1.2-4.2 3.1 0 4.4 9 2.2 9 6.6 0 2-1.9 3.3-4.8 3.3-2.2 0-4-.8-4.8-2.3', forYou: 'people are on your list and your emails aren’t turning into sales.',
     steps: [{ label: 'Start here', items: pick('first-sales-email-system'), either: false }, { label: 'Then', items: system, either: false }],
-    review: { text: 'Since purchasing, I’ve sent out 2 emails based on lessons from the program. One had 8 replies which is more than I’ve had before.', name: 'Krystal', about: 'on the Money-Making Email System' } },
+    reviews: [{ text: 'I’m getting regular sales from my email list!! It’s just 2 or 3 sales a week at the moment... but it’s consistent! Thank you Kylie - for everything you are teaching!!', name: 'Harsimrat Kaur' }] },
   { title: 'I want the whole system, start to sales', icon: 'M5 21V4M5 4h11l-2 4 2 4H5', forYou: 'you’d rather have it all in order than piece it together.',
     steps: [{ label: 'Start here', items: system, either: false }, { label: 'Then, if you want me too', items: pick('coaching-group'), either: false }],
-    review: { text: 'What I love about this coaching group is how genuine, real and quiet it is.', name: 'Anne', about: 'on Kylie’s Coaching Group', unrated: true } },
+    reviews: [{ text: 'Since purchasing, I’ve sent out 2 emails based on lessons from the program. One had 8 replies which is more than I’ve had before.', name: 'Krystal' }, { text: 'What I love about this coaching group is how genuine, real and quiet it is.', name: 'Anne', unrated: true }] },
 ];
 
 // Reviews live in src/data/shop-reviews.json (one entry per review, matched to a product by its slug).
@@ -131,7 +131,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
       </div>
       {paths.map((path, n) => (
         <div id={`path-${n}`} data-panel-path={n} hidden={n !== 0}>
-          <div class:list={['path-panel mt-6 sm:mt-8', !path.review && 'path-noquote']}>
+          <div class="path-panel mt-6 sm:mt-8">
             <div class="path-for">
               <h3 class="sr-only">{path.title}</h3>
               <p class="path-lead"><strong class="path-lead-label">This is for you if</strong> <span class="path-lead-text">{path.forYou}</span></p>
@@ -155,13 +155,13 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
               ))}
             </ol>
             <div class="path-quote">
-              {path.review && (
+              {path.reviews.map((r) => (
                 <figure>
-                  {!('unrated' in path.review) && <p class="mb-2 tracking-wide text-pink" aria-label="5 out of 5">{stars(5)}</p>}
-                  <blockquote class="text-[15px] leading-relaxed">&ldquo;{path.review.text}&rdquo;</blockquote>
-                  <figcaption class="mt-3 text-sm"><span class="font-semibold">{path.review.name}</span>, {path.review.about}</figcaption>
+                  {!('unrated' in r) && <p class="mb-2 tracking-wide text-pink" aria-label="5 out of 5">{stars(5)}</p>}
+                  <blockquote class="text-[15px] leading-relaxed">&ldquo;{r.text}&rdquo;</blockquote>
+                  <figcaption class="mt-3 text-sm"><span class="font-semibold">{r.name}</span></figcaption>
                 </figure>
-              )}
+              ))}
             </div>
           </div>
         </div>
@@ -486,20 +486,18 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
   .path-for { padding: 1.75rem 1.5rem 0; }
   .path-quote { padding: 0 1.5rem 1.75rem; }
   .path-quote:empty { display: none; }
-  .path-noquote .path-quote { display: none; }
   .path-steps { padding: 1.75rem 1.25rem; }
   .path-lead-label { display: block; margin-bottom: 0.6rem; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b01fc6; }
   .path-lead-text { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; line-height: 1.35; }
   .path-lead-text::first-letter { text-transform: uppercase; }
   .path-quote figure { border-left: 3px solid #e040fb; padding-left: 1.1rem; }
+  .path-quote figure + figure { margin-top: 1.5rem; }
   @media (min-width: 640px) { .path-heading { gap: 0.9rem; margin-bottom: 1.5rem; letter-spacing: 0.22em; } .path-heading::before, .path-heading::after { width: 2.5rem; } .path-lead-text { font-size: 1.8rem; } }
   @media (min-width: 768px) {
     .path-panel { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
     .path-for { grid-column: 1; grid-row: 1; padding: 2.5rem 2.5rem 1.5rem; border-right: 1px solid rgba(0, 0, 0, 0.15); }
     .path-quote, .path-quote:empty { display: block; grid-column: 1; grid-row: 2; padding: 0 2.5rem 2.5rem; border-right: 1px solid rgba(0, 0, 0, 0.15); }
     .path-steps { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 2.5rem; }
-    .path-noquote .path-for { grid-row: 1 / span 2; display: flex; flex-direction: column; justify-content: center; padding-bottom: 2.5rem; }
-    .path-noquote .path-quote { display: none; }
   }
   /* numbered steps joined by a line */
   .path-step { position: relative; padding-left: 2.75rem; padding-bottom: 1.5rem; }
