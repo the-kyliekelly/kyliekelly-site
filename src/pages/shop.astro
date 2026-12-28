@@ -43,15 +43,21 @@ const money = (n: number) => `$${n}`;
 
 // "Pick your starting point": four starting points, each with its own steps. Prices and checkout links come from the
 // product list, so they only change in one place. A product that is hidden simply drops out of its path.
+// One sentence on each card: what it is and what they get.
+const cardLines: Record<string, string> = {
+  '50-a-day': 'Nine short video lessons and a 30 day action plan to grow your list without social media.',
+  'first-sales-email-system': 'Write a clear sales email that still sounds like you, then plan your next four.',
+  'coaching-group': 'Weekly coaching by voice note and direct access to me when you’re stuck.',
+};
 const pick = (slug: string) => {
   const found = products.find((p) => p.slug === slug);
   if (!found) return [];
   const img = (found as { image?: { src: string } }).image;
-  return [{ label: found.title, price: money(found.price), href: found.buy, out: true, img: img ? `${img.src}-480.webp` : '' }];
+  return [{ label: found.title, line: cardLines[slug], price: money(found.price), href: found.buy, out: true, img: img ? `${img.src}-480.webp` : '' }];
 };
-const system = [{ label: 'Money-Making Email System', price: money(feat.regularPrice), note: feat.paymentPlan, href: feat.buy, out: true, img: `${feat.mockup.src}-480.webp` }];
+const system = [{ label: 'Money-Making Email System', line: 'My complete email course: grow a list of the right people, build a relationship and sell to them, without relying on social media.', price: money(feat.regularPrice), note: feat.paymentPlan, href: feat.buy, out: true, img: `${feat.mockup.src}-480.webp` }];
 const free = [
-  { label: 'Audience Growth Quiz', price: 'Free', href: '/guide', out: false, img: `${freeImg.quiz.src}-480.webp` },
+  { label: 'Audience Growth Quiz', line: 'Answer 6 quick questions and get the list building strategy most likely to work for your business right now.', price: 'Free', href: '/guide', out: false, img: `${freeImg.quiz.src}-480.webp` },
 ];
 // Reviews are the customer's own words (some shortened). A path can show more than one.
 const paths = [
@@ -146,7 +152,9 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
                       {step.either && i > 0 && <p class="my-2 text-center text-sm font-semibold">or</p>}
                       <a href={it.href} target={it.out ? '_blank' : undefined} rel={it.out ? 'noopener' : undefined} class:list={['path-item group', s === 0 && 'path-item-first']}>
                         {it.img && <span class="path-thumb"><img src={it.img} alt="" loading="lazy" decoding="async" /></span>}
-                        <span class="min-w-0 flex-1"><span class="block text-[15px] font-semibold leading-snug sm:text-base">{it.label}</span><span class="mt-0.5 block font-serif text-lg font-bold">{it.price}{'note' in it && <span class="ml-2 whitespace-nowrap font-sans text-[13px] font-normal">{it.note}</span>}</span></span>
+                        <span class="path-name text-[15px] font-semibold leading-snug sm:text-base">{it.label}</span>
+                        {it.line && <span class="path-line text-sm leading-snug text-black/75">{it.line}</span>}
+                        <span class="path-price font-serif text-lg font-bold">{it.price}{'note' in it && <span class="ml-2 whitespace-nowrap font-sans text-[13px] font-normal">{it.note}</span>}</span>
                         <span class="path-go" aria-hidden="true"><svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d={arrow} /></svg></span>
                       </a>
                     </div>
@@ -504,7 +512,9 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
   .path-step:last-child { padding-bottom: 0; }
   .path-step:not(:last-child)::before { content: ''; position: absolute; left: calc(1rem - 1px); top: 2rem; bottom: 0; width: 2px; background: #e040fb; }
   .path-num { position: absolute; left: 0; top: -0.45rem; display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 9999px; background: #000; color: #fff; font-size: 14px; font-weight: 600; }
-  .path-item { display: flex; align-items: center; gap: 0.85rem; border: 1.5px solid #000; border-radius: 1.25rem; background: #fff; padding: 0.7rem 0.75rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .path-item { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'thumb name go' 'line line line' 'price price price'; align-items: center; column-gap: 0.85rem; border: 1.5px solid #000; border-radius: 1.25rem; background: #fff; padding: 0.7rem 0.75rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+  .path-thumb { grid-area: thumb; } .path-name { grid-area: name; } .path-line { grid-area: line; margin-top: 0.6rem; } .path-price { grid-area: price; margin-top: 0.35rem; } .path-go { grid-area: go; }
+  @media (min-width: 640px) { .path-item { grid-template-areas: 'thumb name go' 'thumb line go' 'thumb price go'; } .path-line { margin-top: 0.3rem; } .path-price { margin-top: 0.15rem; } }
   .path-item:hover { transform: translateY(-3px); box-shadow: 5px 5px 0 0 #e040fb; }
   .path-item-first { box-shadow: 4px 4px 0 0 #e040fb; }
   .path-thumb { flex: none; width: 4rem; height: 4rem; overflow: hidden; border-radius: 0.85rem; background: #f7f3f8; }
