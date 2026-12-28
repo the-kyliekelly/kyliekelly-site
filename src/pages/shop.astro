@@ -41,7 +41,7 @@ const savings = feat.regularPrice - feat.presalePrice;
 const studentHub = 'https://students.kyliekelly.com/login';
 const money = (n: number) => `$${n}`;
 
-// "I'm at the point where...": four starting points, each with its own steps. Prices and checkout links come from the
+// "Tap the one that sounds like you": four starting points, each with its own steps. Prices and checkout links come from the
 // product list, so they only change in one place. A product that is hidden simply drops out of its path.
 const pick = (slug: string) => {
   const found = products.find((p) => p.slug === slug);
@@ -59,7 +59,7 @@ const paths = [
   { title: 'I’m just getting started', icon: 'M12 21v-9M12 12c0-4 3-6 8-6 0 4-3 6-8 6zM12 15c0-3-2.5-5-7-5 0 3 2.5 5 7 5z', forYou: 'you haven’t got a list yet, or it’s only a handful of people.',
     steps: [{ label: 'Start here', items: free, either: true }, { label: 'Then', items: pick('50-a-day'), either: false }],
     review: { text: 'Email marketing isn’t so scary any more...', name: 'Rona De Witt', about: 'on the Skool community' } },
-  { title: 'My list isn’t growing', icon: 'M4 19h16M5 15l5-5 3 3 6-7M14 6h5v5', forYou: 'you’ve got a list, but new sign-ups have slowed right down.',
+  { title: 'My list isn’t growing', icon: 'M4 19h16M5 15l5-5 3 3 6-7M14 6h5v5', forYou: 'you’ve got a list, but new signups have slowed right down.',
     steps: [{ label: 'Start here', items: pick('50-a-day'), either: false }, { label: 'Then', items: system, either: false }],
     review: { text: 'Within a month I went from not knowing anything about email marketing to knowing exactly how to grow my list & what emails to send.', name: 'Amanda Mitchell', about: 'on the Money-Making Email System' } },
   { title: 'I have a list but it isn’t making money', icon: 'M12 3v18M16.5 7.5C15.5 6 14 5.5 12 5.5c-2.5 0-4.2 1.2-4.2 3.1 0 4.4 9 2.2 9 6.6 0 2-1.9 3.3-4.8 3.3-2.2 0-4-.8-4.8-2.3', forYou: 'people are on your list and your emails aren’t turning into sales.',
@@ -105,7 +105,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
 ---
 <Layout title="Digital Product Shop: Email Marketing Courses & Templates | Kylie Kelly" description="Courses, templates and coaching for growing your email list without social media. Pick the one thing you need and start today.">
   <!-- HERO: kept short so the four starting points show on the first screen -->
-  <section class="relative overflow-hidden bg-black px-6 py-6 text-center text-white sm:py-9">
+  <section class="relative overflow-hidden bg-black px-6 py-10 text-center text-white sm:py-14">
     <div class="pointer-events-none absolute -left-24 top-1/2 h-[26rem] w-[26rem] -translate-y-1/2 rounded-full bg-pink/25 blur-[120px]" aria-hidden="true"></div>
     <div class="pointer-events-none absolute -right-24 top-0 h-[22rem] w-[22rem] rounded-full bg-pink/20 blur-[120px]" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-5xl">
@@ -121,8 +121,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
   <!-- WHERE ARE YOU AT: four cards, one path open at a time -->
   <section class="path-section px-4 py-7 sm:px-6 sm:py-10" aria-label="Where are you at">
     <div class="mx-auto max-w-5xl">
-      <h2 class="mb-1 text-center font-serif text-[1.75rem] font-bold italic leading-tight text-balance sm:text-5xl">I&rsquo;m at the point where&hellip;</h2>
-      <p class="mb-5 text-center text-[15px] sm:mb-7 sm:text-[17px]">Tap the one that sounds like you.</p>
+      <h2 class="path-heading">Tap the one that <span class="path-hl">sounds like you.</span></h2>
       <div class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4" role="group" aria-label="Where you are at">
         {paths.map((path, n) => (
           <button type="button" class="path-btn" data-path={n} aria-pressed={n === 0 ? 'true' : 'false'} aria-controls={`path-${n}`}>
@@ -136,7 +135,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
           <div class="path-panel mt-6 sm:mt-8">
             <div class="path-for">
               <h3 class="sr-only">{path.title}</h3>
-              <p class="font-serif text-[1.45rem] italic leading-snug sm:text-[1.9rem]"><strong class="font-bold">This is for you if</strong> {path.forYou}</p>
+              <p class="path-lead"><strong class="path-lead-label">This is for you if</strong> <span class="path-lead-text">{path.forYou}</span></p>
             </div>
             <ol class="path-steps">
               {path.steps.filter((step) => step.items.length).map((step, s) => (
@@ -158,10 +157,10 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
             </ol>
             <div class="path-quote">
               {path.review && (
-                <figure class="rounded-[1.5rem] bg-white p-5 sm:p-6">
+                <figure>
                   {!('unrated' in path.review) && <p class="mb-2 tracking-wide text-pink" aria-label="5 out of 5">{stars(5)}</p>}
                   <blockquote class="text-[15px] leading-relaxed">&ldquo;{path.review.text}&rdquo;</blockquote>
-                  <figcaption class="mt-3 text-sm text-black/70"><span class="font-semibold text-black">{path.review.name}</span>, {path.review.about}</figcaption>
+                  <figcaption class="mt-3 text-sm"><span class="font-semibold">{path.review.name}</span>, {path.review.about}</figcaption>
                 </figure>
               )}
             </div>
@@ -481,15 +480,23 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
   .path-title { font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1rem; line-height: 1.25; text-wrap: balance; }
   @media (min-width: 640px) { .path-btn { padding: 1.4rem 1rem; gap: 0.85rem; } .path-title { font-size: 1.15rem; } .path-icon { width: 2.75rem; height: 2.75rem; } .path-icon svg { width: 1.5rem; height: 1.5rem; } }
 
+  .path-heading { margin-bottom: 1.25rem; text-align: center; font-family: 'Playfair Display', Georgia, serif; font-weight: 700; font-size: 1.6rem; line-height: 1.2; text-wrap: balance; }
+  .path-hl { font-style: italic; color: #e040fb; }
   /* phone: who it's for, then the steps, then the quote. Wider screens: the words on the left, the steps on the right. */
   .path-panel { display: grid; overflow: hidden; border: 2px solid #000; border-radius: 2rem; background: #fff; }
-  .path-for, .path-quote { background: #f4e4f8; padding: 1.5rem; }
+  .path-for { padding: 1.75rem 1.5rem 0; }
+  .path-quote { padding: 0 1.5rem 1.75rem; }
   .path-quote:empty { display: none; }
   .path-steps { padding: 1.75rem 1.25rem; }
+  .path-lead-label { display: block; margin-bottom: 0.6rem; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: #b01fc6; }
+  .path-lead-text { display: block; font-family: 'Playfair Display', Georgia, serif; font-size: 1.4rem; line-height: 1.35; }
+  .path-lead-text::first-letter { text-transform: uppercase; }
+  .path-quote figure { border-left: 3px solid #e040fb; padding-left: 1.1rem; }
+  @media (min-width: 640px) { .path-heading { margin-bottom: 1.75rem; font-size: 2.5rem; } .path-lead-text { font-size: 1.8rem; } }
   @media (min-width: 768px) {
     .path-panel { grid-template-columns: 1fr 1fr; grid-template-rows: auto 1fr; }
-    .path-for { grid-column: 1; grid-row: 1; padding: 2.5rem 2.5rem 1.5rem; }
-    .path-quote, .path-quote:empty { display: block; grid-column: 1; grid-row: 2; padding: 0 2.5rem 2.5rem; }
+    .path-for { grid-column: 1; grid-row: 1; padding: 2.5rem 2.5rem 1.5rem; border-right: 1px solid rgba(0, 0, 0, 0.15); }
+    .path-quote, .path-quote:empty { display: block; grid-column: 1; grid-row: 2; padding: 0 2.5rem 2.5rem; border-right: 1px solid rgba(0, 0, 0, 0.15); }
     .path-steps { grid-column: 2; grid-row: 1 / span 2; align-self: center; padding: 2.5rem; }
   }
   /* numbered steps joined by a line */
@@ -671,7 +678,7 @@ const bandOf = (n: number) => (priceBands.find((b) => b.test(n)) ?? priceBands[0
 </script>
 
 <script>
-  // "I'm at the point where...": show the path for the tapped button.
+  // "Tap the one that sounds like you": show the path for the tapped button.
   const pathBtns = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-path]'));
   const pathPanels = Array.from(document.querySelectorAll<HTMLElement>('[data-panel-path]'));
   pathBtns.forEach((btn) => btn.addEventListener('click', () => {
