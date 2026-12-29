@@ -5,6 +5,9 @@
 // page) once it has an entry here: the pin image from public/images/blog and a short topic label.
 /** image is the Pinterest pin graphic (placeholder: a stand-in cover that is not offered to Pinterest); a post without one has no pin button, pin block or share image. */
 export const blogCovers: Record<string, { image?: string; topic: string; placeholder?: boolean }> = {
+  '2026-income-report': {
+    topic: 'Business',
+  },
   'choose-a-marketing-strategy': {
     topic: 'Visibility',
   },
