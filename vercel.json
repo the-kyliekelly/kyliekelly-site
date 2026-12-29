@@ -447,6 +447,16 @@
       "permanent": true
     },
     {
+      "source": "/sally",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
+      "source": "/sally/",
+      "destination": "/shop",
+      "permanent": true
+    },
+    {
       "source": "/birthday-bash-info",
       "destination": "/",
       "permanent": true
