@@ -60,6 +60,9 @@ export interface FeedPage {
   };
 }
 
+// Offers that have closed. A "Links mentioned" line that points at one is left out of the page.
+const CLOSED_OFFER_LINKS = /thrivecart\.com\/(?:spotlight-club|bundle-like-a-boss-get-it-done-week|the-power-of-the-9-grid-masterclass)\b/i;
+
 export function parseFeedNotes(ep: Episode): FeedPage {
   let html = (ep.notesHtml ?? '').replace(/href='([^']*)'/g, 'href="$1"').replace(/&apos;/g, "'");
 
@@ -130,7 +133,7 @@ export function parseFeedNotes(ep: Episode): FeedPage {
         ep.buzzId && ep.listenPage
           ? { id: ep.buzzId, src: `${ep.listenPage}.js?container_id=buzzsprout-player-${ep.buzzId}&player=small` }
           : null,
-      links,
+      links: links.filter((l) => !CLOSED_OFFER_LINKS.test(l)),
       takeaways,
       sections: [],
       guestSection: guestHtml ? { id: 'guest', title: `About ${name}`, html: guestHtml } : null,
