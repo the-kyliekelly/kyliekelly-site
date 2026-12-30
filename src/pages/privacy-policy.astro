@@ -2,7 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 // Policy text carried over word for word from the previous kyliekelly.com site.
-// Added since: Contact Form Messages, Voice Messages, Email Sign-up Forms and Spam Protection, How We Use AI, and the Google Analytics / Vercel Web Analytics / Meta Pixel wording (updated 11 Nov 2026), and the Senja / Mux testimonials wording (20 Dec 2026).
+// Added since: Contact Form Messages, Voice Messages, Email Sign-up Forms and Spam Protection, How We Use AI, and the Google Analytics / Vercel Web Analytics / Meta Pixel wording (updated 11 Nov 2026), and the Senja / Mux testimonials wording (20 Dec 2026), and our own testimonial form (30 Dec 2026).
 type Block = string | { lead: string; text: string } | { list: string[] };
 interface Section {
   id?: string;
@@ -216,6 +216,17 @@ const privacy: Section[] = [
     ],
   },
   {
+    id: 'testimonials',
+    title: 'Testimonials You Leave With Us',
+    blocks: [
+      'When you leave a testimonial using our form at kindwords.kyliekelly.com, we collect your name, your email address, your star rating, what your testimonial is about and what you write. Your title, website, photo and video are optional. Testimonials you gave us earlier through Senja are now kept in the same place.',
+      'Once we approve a testimonial, your words, rating, name, title, photo, video and the date may appear on our testimonial page. The form asks your permission to share your words, name, photo and video on our website, in our emails and on social media. We do not show your email address or website on the testimonial page. We may shorten what you wrote, without changing what you meant.',
+      'Your testimonial, photo and video are stored with our website host (Vercel) in the United States. When you send it, your name, email address, star rating and what it is about are also sent through Vercel to an automation service (Zapier), which emails a notice to hello@kyliekelly.com. We use your email address to contact you about your testimonial and to send the thank-you offered on the form. We do not add you to our email newsletter unless you separately sign up for it.',
+      'The testimonial pages do not use advertising cookies or the Meta Pixel. Their fonts load from Google, which receives technical details such as your IP address when they do.',
+      'We keep testimonials for as long as we use them. You can ask us to change or delete yours at any time by emailing hello@kyliekelly.com. We will take it off our testimonial page and do what we reasonably can about other places we have shared it, but we cannot control copies other people have already shared.',
+    ],
+  },
+  {
     id: 'ai',
     title: 'How We Use AI',
     blocks: [
@@ -298,7 +309,7 @@ const privacy: Section[] = [
     <div class="max-w-2xl mx-auto">
       <p class="text-pink text-xs uppercase tracking-widest font-semibold mb-3">The fine print</p>
       <h1 class="text-3xl sm:text-4xl font-bold mb-4">Privacy Policy &amp; Terms and Conditions</h1>
-      <p class="text-sm text-black/70 mb-8">Last updated: 20 December 2026</p>
+      <p class="text-sm text-black/70 mb-8">Last updated: 30 December 2026</p>
       <p class="text-black mb-8">
         By using this website, you agree to the following Terms and Conditions and Privacy Policy. Please read them carefully before using this website.
       </p>
