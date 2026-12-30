@@ -3,7 +3,7 @@
 // recent posts). The "In this post" list sits after the intro and links to every h2 (plain links, no script).
 import { Image } from 'astro:assets';
 import Layout from './Layout.astro';
-import allPosts from '../data/blog-posts.json';
+import allPosts from '../lib/posts';
 import AboutBlogger from '../components/AboutBlogger.astro';
 import { bannerFor, blogCovers, prepareBlogHtml } from '../lib/blog';
 import { highlightPhrases } from '../lib/showNotes';

@@ -5,6 +5,9 @@
 // page) once it has an entry here: the pin image from public/images/blog and a short topic label.
 /** image is the Pinterest pin graphic (placeholder: a stand-in cover that is not offered to Pinterest); a post without one has no pin button, pin block or share image. */
 export const blogCovers: Record<string, { image?: string; topic: string; placeholder?: boolean }> = {
+  'collaboration-marketing-for-entrepreneurs': {
+    topic: 'List growth',
+  },
   '2026-income-report': {
     topic: 'Business',
   },
@@ -77,7 +80,7 @@ export const blogCovers: Record<string, { image?: string; topic: string; placeho
 };
 
 import type { ImageMetadata } from 'astro';
-import allPosts from '../data/blog-posts.json';
+import allPosts from './posts';
 
 // Free stock photos in src/assets/blog-banners/pexels (see SOURCES.txt there), in this order. A post's photo is picked
 // by its place in the blog (newest first), so neighbouring posts get different photos. The same photo is its banner, its

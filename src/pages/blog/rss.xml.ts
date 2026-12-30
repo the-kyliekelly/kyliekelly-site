@@ -1,7 +1,7 @@
 // The blog's feed (/blog/rss.xml): the newest posts, each with its cover image. Readers, Zapier and Pinterest's
 // RSS auto-publish can pick new posts up from here. Podcast episodes have their own feed in Buzzsprout.
 import type { APIRoute } from 'astro';
-import posts from '../../data/blog-posts.json';
+import posts from '../../lib/posts';
 import { blogCovers } from '../../lib/blog';
 
 const SITE = 'https://kyliekelly.com';

@@ -1,6 +1,6 @@
 // Episodes for the homepage and the podcast page.
 // Read from the podcast feed at build time, with the episode library as a backup.
-import episodePosts from '../data/blog-posts.json';
+import episodePosts from './posts';
 import topicRules from '../data/topic-rules.json';
 import { guestFromTitle } from './guests';
 import { topicsFor, type TopicRules } from './topics';
