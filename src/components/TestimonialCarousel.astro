@@ -1,6 +1,7 @@
 ---
 // The "Real students. Real results." testimonial block, used on the Work With Me page.
 // A pink band with a row of cards you can swipe, drag or step through with the arrows.
+// The row goes round and round, so it is full on both sides from the start and never runs out.
 // The quotes live in src/data/testimonials.json (word for word from Kylie's approved testimonials).
 import testimonials from '../data/testimonials.json';
 
@@ -11,6 +12,8 @@ const looks = [
   { card: 'bg-black text-white', name: 'text-pink', rot: '-0.5deg' },
   { card: 'bg-[#fbe6f7] text-black', name: 'text-pink-deep', rot: '1.5deg' },
 ];
+// Where the row loops, the last card sits beside the first, so they must not share a look.
+const lookFor = (i: number) => looks[i === testimonials.length - 1 && i % looks.length === 0 ? 2 : i % looks.length];
 const arrow = 'M3 8h10M9 4l4 4-4 4';
 ---
 <section class="tm-band relative overflow-hidden bg-pink px-0 py-16 text-black sm:py-24" aria-label="Client testimonials">
@@ -19,9 +22,9 @@ const arrow = 'M3 8h10M9 4l4 4-4 4';
     <h2 class="mb-10 text-3xl font-bold text-balance sm:mb-12 sm:text-4xl">Real students. <span class="script-accent italic text-white">Real results.</span></h2>
   </div>
 
-  <div class="tm-track flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-10 pt-4 sm:gap-6 sm:px-[max(1.5rem,calc((100vw-72rem)/2+1.5rem))]" data-tm-track tabindex="0" role="region" aria-label="Testimonials, scroll sideways to read more">
+  <div class="tm-track flex snap-x snap-mandatory gap-5 overflow-x-auto px-6 pb-10 pt-4 sm:gap-6" data-tm-track tabindex="0" role="region" aria-label="Testimonials, scroll sideways to read more">
     {testimonials.map((t, i) => {
-      const l = looks[i % looks.length];
+      const l = lookFor(i);
       return (
         <figure data-tm-card class={`tm-card flex w-[82vw] max-w-[380px] flex-none snap-center flex-col rounded-[2.25rem] p-8 shadow-[0_24px_60px_rgba(0,0,0,0.18)] sm:w-[360px] sm:p-9 ${l.card}`} style={`--r:${l.rot}`}>
           <p class="mb-5 text-lg tracking-[0.2em] text-pink" role="img" aria-label="5 stars">★★★★★</p>
@@ -33,11 +36,11 @@ const arrow = 'M3 8h10M9 4l4 4-4 4';
   </div>
 
   <div class="mx-auto flex max-w-6xl items-center justify-center gap-5 px-6">
-    <button type="button" data-tm-prev aria-label="Previous testimonial" class="grid h-12 w-12 place-items-center rounded-full bg-black text-white transition duration-300 hover:bg-white hover:text-black disabled:cursor-default disabled:opacity-30 disabled:hover:bg-black disabled:hover:text-white">
+    <button type="button" data-tm-prev aria-label="Previous testimonial" class="grid h-12 w-12 place-items-center rounded-full bg-black text-white transition duration-300 hover:bg-white hover:text-black">
       <svg viewBox="0 0 16 16" class="h-4 w-4 rotate-180" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
     </button>
     <p class="min-w-[4.5rem] text-center text-sm font-semibold tabular-nums" aria-live="polite"><span data-tm-now>1</span> / {testimonials.length}</p>
-    <button type="button" data-tm-next aria-label="Next testimonial" class="grid h-12 w-12 place-items-center rounded-full bg-black text-white transition duration-300 hover:bg-white hover:text-black disabled:cursor-default disabled:opacity-30 disabled:hover:bg-black disabled:hover:text-white">
+    <button type="button" data-tm-next aria-label="Next testimonial" class="grid h-12 w-12 place-items-center rounded-full bg-black text-white transition duration-300 hover:bg-white hover:text-black">
       <svg viewBox="0 0 16 16" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
     </button>
   </div>
@@ -59,11 +62,22 @@ const arrow = 'M3 8h10M9 4l4 4-4 4';
 <script>
   document.querySelectorAll<HTMLElement>('.tm-band').forEach((band) => {
     const track = band.querySelector<HTMLElement>('[data-tm-track]');
-    const cards = Array.from(band.querySelectorAll<HTMLElement>('[data-tm-card]'));
+    const originals = Array.from(band.querySelectorAll<HTMLElement>('[data-tm-card]'));
     const prev = band.querySelector<HTMLButtonElement>('[data-tm-prev]');
     const next = band.querySelector<HTMLButtonElement>('[data-tm-next]');
     const now = band.querySelector<HTMLElement>('[data-tm-now]');
-    if (!track || !cards.length || !prev || !next) return;
+    if (!track || originals.length < 2 || !prev || !next) return;
+
+    // A copy of the whole set goes on each side. The copies are hidden from screen readers.
+    const copies = () => originals.map((c) => {
+      const copy = c.cloneNode(true) as HTMLElement;
+      copy.setAttribute('aria-hidden', 'true');
+      return copy;
+    });
+    track.prepend(...copies());
+    track.append(...copies());
+    const cards = Array.from(track.querySelectorAll<HTMLElement>('[data-tm-card]'));
+    const count = originals.length;
 
     // Which card sits closest to the middle of the row right now.
     const nearest = () => {
@@ -76,32 +90,44 @@ const arrow = 'M3 8h10M9 4l4 4-4 4';
       });
       return best;
     };
+    const centreOn = (c: HTMLElement) => { track.scrollLeft = c.offsetLeft + c.offsetWidth / 2 - track.clientWidth / 2; };
 
+    // Once the row comes to rest on a copy, jump to the same card in the real set. It looks identical.
+    let down = false; let startX = 0; let startLeft = 0; let moved = false;
+    const recentre = () => {
+      if (down) return;
+      const i = nearest();
+      if (i >= count && i < count * 2) return;
+      track.scrollLeft += cards[count + (i % count)].offsetLeft - cards[i].offsetLeft;
+    };
+
+    let current = 0;
+    let settle = 0;
     const update = () => {
-      const atStart = track.scrollLeft <= 4;
-      const atEnd = track.scrollLeft + track.clientWidth >= track.scrollWidth - 4;
-      prev.disabled = atStart;
-      next.disabled = atEnd;
-      if (now) now.textContent = String(atEnd ? cards.length : atStart ? 1 : nearest() + 1);
+      current = nearest() % count;
+      if (now) now.textContent = String(current + 1);
     };
 
     const step = (dir: number) => {
-      const c = cards[0];
-      const w = c.offsetWidth + parseFloat(getComputedStyle(track).columnGap || '24');
+      recentre();
+      const w = cards[0].offsetWidth + parseFloat(getComputedStyle(track).columnGap || '24');
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       track.scrollBy({ left: dir * w, behavior: reduce ? 'auto' : 'smooth' });
     };
     prev.addEventListener('click', () => step(-1));
     next.addEventListener('click', () => step(1));
-    track.addEventListener('scroll', () => requestAnimationFrame(update), { passive: true });
+    track.addEventListener('scroll', () => {
+      requestAnimationFrame(update);
+      window.clearTimeout(settle);
+      settle = window.setTimeout(recentre, 160);
+    }, { passive: true });
     track.addEventListener('keydown', (e) => {
       if (e.key === 'ArrowRight') { e.preventDefault(); step(1); }
       if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
     });
-    window.addEventListener('resize', update);
+    window.addEventListener('resize', () => centreOn(cards[count + current]));
 
     // Drag with a mouse (touch already swipes natively).
-    let down = false; let startX = 0; let startLeft = 0; let moved = false;
     track.addEventListener('pointerdown', (e) => {
       if (e.pointerType !== 'mouse') return;
       down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
@@ -116,10 +142,13 @@ const arrow = 'M3 8h10M9 4l4 4-4 4';
       if (!down) return;
       down = false;
       track.classList.remove('is-dragging');
+      window.clearTimeout(settle);
+      settle = window.setTimeout(recentre, 600);
     };
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
 
+    centreOn(cards[count]);
     update();
   });
 </script>
