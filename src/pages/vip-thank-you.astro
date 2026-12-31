@@ -1,9 +1,8 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import CrossingRibbons from '../components/CrossingRibbons.astro';
-import FooterMarquee from '../components/FooterMarquee.astro';
 ---
-<Layout title="You're on the VIP list | Kylie Kelly" noindex bare>
+<Layout title="You're on the VIP list | Kylie Kelly" noindex bare fullFooter>
   <section class="thanks-glow bg-black px-6 py-14 text-center text-white sm:py-20">
     <img src="/images/about/kylie-disco.jpg" width="560" height="840" alt="Kylie holding up a disco ball with a drink in hand" class="mx-auto w-52 rounded-t-full border-4 border-pink sm:w-64" />
     <p class="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-[#d4ff3a]">✦ Inner Circle ✦</p>
@@ -40,9 +39,8 @@ import FooterMarquee from '../components/FooterMarquee.astro';
     </div>
   </section>
 
-  <section class="thanks-glow overflow-hidden bg-black pt-16 text-center text-white">
+  <section class="thanks-close bg-black py-16 text-center text-white">
     <p class="px-6 font-serif text-3xl font-bold sm:text-4xl">Cheering you on always,<br />Kylie x</p>
-    <div class="mt-10 pb-6 font-serif text-[clamp(4rem,11vw,9rem)] text-white/20"><FooterMarquee /></div>
   </section>
 
   <script>
@@ -53,5 +51,8 @@ import FooterMarquee from '../components/FooterMarquee.astro';
 <style>
   .thanks-glow {
     background-image: radial-gradient(circle at 50% 25%, rgba(224, 64, 251, 0.35), transparent 55%);
+  }
+  .thanks-close {
+    background-image: radial-gradient(ellipse at 50% 45%, rgba(224, 64, 251, 0.35), transparent 55%);
   }
 </style>
