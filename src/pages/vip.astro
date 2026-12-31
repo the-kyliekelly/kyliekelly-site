@@ -73,22 +73,6 @@ const notForYou = [
     </div>
   </section>
 
-  <section class="px-6 pt-14 text-center">
-    <div class="mx-auto max-w-5xl">
-      <h2 class="font-serif text-4xl font-bold sm:text-5xl">Why <em>me?</em></h2>
-      <ul class="mt-10 grid gap-10 sm:grid-cols-3">
-        {proof.map(([num, label]) => (
-          <li>
-            <span class="block font-serif text-6xl font-bold">{num}</span>
-            <span class="mx-auto mt-3 block h-1.5 w-14 rounded-full bg-[#d4ff3a]" aria-hidden="true"></span>
-            <span class="mx-auto mt-3 block max-w-[16rem]">{label}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="mt-8 text-xs text-muted">The six figures is revenue, before expenses. These are my own results, so I can't promise you the same.</p>
-    </div>
-  </section>
-
   <CrossingRibbons first={['INNER CIRCLE', 'VIP LIST', 'MARCH 2027']} />
 
   <section class="px-6 py-14 sm:py-20">
@@ -102,6 +86,19 @@ const notForYou = [
         <p class="mt-4 text-lg">So I'm putting together the Inner Circle - a small group of women, with me in your corner for a <strong class="font-semibold">whole year</strong>. You get the community AND the implementation (so all of those ideas actually get done!!)</p>
         <p class="mt-4 text-lg">Together we'll work out what to focus on, get you in front of new people and sell the thing you've already made.</p>
       </div>
+    </div>
+
+    <div class="mx-auto mt-16 max-w-5xl rounded-[2rem] bg-offwhite px-6 py-12 text-center text-black shadow-[14px_14px_0_#e040fb] sm:px-10 sm:py-14">
+      <h2 class="font-serif text-4xl font-bold sm:text-6xl">Why <em class="text-pink">me?</em></h2>
+      <ul class="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-black/15">
+        {proof.map(([num, label]) => (
+          <li class="sm:px-6">
+            <span class="block whitespace-nowrap font-serif text-6xl font-bold text-black lg:text-7xl">{num}</span>
+            <span class="mx-auto mt-4 block max-w-[16rem]">{label}</span>
+          </li>
+        ))}
+      </ul>
+      <p class="mt-10 text-xs text-black/60">The six figures is revenue, before expenses. These are my own results, so I can't promise you the same.</p>
     </div>
 
     <div class="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-2">
@@ -173,19 +170,19 @@ const notForYou = [
     </div>
   </section>
 
-  <section class="closing bg-black pt-16 pb-8 text-center text-white sm:pt-24">
-    <div class="px-6">
-      <h2 class="font-serif text-5xl font-bold sm:text-7xl">Want in <em class="text-pink">first?</em></h2>
-      <p class="mx-auto mt-5 max-w-md text-lg">Invitations go to the VIP list first, in early February 2027.</p>
-      <a href="#join" class="btn-pink mt-8 !px-10 !py-4 !font-semibold">Join the VIP list ↑</a>
+  <section class="px-6 pb-20 pt-4">
+    <div class="mx-auto grid max-w-4xl items-center gap-10 text-center md:grid-cols-[320px_1fr] md:text-left">
+      <img src="/images/hero-7.jpg" width="600" height="900" alt="Kylie laughing and holding up a disco ball" loading="lazy" class="mx-auto aspect-[4/5] w-full max-w-[300px] rounded-t-full object-cover shadow-[12px_12px_0_#d4ff3a]" />
+      <div>
+      <h2 class="font-serif text-5xl font-bold sm:text-7xl">Want in <em>first?</em></h2>
+      <p class="mx-auto mt-5 md:mx-0 max-w-md text-lg">Invitations go to the VIP list first, in early February 2027.</p>
+      <a href="#join" class="btn-pink mt-8 !bg-black !px-10 !py-4 !font-semibold !text-[#e1ff6b]">Join the VIP list ↑</a>
+      </div>
     </div>
   </section>
 </Layout>
 
 <style>
-  .closing {
-    background-image: radial-gradient(ellipse at 50% 42%, rgba(224, 64, 251, 0.35), transparent 58%);
-  }
   .vip-hero {
     background-image: radial-gradient(circle at 18% 70%, rgba(224, 64, 251, 0.38), transparent 45%), radial-gradient(circle at 90% 0%, rgba(213, 185, 219, 0.22), transparent 40%);
   }
