@@ -15,9 +15,9 @@ const earlyPrice = Date.now() < Date.parse(PRICE_RISES);
 
 // The three steps, shown as a menu at the top of the page.
 const menu = [
-  { num: '01', title: 'Start for free', line: 'Take the 60-second quiz and join the free Email Marketing Skool community.', href: '#step-01', cta: 'See the details', tint: 'bg-white' },
-  { num: '02', title: 'The Money-Making Email System', line: 'My signature email course: start, grow, nurture and sell, all in one place.', href: '#step-02', cta: 'See the details', tint: 'bg-white' },
-  { num: '03', title: 'The KK Digital Product Shop', line: 'Grab-and-go courses, templates and trainings, plus the Coaching Group.', href: '#step-03', cta: 'Explore the shop', tint: 'bg-white' },
+  { title: 'Start for free', line: 'Take the 60-second quiz and join the free Email Marketing Skool community.', href: '#step-01', cta: 'See the details', badge: 'Free', stage: 'bg-[#e9d9ec]', image: 'free-quiz', w: 800, h: 669, alt: 'The Your Next 1,000 Subscribers quiz on two tablets' },
+  { title: 'The Money-Making Email System', line: 'My signature email course: start, grow, nurture and sell, all in one place.', href: '#step-02', cta: 'See the details', badge: 'My signature course', stage: 'bg-black', image: 'money-making-email-system-mockup', w: 800, h: 800, alt: 'The Money-Making Email System course on a desktop and tablet' },
+  { title: 'The KK Digital Product Shop', line: 'Grab-and-go courses, templates and trainings, plus the Coaching Group.', href: '#step-03', cta: 'Explore the shop', badge: 'Grab and go', stage: 'bg-pink', image: 'sales-pages-with-claude', w: 800, h: 800, alt: 'Sales Pages With Claude on a desktop, laptop and tablets' },
 ];
 
 const stats = [
@@ -153,27 +153,30 @@ const jsonLd = [
   </Fragment>
 
   <!-- HERO: the three steps as a menu -->
-  <section class="relative overflow-hidden bg-gradient-to-b from-[#fbe6f7] via-white to-white px-6 pt-10 pb-14 sm:pt-14 sm:pb-24">
+  <section class="relative overflow-hidden bg-gradient-to-b from-[#fbe6f7] via-white to-white px-6 pt-6 pb-14 sm:pt-7 sm:pb-20">
     <div class="mx-auto max-w-6xl text-center">
-      <div class="mx-auto mb-5 h-20 w-20">
-        <img src="/images/responsive/kylie-headshot-160.webp" srcset="/images/responsive/kylie-headshot-160.webp 160w, /images/responsive/kylie-headshot-320.webp 320w" sizes="80px" width="160" height="240" alt="Kylie Kelly smiling, sitting in a chair wearing a lilac top" class="h-full w-full rounded-full object-cover object-[50%_25%]" decoding="async" />
+      <div class="mx-auto mb-3 h-14 w-14">
+        <img src="/images/responsive/kylie-headshot-160.webp" srcset="/images/responsive/kylie-headshot-160.webp 160w, /images/responsive/kylie-headshot-320.webp 320w" sizes="56px" width="160" height="240" alt="Kylie Kelly smiling, sitting in a chair wearing a lilac top" class="h-full w-full rounded-full object-cover object-[50%_25%]" decoding="async" />
       </div>
-      <p class="mb-4 text-xs font-semibold uppercase tracking-widest text-pink">&mdash; Ways to work with me &mdash;</p>
-      <h1 class="font-serif text-[clamp(2.5rem,6.2vw,5rem)] leading-[0.98] text-balance">
-        Where do you want to <span class="script-accent italic text-pink">start</span>?
+      <p class="mb-3 text-xs font-semibold uppercase tracking-widest text-pink">&mdash; Ways to work with me &mdash;</p>
+      <h1 class="font-serif font-bold text-[clamp(2.5rem,5.4vw,4.25rem)] leading-[0.98] text-balance">
+        Where do you want to <span class="script-accent italic !font-bold text-pink">start</span>?
       </h1>
-      <p class="mx-auto mt-5 max-w-2xl text-lg text-black">I teach women how to grow an email list and sell to it without social media. I grew mine to 7,000+ subscribers in 18 months that way. Pick the step that fits where your business is at today, no wrong step, promise.</p>
+      <p class="mx-auto mt-4 max-w-3xl text-lg text-black text-balance">I teach women how to grow an email list and sell to it without social media. I grew mine to 7,000+ subscribers in 18 months that way. Pick the step that fits where your business is at today, no wrong step, promise.</p>
 
-      <div class="mt-8 grid gap-3 text-left sm:gap-5 md:grid-cols-3">
+      <div class="mt-8 grid gap-8 text-left md:grid-cols-3 md:gap-6">
         {menu.map((m) => (
-          <a href={m.href} class={`group flex items-start gap-4 rounded-[2rem] border border-black ${m.tint} p-5 shadow-[0_18px_50px_rgba(0,0,0,0.08)] transition duration-300 hover:-translate-y-2 hover:bg-[#fbe6f7] hover:shadow-[0_26px_60px_rgba(224,64,251,0.28)] md:flex-col md:items-stretch md:gap-0 md:p-7`}>
-            <span class="grid h-11 w-11 flex-none place-items-center rounded-full bg-pink font-serif text-lg italic text-white transition duration-300 group-hover:rotate-[-8deg] group-hover:scale-110 group-hover:bg-black md:mb-4" aria-hidden="true">{m.num}</span>
-            <div class="flex min-w-0 flex-1 flex-col">
-              <p class="mb-2 font-serif text-xl leading-tight text-balance md:mb-3 md:text-2xl">{m.title}</p>
-              <p class="mb-3 flex-grow text-[15px] text-black md:mb-5">{m.line}</p>
-              <span class="inline-flex items-center gap-3 text-[15px] font-semibold">
+          <a href={m.href} class="svc-card group relative flex flex-col rounded-[2rem] border-2 border-black bg-white p-3">
+            <span class="absolute -left-2 -top-3 z-10 -rotate-6 rounded-full border-2 border-black bg-white px-4 py-1.5 text-xs font-bold uppercase tracking-widest text-black transition duration-300 group-hover:rotate-3">{m.badge}</span>
+            <div class={`relative h-44 rounded-[1.4rem] ${m.stage}`}>
+              <img src={`/images/shop/${m.image}-800.webp`} srcset={`/images/shop/${m.image}-480.webp 480w, /images/shop/${m.image}-800.webp 800w`} sizes="(min-width: 768px) 360px, 90vw" width={m.w} height={m.h} alt={m.alt} class="svc-mock absolute bottom-2 left-0 h-[108%] w-full object-contain object-bottom px-3" decoding="async" />
+            </div>
+            <div class="flex flex-1 flex-col px-3 pb-2 pt-4 text-center">
+              <p class="mb-2 font-serif text-xl font-bold leading-tight text-balance">{m.title}</p>
+              <p class="mb-4 flex-grow text-[15px] leading-snug text-black">{m.line}</p>
+              <span class="flex items-center justify-center gap-3 rounded-full bg-black px-5 py-3 text-[15px] font-semibold text-white transition-colors duration-300 group-hover:bg-pink">
                 {m.cta}
-                <span class="grid h-10 w-10 place-items-center rounded-full bg-black text-white transition-colors duration-300 group-hover:bg-pink"><svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg></span>
+                <svg viewBox="0 0 16 16" class="h-4 w-4 transition-transform duration-300 group-hover:rotate-45" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d={arrow} /></svg>
               </span>
             </div>
           </a>
@@ -359,6 +362,15 @@ const jsonLd = [
 </script>
 
 <style>
+  .svc-card { transition: translate 0.3s ease, box-shadow 0.3s ease; }
+  .svc-card:hover, .svc-card:focus-visible { translate: -4px -6px; box-shadow: 8px 8px 0 #000; }
+  .svc-mock { filter: drop-shadow(0 10px 14px rgba(0,0,0,0.25)); transition: scale 0.35s ease, rotate 0.35s ease; transform-origin: bottom center; }
+  .svc-card:hover .svc-mock { scale: 1.08; rotate: -2deg; }
+  @media (prefers-reduced-motion: reduce) {
+    .svc-card, .svc-mock { transition: none; }
+    .svc-card:hover { translate: 0 0; }
+    .svc-card:hover .svc-mock { scale: 1; rotate: 0deg; }
+  }
   .svc-ticker { animation: svc-ticker 110s linear infinite; }
   @keyframes svc-ticker {
     from { transform: translateX(0); }
