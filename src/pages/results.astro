@@ -21,7 +21,7 @@ const snaps = [
   { name: 'Doctor Christiane', note: '3,000+ subs!', pos: 'right-[2%] bottom-[6%]', tilt: 4 },
 ].map((s) => ({ ...s, photo: photoOf(s.name) }));
 
-const winColours = ['bg-pink', 'bg-[#d4ff3a]', 'bg-[#d5b9db]'];
+const winColours = ['bg-[#f7c8ff]', 'bg-[#eeffb0]', 'bg-[#e9d9ec]'];
 const winTilts = [-2.5, 1.5, -1.5];
 const counts: Record<string, { to: number; suffix: string }> = {
   '2x': { to: 2, suffix: 'x' },
@@ -37,11 +37,11 @@ const stickers: Record<string, [string, string]> = {
   'Krystal': ['8', 'replies!'],
 };
 const looks = [
-  { band: 'bg-white', frame: 'bg-pink', sticker: 'bg-[#d4ff3a]', now: 'bg-pink' },
-  { band: 'bg-[#e9d9ec]', frame: 'bg-black', sticker: 'bg-pink', now: 'bg-[#d4ff3a]' },
-  { band: 'bg-offwhite', frame: 'bg-[#d4ff3a]', sticker: 'bg-[#d5b9db]', now: 'bg-[#d5b9db]' },
-  { band: 'bg-white', frame: 'bg-[#d5b9db]', sticker: 'bg-pink', now: 'bg-[#d4ff3a]' },
-  { band: 'bg-[#e9d9ec]', frame: 'bg-pink', sticker: 'bg-[#d4ff3a]', now: 'bg-pink' },
+  { band: 'bg-white', frame: 'bg-[#f7c8ff]', sticker: 'bg-[#eeffb0]', now: 'bg-[#f7c8ff]' },
+  { band: 'bg-[#e9d9ec]', frame: 'bg-white', sticker: 'bg-[#f7c8ff]', now: 'bg-[#eeffb0]' },
+  { band: 'bg-offwhite', frame: 'bg-[#eeffb0]', sticker: 'bg-[#e9d9ec]', now: 'bg-[#e9d9ec]' },
+  { band: 'bg-white', frame: 'bg-[#e9d9ec]', sticker: 'bg-[#f7c8ff]', now: 'bg-[#eeffb0]' },
+  { band: 'bg-[#e9d9ec]', frame: 'bg-[#f7c8ff]', sticker: 'bg-[#eeffb0]', now: 'bg-[#f7c8ff]' },
 ];
 
 const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]', 'bg-offwhite'];
@@ -68,8 +68,8 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
       <h1 class="text-5xl md:text-7xl font-bold leading-[1.05] mb-7">Don’t just take <em class="text-pink-deep"><Highlight>my word</Highlight></em> for it</h1>
       <p class="text-lg md:text-xl max-w-xl mx-auto mb-10">Bigger lists, first sales, more replies and a much calmer way of doing business, in their own words.</p>
       <div class="flex flex-wrap justify-center gap-4">
-        <a href="#stories" class="btn-primary">Read their stories</a>
-        <a href="/services" class="btn-outline">Work with me</a>
+        <a href="#stories" class="btn-primary pop-btn">Read their stories</a>
+        <a href="/services" class="btn-outline pop-btn pop-btn-lime">Work with me</a>
       </div>
       <div class="mt-12 flex justify-center lg:hidden">
         {snaps.slice(0, 3).map((s) => (
@@ -82,7 +82,9 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
     </div>
   </section>
 
-  <CrossingRibbons first={['FIRST SALES', 'MORE REPLIES', 'BIGGER LISTS', 'BOOKED OUT']} second={['NO DANCING ON REELS', 'NO ALGORITHM', 'MORE TIME OFFLINE']} />
+  <div class="pastel">
+    <CrossingRibbons first={['FIRST SALES', 'MORE REPLIES', 'BIGGER LISTS', 'BOOKED OUT']} second={['NO DANCING ON REELS', 'NO ALGORITHM', 'MORE TIME OFFLINE']} />
+  </div>
 
   <!-- THREE BIG WINS -->
   <section class="px-6 pt-10 pb-24" aria-label="Three big wins">
@@ -103,7 +105,7 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   <!-- BEFORE AND NOW -->
   <div id="stories" class="scroll-mt-6">
     <div class="bg-black text-white text-center px-6 py-14">
-      <h2 class="text-4xl md:text-6xl font-bold">Before <em class="text-pink">and now</em></h2>
+      <h2 class="text-4xl md:text-6xl font-bold">Before <em class="text-[#f7c8ff]">and now</em></h2>
     </div>
     {stories.map((s, i) => (
       <article class={`px-6 py-16 md:py-24 overflow-hidden ${looks[i].band}`}>
@@ -137,8 +139,8 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   <!-- VIDEOS -->
   <section class="bg-black text-white px-6 py-20 md:py-24">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-3">Hear it <em class="text-pink">from them</em></h2>
-      <p class="font-hand text-3xl text-center text-[#d4ff3a] mb-14">press play!</p>
+      <h2 class="text-4xl md:text-6xl font-bold text-center mb-3">Hear it <em class="text-[#f7c8ff]">from them</em></h2>
+      <p class="font-hand text-3xl text-center text-[#eeffb0] mb-14">press play!</p>
       <ul class="grid gap-10 sm:grid-cols-3">
         {videos.map((v, i) => (
           <li class="pop tilt bg-white text-black p-3 pb-2 shadow-2xl mx-auto w-full max-w-[300px]" style={`--tilt:${[-3, 2, -1.5][i % 3]}deg`}>
@@ -155,11 +157,11 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   <!-- THE WALL -->
   <section class="px-6 py-20 md:py-24">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-8">More <em class="text-pink"><Highlight>kind words</Highlight></em></h2>
+      <h2 class="text-4xl md:text-6xl font-bold text-center mb-8">More <em class="text-pink-deep"><Highlight>kind words</Highlight></em></h2>
       <div class="flex flex-wrap justify-center gap-2 mb-12" role="group" aria-label="Show results by type">
         {groups.map((g, i) => (
           <button type="button" data-group={g} aria-pressed={i === 0 ? 'true' : 'false'}
-            class="rounded-full border-2 border-black px-5 py-2 text-sm font-semibold cursor-pointer transition-transform hover:-rotate-3 hover:bg-[#d4ff3a] aria-pressed:bg-pink">{g}</button>
+            class="rounded-full border-2 border-black px-5 py-2 text-sm font-semibold cursor-pointer transition-transform hover:-rotate-3 hover:bg-[#eeffb0] aria-pressed:bg-[#f7c8ff]">{g}</button>
         ))}
       </div>
       <ul class="gap-6 sm:columns-2 lg:columns-3">
@@ -179,11 +181,11 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   </section>
 
   <!-- CTA -->
-  <section class="relative overflow-hidden bg-pink px-6 py-24 text-center">
-    <RotatingBadge text="YOUR TURN • YOUR TURN • YOUR TURN • " fill="#d4ff3a" size={150} class="absolute top-4 right-[6%] max-md:hidden" />
+  <section class="relative overflow-hidden bg-[#e9d9ec] px-6 py-24 text-center">
+    <RotatingBadge text="YOUR TURN • YOUR TURN • YOUR TURN • " fill="#eeffb0" size={150} class="absolute top-4 right-[6%] max-md:hidden" />
     <h2 class="text-5xl md:text-7xl font-bold mb-6">Want this to be <em>you?</em></h2>
     <p class="max-w-xl mx-auto mb-10 text-lg">Start free, join my email course or grab something from the shop.</p>
-    <a href="/services" class="btn-primary">Find your next step →</a>
+    <a href="/services" class="btn-primary pop-btn">Find your next step →</a>
   </section>
 
   <script>
@@ -229,6 +231,12 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
 
 <style>
   .snap, .tilt, .card { rotate: var(--tilt, 0deg); }
+  .pastel :global(.band-a) { background: #eeffb0; }
+  .pastel :global(.band-b) { background: #f7c8ff; color: #000; }
+  .pop-btn { border: 2px solid #000; transition: translate 0.2s ease, rotate 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
+  .pop-btn:hover, .pop-btn:focus-visible { opacity: 1; background: #f7c8ff; color: #000; translate: -3px -4px; rotate: -2deg; box-shadow: 6px 7px 0 #000; }
+  .pop-btn-lime:hover, .pop-btn-lime:focus-visible { background: #eeffb0; }
+  .pop-btn:active { translate: 0 0; box-shadow: 1px 1px 0 #000; }
   .pop { transition: translate 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s ease, scale 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), rotate 0.3s ease; }
   .pop.wait { opacity: 0; translate: 0 40px; scale: 0.94; }
   .snap:hover { rotate: 0deg; scale: 1.08; z-index: 5; }
