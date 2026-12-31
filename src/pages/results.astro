@@ -1,122 +1,194 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CrossingRibbons from '../components/CrossingRibbons.astro';
+import Highlight from '../components/Highlight.astro';
+import RotatingBadge from '../components/RotatingBadge.astro';
 import data from '../data/results.json';
 
 const { wins, stories, videos, wall } = data;
 const groups = ['All', 'List growth', 'Sales', 'Emails', 'Calm and clarity', 'Coaching'];
+
+const everyone = [...wins, ...stories, ...wall];
+const photoOf = (name: string) => everyone.find((p) => p.name === name && p.photo)?.photo ?? '';
+
+// Tilted snapshots around the headline. Each caption comes from that person's own quote.
+const snaps = [
+  { name: 'Krystal', note: '8 replies!', pos: 'left-[3%] top-[9%]', tilt: -8 },
+  { name: 'Rachel Gaddis', note: 'nearly 400!', pos: 'left-[13%] top-[41%]', tilt: 5 },
+  { name: 'Andria Singletary', note: 'first sale!', pos: 'left-[2%] bottom-[6%]', tilt: -4 },
+  { name: 'Laura A.', note: 'booked out!', pos: 'right-[3%] top-[8%]', tilt: 7 },
+  { name: 'Harsimrat Kaur', note: 'weekly sales!', pos: 'right-[13%] top-[40%]', tilt: -5 },
+  { name: 'Doctor Christiane', note: '3,000+ subs!', pos: 'right-[2%] bottom-[6%]', tilt: 4 },
+].map((s) => ({ ...s, photo: photoOf(s.name) }));
+
+const winColours = ['bg-pink', 'bg-[#d4ff3a]', 'bg-[#d5b9db]'];
+const winTilts = [-2.5, 1.5, -1.5];
+const counts: Record<string, { to: number; suffix: string }> = {
+  '2x': { to: 2, suffix: 'x' },
+  '3,000+': { to: 3000, suffix: '+' },
+  '1,200+': { to: 1200, suffix: '+' },
+};
+
+const stickers: Record<string, [string, string]> = {
+  'Harsimrat Kaur': ['weekly', 'sales!'],
+  'Rachel Gaddis': ['nearly', '400!'],
+  'Julie C Butler': ['3x', 'income!'],
+  'Andria Singletary': ['100 →', '1,000+'],
+  'Krystal': ['8', 'replies!'],
+};
+const looks = [
+  { band: 'bg-white', frame: 'bg-pink', sticker: 'bg-[#d4ff3a]', now: 'bg-pink' },
+  { band: 'bg-[#e9d9ec]', frame: 'bg-black', sticker: 'bg-pink', now: 'bg-[#d4ff3a]' },
+  { band: 'bg-offwhite', frame: 'bg-[#d4ff3a]', sticker: 'bg-[#d5b9db]', now: 'bg-[#d5b9db]' },
+  { band: 'bg-white', frame: 'bg-[#d5b9db]', sticker: 'bg-pink', now: 'bg-[#d4ff3a]' },
+  { band: 'bg-[#e9d9ec]', frame: 'bg-pink', sticker: 'bg-[#d4ff3a]', now: 'bg-pink' },
+];
+
+const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]', 'bg-offwhite'];
 ---
 <Layout
   title="Results & Client Stories | Kylie Kelly"
   description="Bigger lists, first sales, more replies and a calmer way of doing business, in the words of the women who did it."
   noindex={true}
 >
-  <section class="bg-offwhite px-6 py-20 md:py-28 text-center">
-    <div class="max-w-4xl mx-auto">
-      <p class="text-xs uppercase tracking-[0.25em] font-semibold text-pink-deep mb-5">Results</p>
-      <h1 class="text-4xl md:text-6xl leading-tight mb-6">Don’t just take <em class="text-pink">my word</em> for it</h1>
-      <p class="text-lg max-w-2xl mx-auto mb-10">Bigger lists, first sales, more replies and a much calmer way of doing business, in their own words.</p>
+  <Fragment slot="head">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap" />
+  </Fragment>
+
+  <!-- HERO -->
+  <section class="relative overflow-hidden bg-[#e9d9ec] px-6 pt-16 pb-12 lg:py-0 lg:min-h-[640px] lg:flex lg:items-center">
+    {snaps.map((s) => (
+      <figure class={`snap pop hidden lg:block absolute w-[132px] xl:w-[158px] bg-white p-2 pb-1 shadow-2xl ${s.pos}`} style={`--tilt:${s.tilt}deg`}>
+        <img src={s.photo} alt={s.name} width="158" height="158" class="w-full aspect-square object-cover" />
+        <figcaption class="font-hand text-2xl leading-tight text-center py-1">{s.note}</figcaption>
+      </figure>
+    ))}
+    <div class="relative max-w-2xl mx-auto text-center">
+      <p class="inline-block -rotate-3 bg-black text-white text-xs uppercase tracking-[0.25em] font-semibold px-4 py-2 mb-8">Results 🎉</p>
+      <h1 class="text-5xl md:text-7xl font-bold leading-[1.05] mb-7">Don’t just take <em class="text-pink-deep"><Highlight>my word</Highlight></em> for it</h1>
+      <p class="text-lg md:text-xl max-w-xl mx-auto mb-10">Bigger lists, first sales, more replies and a much calmer way of doing business, in their own words.</p>
       <div class="flex flex-wrap justify-center gap-4">
         <a href="#stories" class="btn-primary">Read their stories</a>
         <a href="/services" class="btn-outline">Work with me</a>
       </div>
+      <div class="mt-12 flex justify-center lg:hidden">
+        {snaps.slice(0, 3).map((s) => (
+          <figure class="snap w-[31%] max-w-[150px] -mx-1 bg-white p-1.5 pb-0.5 shadow-xl" style={`--tilt:${s.tilt}deg`}>
+            <img src={s.photo} alt={s.name} width="150" height="150" class="w-full aspect-square object-cover" />
+            <figcaption class="font-hand text-xl leading-tight py-1">{s.note}</figcaption>
+          </figure>
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="bg-black text-white px-6 py-16 md:py-20" aria-label="Three big wins">
-    <ul class="max-w-6xl mx-auto grid gap-10 md:grid-cols-3">
-      {wins.map((w) => (
-        <li class="flex flex-col border-t-2 border-pink pt-6">
-          <p class="font-serif text-6xl leading-none mb-3">{w.big}</p>
-          <p class="text-pink-light font-semibold leading-snug mb-5">{w.label}</p>
-          <blockquote class="text-sm text-warmgray mb-6">“{w.quote}”</blockquote>
-          <div class="mt-auto flex items-center gap-3">
-            {w.photo && <img src={w.photo} alt="" width="56" height="56" loading="lazy" class="h-14 w-14 rounded-full object-cover" />}
-            <p class="text-sm leading-snug"><span class="font-semibold">{w.name}</span>{w.tagline && <span class="block text-warmgray">{w.tagline}</span>}</p>
-          </div>
+  <CrossingRibbons first={['FIRST SALES', 'MORE REPLIES', 'BIGGER LISTS', 'BOOKED OUT']} second={['NO DANCING ON REELS', 'NO ALGORITHM', 'MORE TIME OFFLINE']} />
+
+  <!-- THREE BIG WINS -->
+  <section class="px-6 pt-10 pb-24" aria-label="Three big wins">
+    <ul class="max-w-6xl mx-auto grid gap-16 md:grid-cols-3 md:gap-8">
+      {wins.map((w, i) => (
+        <li class={`pop tilt relative flex flex-col items-center text-center rounded-[28px] px-7 pt-20 pb-8 ${winColours[i]}`} style={`--tilt:${winTilts[i]}deg`}>
+          <img src={w.photo} alt={w.name} width="128" height="128" class="absolute -top-14 h-32 w-32 rounded-full object-cover border-[6px] border-white shadow-lg" />
+          <p class="font-serif font-bold text-7xl leading-none mb-3 tabular-nums" data-count={counts[w.big]?.to} data-suffix={counts[w.big]?.suffix}>{w.big}</p>
+          <p class="font-semibold uppercase tracking-wide text-sm leading-snug mb-5">{w.label}</p>
+          <blockquote class="text-[15px] leading-relaxed mb-6">“{w.quote}”</blockquote>
+          <p class="mt-auto font-hand text-3xl leading-none">{w.name}</p>
+          {w.tagline && <p class="text-xs mt-1">{w.tagline}</p>}
         </li>
       ))}
     </ul>
   </section>
 
-  <section id="stories" class="px-6 py-20 md:py-24 scroll-mt-6">
-    <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl md:text-5xl text-center mb-4">Before and now</h2>
-      <hr class="divider-pink mx-auto mb-16" />
-      <div class="space-y-16 md:space-y-20">
-        {stories.map((s, i) => (
-          <article class="grid gap-8 md:grid-cols-[240px_1fr] md:gap-12 items-start">
-            <div class={`text-center ${i % 2 ? 'md:order-2' : ''}`}>
-              <img src={s.photo} alt={s.name} width="240" height="240" loading="lazy" class="mx-auto h-40 w-40 md:h-56 md:w-56 rounded-full object-cover" />
-              <p class="mt-4 font-semibold">{s.name}</p>
-              {s.tagline && <p class="text-sm text-muted leading-snug">{s.tagline}</p>}
-            </div>
-            <div class={i % 2 ? 'md:order-1 md:col-start-1 md:row-start-1' : ''}>
-              <h3 class="text-2xl md:text-3xl leading-snug mb-6">{s.headline}</h3>
-              <div class="grid gap-4 lg:grid-cols-2">
-                <div class="bg-offwhite p-6">
-                  <p class="text-xs uppercase tracking-[0.2em] font-semibold text-muted mb-3">Before</p>
-                  <blockquote>“{s.before}”</blockquote>
-                </div>
-                <div class="border-2 border-pink p-6">
-                  <p class="text-xs uppercase tracking-[0.2em] font-semibold text-pink-deep mb-3">Now</p>
-                  {s.now.map((n) => <blockquote class="mb-3 last:mb-0">“{n}”</blockquote>)}
-                </div>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
+  <!-- BEFORE AND NOW -->
+  <div id="stories" class="scroll-mt-6">
+    <div class="bg-black text-white text-center px-6 py-14">
+      <h2 class="text-4xl md:text-6xl font-bold">Before <em class="text-pink">and now</em></h2>
     </div>
-  </section>
+    {stories.map((s, i) => (
+      <article class={`px-6 py-16 md:py-24 overflow-hidden ${looks[i].band}`}>
+        <div class={`max-w-5xl mx-auto grid gap-10 md:gap-16 items-center ${i % 2 ? 'md:grid-cols-[1fr_320px]' : 'md:grid-cols-[320px_1fr]'}`}>
+          <div class={`pop relative mx-auto w-[240px] md:w-full ${i % 2 ? 'md:order-2' : ''}`}>
+            <div class={`tilt rounded-[32px] p-3 ${looks[i].frame}`} style={`--tilt:${i % 2 ? 3 : -3}deg`}>
+              <img src={s.photo} alt={s.name} width="320" height="320" loading="lazy" class="w-full aspect-square rounded-[22px] object-cover" />
+            </div>
+            <span class={`wiggle absolute -top-7 ${i % 2 ? '-left-6' : '-right-6'} grid place-content-center text-center h-28 w-28 rounded-full border-4 border-white shadow-lg ${looks[i].sticker}`} aria-hidden="true">
+              <span class="font-serif font-bold text-2xl leading-none">{stickers[s.name]?.[0]}</span>
+              <span class="font-hand text-2xl leading-none mt-1">{stickers[s.name]?.[1]}</span>
+            </span>
+            <p class="mt-5 text-center"><span class="block font-hand text-4xl leading-none">{s.name}</span>{s.tagline && <span class="text-sm">{s.tagline}</span>}</p>
+          </div>
+          <div class={i % 2 ? 'md:order-1 md:col-start-1 md:row-start-1' : ''}>
+            <h3 class="text-3xl md:text-5xl font-bold leading-tight mb-8"><Highlight>{s.headline}</Highlight></h3>
+            <div class="pop tilt relative bg-white border-2 border-black/80 rounded-2xl px-6 pt-7 pb-5 mb-6 md:mr-10" style="--tilt:-1deg">
+              <p class="absolute -top-3.5 left-5 bg-black text-white text-[11px] uppercase tracking-[0.2em] font-semibold px-3 py-1">Before</p>
+              <blockquote class="font-typewriter text-[15px] leading-relaxed text-[#333]">“{s.before}”</blockquote>
+            </div>
+            <div class={`pop tilt relative rounded-[28px] px-7 pt-8 pb-6 md:ml-10 ${looks[i].now}`} style="--tilt:1.2deg">
+              <p class="absolute -top-4 left-6 bg-white text-[13px] uppercase tracking-[0.2em] font-semibold px-4 py-1.5 rounded-full shadow">Now 🎉</p>
+              {s.now.map((n) => <blockquote class="font-serif text-xl md:text-2xl leading-snug mb-4 last:mb-0">“{n}”</blockquote>)}
+            </div>
+          </div>
+        </div>
+      </article>
+    ))}
+  </div>
 
-  <section class="bg-offwhite px-6 py-20">
+  <!-- VIDEOS -->
+  <section class="bg-black text-white px-6 py-20 md:py-24">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-3xl md:text-4xl text-center mb-4">Hear it from them</h2>
-      <hr class="divider-pink mx-auto mb-12" />
-      <ul class="grid gap-6 sm:grid-cols-3">
-        {videos.map((v) => (
-          <li>
+      <h2 class="text-4xl md:text-6xl font-bold text-center mb-3">Hear it <em class="text-pink">from them</em></h2>
+      <p class="font-hand text-3xl text-center text-[#d4ff3a] mb-14">press play!</p>
+      <ul class="grid gap-10 sm:grid-cols-3">
+        {videos.map((v, i) => (
+          <li class="pop tilt bg-white text-black p-3 pb-2 shadow-2xl mx-auto w-full max-w-[300px]" style={`--tilt:${[-3, 2, -1.5][i % 3]}deg`}>
             <video controls playsinline preload="metadata" class="w-full aspect-[3/4] bg-black object-cover" aria-label={`Video from ${v.name}`}>
               <source src={`${v.src}#t=0.5`} type="video/mp4" />
             </video>
-            <p class="mt-3 text-center font-semibold">{v.name}</p>
+            <p class="font-hand text-3xl text-center pt-2">{v.name}</p>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
+  <!-- THE WALL -->
   <section class="px-6 py-20 md:py-24">
     <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl md:text-4xl text-center mb-8">More kind words</h2>
-      <div class="flex flex-wrap justify-center gap-2 mb-10" role="group" aria-label="Show results by type">
+      <h2 class="text-4xl md:text-6xl font-bold text-center mb-8">More <em class="text-pink"><Highlight>kind words</Highlight></em></h2>
+      <div class="flex flex-wrap justify-center gap-2 mb-12" role="group" aria-label="Show results by type">
         {groups.map((g, i) => (
           <button type="button" data-group={g} aria-pressed={i === 0 ? 'true' : 'false'}
-            class="rounded-full border border-black/20 px-5 py-2 text-sm cursor-pointer transition-colors hover:border-pink aria-pressed:bg-black aria-pressed:border-black aria-pressed:text-white">{g}</button>
+            class="rounded-full border-2 border-black px-5 py-2 text-sm font-semibold cursor-pointer transition-transform hover:-rotate-3 hover:bg-[#d4ff3a] aria-pressed:bg-pink">{g}</button>
         ))}
       </div>
-      <ul class="gap-5 sm:columns-2 lg:columns-3">
-        {wall.map((w) => (
-          <li data-groups={w.groups.join('|')} class="mb-5 break-inside-avoid border border-black/10 p-6">
-            <blockquote class="mb-5">“{w.quote}”</blockquote>
-            <div class="flex items-center gap-3">
-              {w.photo && <img src={w.photo} alt="" width="48" height="48" loading="lazy" class="h-12 w-12 rounded-full object-cover" />}
-              <p class="text-sm leading-snug"><span class="font-semibold">{w.name}</span>{w.tagline && <span class="block text-muted">{w.tagline}</span>}</p>
+      <ul class="gap-6 sm:columns-2 lg:columns-3">
+        {wall.map((w, i) => (
+          <li data-groups={w.groups.join('|')} class="break-inside-avoid pt-9 pb-2">
+            <div class={`card relative rounded-[24px] border-2 border-black px-6 pt-12 pb-6 ${cardColours[i % cardColours.length]}`} style={`--tilt:${[-1.2, 0.8, -0.6, 1.4][i % 4]}deg`}>
+              {w.photo && <img src={w.photo} alt="" width="72" height="72" loading="lazy" class="absolute -top-9 left-6 h-[72px] w-[72px] rounded-full object-cover border-4 border-white shadow-md" />}
+              <blockquote class="mb-5">“{w.quote}”</blockquote>
+              <p class="font-hand text-3xl leading-none">{w.name}</p>
+              {w.tagline && <p class="text-xs mt-1">{w.tagline}</p>}
             </div>
           </li>
         ))}
       </ul>
-      <p class="mt-10 text-center text-sm text-muted">Every business is different, so your results will be too. <a href="/disclaimer" class="underline hover:text-pink-deep">Read the disclaimer</a>.</p>
+      <p class="mt-12 text-center text-sm text-muted">Every business is different, so your results will be too. <a href="/disclaimer" class="underline hover:text-pink-deep">Read the disclaimer</a>.</p>
     </div>
   </section>
 
-  <section class="bg-black text-white px-6 py-20 text-center">
-    <h2 class="text-3xl md:text-5xl mb-6">Want this to be you?</h2>
-    <p class="max-w-xl mx-auto mb-10 text-warmgray">Start free, join my email course or grab something from the shop.</p>
-    <a href="/services" class="btn-pink">Find your next step →</a>
+  <!-- CTA -->
+  <section class="relative overflow-hidden bg-pink px-6 py-24 text-center">
+    <RotatingBadge text="YOUR TURN • YOUR TURN • YOUR TURN • " fill="#d4ff3a" size={150} class="absolute top-4 right-[6%] max-md:hidden" />
+    <h2 class="text-5xl md:text-7xl font-bold mb-6">Want this to be <em>you?</em></h2>
+    <p class="max-w-xl mx-auto mb-10 text-lg">Start free, join my email course or grab something from the shop.</p>
+    <a href="/services" class="btn-primary">Find your next step →</a>
   </section>
 
   <script>
+    const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     const buttons = document.querySelectorAll<HTMLButtonElement>('button[data-group]');
     const cards = document.querySelectorAll<HTMLElement>('li[data-groups]');
     buttons.forEach((button) => button.addEventListener('click', () => {
@@ -124,5 +196,50 @@ const groups = ['All', 'List growth', 'Sales', 'Emails', 'Calm and clarity', 'Co
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
       cards.forEach((card) => { card.hidden = group !== 'All' && !card.dataset.groups!.split('|').includes(group); });
     }));
+
+    // Cards pop up as they scroll into view, and the big numbers count up.
+    // Without JavaScript, or with reduced motion on, everything is simply there.
+    if (!calm && 'IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          const el = entry.target as HTMLElement;
+          io.unobserve(el);
+          el.classList.remove('wait');
+          const num = el.querySelector<HTMLElement>('[data-count]');
+          if (!num) return;
+          const to = Number(num.dataset.count);
+          const start = performance.now();
+          const tick = (now: number) => {
+            const t = Math.min((now - start) / 1400, 1);
+            const value = Math.max(1, Math.round(to * (1 - Math.pow(1 - t, 3))));
+            num.textContent = value.toLocaleString('en-AU') + num.dataset.suffix;
+            if (t < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        });
+      }, { threshold: 0.25 });
+      document.querySelectorAll<HTMLElement>('.pop').forEach((el) => {
+        if (el.getBoundingClientRect().top > window.innerHeight) el.classList.add('wait');
+        io.observe(el);
+      });
+    }
   </script>
 </Layout>
+
+<style>
+  .snap, .tilt, .card { rotate: var(--tilt, 0deg); }
+  .pop { transition: translate 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s ease, scale 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), rotate 0.3s ease; }
+  .pop.wait { opacity: 0; translate: 0 40px; scale: 0.94; }
+  .snap:hover { rotate: 0deg; scale: 1.08; z-index: 5; }
+  .card { transition: rotate 0.25s ease, translate 0.25s ease, box-shadow 0.25s ease; }
+  .card:hover { rotate: 0deg; translate: 0 -4px; box-shadow: 6px 6px 0 #000; }
+  .wiggle { animation: wiggle 4s ease-in-out infinite; }
+  @keyframes wiggle {
+    0%, 100% { rotate: -8deg; }
+    50% { rotate: 8deg; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .wiggle { animation: none; rotate: -6deg; }
+  }
+</style>
