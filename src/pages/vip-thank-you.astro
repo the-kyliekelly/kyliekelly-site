@@ -39,10 +39,6 @@ import CrossingRibbons from '../components/CrossingRibbons.astro';
     </div>
   </section>
 
-  <section class="thanks-close bg-black py-16 text-center text-white">
-    <p class="px-6 font-serif text-3xl font-bold sm:text-4xl">Cheering you on always,<br />Kylie x</p>
-  </section>
-
   <script>
     if (new URLSearchParams(location.search).get('call') === 'yes') document.querySelector('[data-call-yes]')?.classList.remove('hidden');
   </script>
@@ -51,8 +47,5 @@ import CrossingRibbons from '../components/CrossingRibbons.astro';
 <style>
   .thanks-glow {
     background-image: radial-gradient(circle at 50% 25%, rgba(224, 64, 251, 0.35), transparent 55%);
-  }
-  .thanks-close {
-    background-image: radial-gradient(ellipse at 50% 45%, rgba(224, 64, 251, 0.35), transparent 55%);
   }
 </style>
