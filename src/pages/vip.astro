@@ -3,7 +3,6 @@ import Layout from '../layouts/Layout.astro';
 import VipForm from '../components/VipForm.astro';
 import RotatingBadge from '../components/RotatingBadge.astro';
 import CrossingRibbons from '../components/CrossingRibbons.astro';
-import FooterMarquee from '../components/FooterMarquee.astro';
 import { Image } from 'astro:assets';
 import vanessaPhoto from '../assets/students/vanessa-r.png';
 import amyPhoto from '../assets/students/amy-g.jpg';
@@ -20,11 +19,10 @@ const results = [
   { quote: "I've gone from 45 to currently just under 800 active subscribers in less than a month!", name: 'Amy G.', photo: amyPhoto },
   { quote: 'If you want a coach who’s going to show up, tell you the truth, push you, support you, and actually help you make money ... Kylie is it.', name: 'Julie B.', photo: juliePhoto },
 ];
-const monthly = [
-  'A live hot seat (once a quarter we swap it for a planning day)',
-  'A new recorded training',
-  'A review day for your sales page, email or checkout',
-];
+const inside = [
+  ['Every month', ['A live hot seat (once a quarter we swap it for a planning day)', 'A new recorded training', 'A review day for your sales page, email or checkout']],
+  ['To get you seen', ['A guest spot on my podcast, The Email Growth Show', 'Warm introductions from me', 'Priority in my bundles', 'Collab swaps with the other women in the circle', 'Help with your PR pitches and features']],
+] as const;
 const forYou = [
   "You've made something to sell and people have paid you for it",
   "You've started an email list, even if it's a small one",
@@ -45,6 +43,7 @@ const notForYou = [
   description="For coaches, course creators and service providers who want to be seen and make more sales without needing social media. The Inner Circle opens in March 2027."
   noindex
   bare
+  fullFooter
 >
   <section class="vip-hero overflow-hidden bg-black px-6 py-10 text-white sm:py-16">
     <div class="mx-auto grid max-w-6xl gap-x-14 gap-y-8 lg:grid-cols-[1.05fr_0.95fr] lg:grid-rows-[auto_1fr] lg:items-start">
@@ -76,21 +75,29 @@ const notForYou = [
         <img src="/images/about/laughing.jpg" width="1000" height="1250" loading="lazy" alt="Kylie mid-laugh, sitting on the floor" class="w-full -rotate-3 rounded-[1.75rem] shadow-[14px_14px_0_#d5b9db]" />
       </div>
       <div>
-        <p class="text-xl leading-relaxed sm:text-2xl">Got something to sell and SO many ideas about what to do next?</p>
-        <p class="mt-4 text-lg">When I first moved online, I was really lonely. And a lot of what I've been through personally this year would have been so much better with more community.</p>
-        <p class="mt-4 text-lg">So I'm putting together the Inner Circle: a small group of women, with me in your corner for a <strong class="font-semibold">whole year</strong>. Community AND implementation, so those ideas actually get done. We'll pick what to focus on, get you in front of new people and sell the thing you've already made.</p>
-        <p class="mt-6 text-lg font-semibold">Every month you get:</p>
-        <ul class="mt-3 space-y-2 text-lg">
-          {monthly.map((t) => <li class="flex gap-3"><span class="mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#d4ff3a] text-sm font-bold" aria-hidden="true">✓</span>{t}</li>)}
-        </ul>
-        <p class="mt-5 text-lg">It opens in March 2027, and you get every course in my shop while you're in (including the new ones I create along the way 🎉).</p>
+        <p class="text-xl leading-relaxed sm:text-2xl">Got something to sell... and SO many ideas about what to do next?</p>
+        <p class="mt-5 text-lg">Can I tell you something? When I first moved online, I was REALLY lonely. And honestly? A lot of what I've been through personally this year would have been so much better with more community.</p>
+        <p class="mt-4 text-lg">So I'm putting together the Inner Circle - a small group of women, with me in your corner for a <strong class="font-semibold">whole year</strong>. You get the community AND the implementation (so all of those ideas actually get done!!)</p>
+        <p class="mt-4 text-lg">Together we'll work out what to focus on, get you in front of new people and sell the thing you've already made.</p>
       </div>
     </div>
+
+    <div class="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-2">
+      {inside.map(([title, items]) => (
+        <div class="rounded-[2rem] border border-black/10 bg-white p-8 shadow-[10px_10px_0_#d5b9db]">
+          <h2 class="font-serif text-3xl font-bold">{title}</h2>
+          <ul class="mt-6 space-y-4 text-lg">
+            {items.map((t) => <li class="flex gap-3"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#d4ff3a] text-sm font-bold" aria-hidden="true">✓</span>{t}</li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+    <p class="mx-auto mt-12 max-w-2xl text-center text-xl leading-relaxed">Plus every course in my shop while you're in (including the new ones I create along the way 🎉). It opens in March 2027!</p>
   </section>
 
   <section class="bg-[#f1e6f3] px-6 py-16 sm:py-20">
     <div class="mx-auto max-w-5xl">
-      <h2 class="text-center font-serif text-4xl font-bold sm:text-5xl">What you get on the <em class="text-pink-deep">VIP list</em></h2>
+      <h2 class="text-center font-serif text-4xl font-bold sm:text-5xl">What you get on the <em>VIP list</em></h2>
       <ol class="relative mt-12 grid gap-10 before:absolute before:bottom-3 before:left-[11px] before:top-3 before:w-0.5 before:bg-black md:grid-cols-3 md:gap-8 md:before:bottom-auto md:before:left-3 md:before:right-3 md:before:h-0.5 md:before:w-auto">
         {[['Now', 0], ['January', 2], ['Early February 2027', 1]].map(([when, i]) => (
           <li class="relative pl-10 md:pl-0 md:pt-12">
@@ -106,7 +113,7 @@ const notForYou = [
 
   <section class="bg-offwhite px-6 py-16 sm:py-20">
     <div class="mx-auto max-w-6xl">
-      <h2 class="text-center font-serif text-4xl font-bold sm:text-5xl">From women I've <em class="text-pink-deep">worked with</em></h2>
+      <h2 class="text-center font-serif text-4xl font-bold sm:text-5xl">From women I've <em>worked with</em></h2>
       <div class="mt-20 grid gap-x-7 gap-y-20 md:grid-cols-3">
         {results.map((r, i) => (
           <figure class:list={['relative flex flex-col rounded-[1.75rem] bg-white px-7 pb-7 pt-16 text-center shadow-[8px_8px_0_#d5b9db]', i === 1 ? 'md:rotate-1' : 'md:-rotate-1']}>
@@ -135,19 +142,18 @@ const notForYou = [
     </div>
   </section>
 
-  <section class="closing overflow-hidden bg-black pt-16 text-center text-white sm:pt-24">
+  <section class="closing bg-black pt-16 pb-8 text-center text-white sm:pt-24">
     <div class="px-6">
       <h2 class="font-serif text-5xl font-bold sm:text-7xl">Want in <em class="text-pink">first?</em></h2>
       <p class="mx-auto mt-5 max-w-md text-lg">Invitations go to the VIP list first, in early February 2027.</p>
       <a href="#join" class="btn-pink mt-8 !px-10 !py-4 !font-semibold">Join the VIP list ↑</a>
     </div>
-    <div class="mt-14 pb-6 font-serif text-[clamp(4rem,11vw,9rem)] text-white/20"><FooterMarquee /></div>
   </section>
 </Layout>
 
 <style>
   .closing {
-    background-image: radial-gradient(circle at 50% 30%, rgba(224, 64, 251, 0.35), transparent 55%);
+    background-image: radial-gradient(ellipse at 50% 42%, rgba(224, 64, 251, 0.35), transparent 58%);
   }
   .vip-hero {
     background-image: radial-gradient(circle at 18% 70%, rgba(224, 64, 251, 0.38), transparent 45%), radial-gradient(circle at 90% 0%, rgba(213, 185, 219, 0.22), transparent 40%);
