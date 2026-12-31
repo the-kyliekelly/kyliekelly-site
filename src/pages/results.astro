@@ -21,7 +21,7 @@ const snaps = [
   { name: 'Doctor Christiane', note: '3,000+ subs!', pos: 'right-[2%] bottom-[6%]', tilt: 4 },
 ].map((s) => ({ ...s, photo: photoOf(s.name) }));
 
-const winColours = ['bg-[#f7c8ff]', 'bg-[#eeffb0]', 'bg-[#e9d9ec]'];
+const winColours = ['bg-white border-2 border-black shadow-[9px_9px_0_#ee8bfd]', 'bg-black text-white shadow-[9px_9px_0_#e1ff6b]', 'bg-white border-2 border-black shadow-[9px_9px_0_#ee8bfd]'];
 const winTilts = [-2.5, 1.5, -1.5];
 const counts: Record<string, { to: number; suffix: string }> = {
   '2x': { to: 2, suffix: 'x' },
@@ -37,14 +37,14 @@ const stickers: Record<string, [string, string]> = {
   'Krystal': ['8', 'replies!'],
 };
 const looks = [
-  { band: 'bg-white', frame: 'bg-[#f7c8ff]', sticker: 'bg-[#eeffb0]', now: 'bg-[#f7c8ff]' },
-  { band: 'bg-[#e9d9ec]', frame: 'bg-white', sticker: 'bg-[#f7c8ff]', now: 'bg-[#eeffb0]' },
-  { band: 'bg-offwhite', frame: 'bg-[#eeffb0]', sticker: 'bg-[#e9d9ec]', now: 'bg-[#e9d9ec]' },
-  { band: 'bg-white', frame: 'bg-[#e9d9ec]', sticker: 'bg-[#f7c8ff]', now: 'bg-[#eeffb0]' },
-  { band: 'bg-[#e9d9ec]', frame: 'bg-[#f7c8ff]', sticker: 'bg-[#eeffb0]', now: 'bg-[#f7c8ff]' },
+  { band: 'bg-white', frame: 'bg-black', sticker: 'bg-[#ee8bfd]', now: 'bg-black text-white' },
+  { band: 'bg-[#f4f4f4]', frame: 'bg-black', sticker: 'bg-[#e1ff6b]', now: 'bg-black text-white' },
+  { band: 'bg-white', frame: 'bg-black', sticker: 'bg-[#ee8bfd]', now: 'bg-black text-white' },
+  { band: 'bg-[#f4f4f4]', frame: 'bg-black', sticker: 'bg-[#e1ff6b]', now: 'bg-black text-white' },
+  { band: 'bg-white', frame: 'bg-black', sticker: 'bg-[#ee8bfd]', now: 'bg-black text-white' },
 ];
 
-const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]', 'bg-offwhite'];
+const cardColours = ['bg-white shadow-[6px_6px_0_#ee8bfd]', 'bg-white', 'bg-black text-white', 'bg-white', 'bg-white shadow-[6px_6px_0_#e1ff6b]'];
 ---
 <Layout
   title="Results & Client Stories | Kylie Kelly"
@@ -78,7 +78,7 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
     </div>
   </section>
 
-  <div class="pastel">
+  <div class="ribbons-mono">
     <CrossingRibbons first={['FIRST SALES', 'MORE REPLIES', 'BIGGER LISTS', 'BOOKED OUT']} second={['NO DANCING ON REELS', 'NO ALGORITHM', 'MORE TIME OFFLINE']} />
   </div>
 
@@ -88,7 +88,7 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
       {wins.map((w, i) => (
         <li class={`pop tilt relative flex flex-col items-center text-center rounded-[28px] px-7 pt-20 pb-8 ${winColours[i]}`} style={`--tilt:${winTilts[i]}deg`}>
           <img src={w.photo} alt={w.name} width="128" height="128" class="absolute -top-14 h-32 w-32 rounded-full object-cover border-[6px] border-white shadow-lg" />
-          <p class="font-serif font-bold text-7xl leading-none mb-3 tabular-nums" data-count={counts[w.big]?.to} data-suffix={counts[w.big]?.suffix}>{w.big}</p>
+          <p class={`font-serif font-bold text-7xl leading-none mb-3 tabular-nums ${i === 1 ? 'text-[#e1ff6b]' : ''}`} data-count={counts[w.big]?.to} data-suffix={counts[w.big]?.suffix}>{w.big}</p>
           <p class="font-semibold uppercase tracking-wide text-sm leading-snug mb-5">{w.label}</p>
           <blockquote class="text-[15px] leading-relaxed mb-6">“{w.quote}”</blockquote>
           <p class="mt-auto font-serif italic font-semibold text-2xl leading-none">{w.name}</p>
@@ -101,7 +101,7 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   <!-- BEFORE AND NOW -->
   <div id="stories" class="scroll-mt-6">
     <div class="bg-black text-white text-center px-6 py-14">
-      <h2 class="text-4xl md:text-6xl font-bold">Before <em class="text-[#f7c8ff]">and now</em></h2>
+      <h2 class="text-4xl md:text-6xl font-bold">Before <em class="text-[#ee8bfd]">and now</em></h2>
     </div>
     {stories.map((s, i) => (
       <article class={`px-6 py-16 md:py-24 overflow-hidden ${looks[i].band}`}>
@@ -123,7 +123,7 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
               <blockquote class="font-typewriter text-[15px] leading-relaxed text-[#333]">“{s.before}”</blockquote>
             </div>
             <div class={`pop tilt relative rounded-[28px] px-7 pt-8 pb-6 md:ml-10 ${looks[i].now}`} style="--tilt:1.2deg">
-              <p class="absolute -top-4 left-6 bg-white text-[13px] uppercase tracking-[0.2em] font-semibold px-4 py-1.5 rounded-full shadow">Now 🎉</p>
+              <p class="absolute -top-4 left-6 bg-white text-black text-[13px] uppercase tracking-[0.2em] font-semibold px-4 py-1.5 rounded-full shadow">Now 🎉</p>
               {s.now.map((n) => <blockquote class="font-serif text-xl md:text-2xl leading-snug mb-4 last:mb-0">“{n}”</blockquote>)}
             </div>
           </div>
@@ -135,8 +135,8 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   <!-- VIDEOS -->
   <section class="bg-black text-white px-6 py-20 md:py-24">
     <div class="max-w-5xl mx-auto">
-      <h2 class="text-4xl md:text-6xl font-bold text-center mb-3">Hear it <em class="text-[#f7c8ff]">from them</em></h2>
-      <p class="font-serif italic font-semibold text-2xl text-center text-[#eeffb0] mb-14">press play!</p>
+      <h2 class="text-4xl md:text-6xl font-bold text-center mb-3">Hear it <em class="text-[#ee8bfd]">from them</em></h2>
+      <p class="font-serif italic font-semibold text-2xl text-center text-[#e1ff6b] mb-14">press play!</p>
       <ul class="grid gap-10 sm:grid-cols-3">
         {videos.map((v, i) => (
           <li class="pop tilt bg-white text-black p-3 pb-2 shadow-2xl mx-auto w-full max-w-[300px]" style={`--tilt:${[-3, 2, -1.5][i % 3]}deg`}>
@@ -157,7 +157,7 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
       <div class="flex flex-wrap justify-center gap-2 mb-12" role="group" aria-label="Show results by type">
         {groups.map((g, i) => (
           <button type="button" data-group={g} aria-pressed={i === 0 ? 'true' : 'false'}
-            class="rounded-full border-2 border-black px-5 py-2 text-sm font-semibold cursor-pointer transition-transform hover:-rotate-3 hover:bg-[#eeffb0] aria-pressed:bg-[#f7c8ff]">{g}</button>
+            class="rounded-full border-2 border-black px-5 py-2 text-sm font-semibold cursor-pointer transition-transform hover:-rotate-3 hover:bg-[#e1ff6b] aria-pressed:bg-[#ee8bfd]">{g}</button>
         ))}
       </div>
       <ul class="gap-6 sm:columns-2 lg:columns-3">
@@ -177,9 +177,9 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
   </section>
 
   <!-- CTA -->
-  <section class="relative overflow-hidden bg-[#e9d9ec] px-6 py-24 text-center">
-    <RotatingBadge text="YOUR TURN • YOUR TURN • YOUR TURN • " fill="#eeffb0" size={150} class="absolute top-4 right-[6%] max-md:hidden" />
-    <h2 class="text-5xl md:text-7xl font-bold mb-6">Want this to be <em>you?</em></h2>
+  <section class="relative overflow-hidden bg-white border-t-2 border-black px-6 py-24 text-center">
+    <RotatingBadge text="YOUR TURN • YOUR TURN • YOUR TURN • " fill="#e1ff6b" size={150} class="absolute top-4 right-[6%] max-md:hidden" />
+    <h2 class="text-5xl md:text-7xl font-bold mb-6">Want this to be <em class="text-pink">you?</em></h2>
     <p class="max-w-xl mx-auto mb-10 text-lg">Start free, join my email course or grab something from the shop.</p>
     <a href="/services" class="btn-primary pop-btn">Find your next step →</a>
   </section>
@@ -227,11 +227,11 @@ const cardColours = ['bg-white', 'bg-[#e9d9ec]', 'bg-[#f7c8ff]', 'bg-[#eeffb0]',
 
 <style>
   .snap, .tilt, .card { rotate: var(--tilt, 0deg); }
-  .pastel :global(.band-a) { background: #eeffb0; }
-  .pastel :global(.band-b) { background: #f7c8ff; color: #000; }
+  .ribbons-mono :global(.band-a) { background: #000; color: #fff; }
+  .ribbons-mono :global(.band-b) { background: #ee8bfd; color: #000; }
   .pop-btn { border: 2px solid #000; transition: translate 0.2s ease, rotate 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease; }
-  .pop-btn:hover, .pop-btn:focus-visible { opacity: 1; background: #f7c8ff; color: #000; translate: -3px -4px; rotate: -2deg; box-shadow: 6px 7px 0 #000; }
-  .pop-btn-lime:hover, .pop-btn-lime:focus-visible { background: #eeffb0; }
+  .pop-btn:hover, .pop-btn:focus-visible { opacity: 1; background: #ee8bfd; color: #000; translate: -3px -4px; rotate: -2deg; box-shadow: 6px 7px 0 #000; }
+  .pop-btn-lime:hover, .pop-btn-lime:focus-visible { background: #e1ff6b; }
   .pop-btn:active { translate: 0 0; box-shadow: 1px 1px 0 #000; }
   .pop { transition: translate 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.4s ease, scale 0.6s cubic-bezier(0.2, 1.4, 0.4, 1), rotate 0.3s ease; }
   .pop.wait { opacity: 0; translate: 0 40px; scale: 0.94; }
