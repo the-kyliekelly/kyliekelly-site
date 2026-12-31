@@ -1,21 +1,57 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import CrossingRibbons from '../components/CrossingRibbons.astro';
+import FooterMarquee from '../components/FooterMarquee.astro';
 ---
 <Layout title="You're on the VIP list | Kylie Kelly" noindex bare>
-  <section class="bg-offwhite px-6 py-20 sm:py-28">
-    <div class="mx-auto max-w-2xl">
-      <h1 class="font-serif text-4xl sm:text-5xl">You're on the VIP list <em class="text-pink">🎉</em></h1>
-      <p class="mt-6 text-lg">Here's what happens next:</p>
-      <ol class="mt-5 list-decimal space-y-4 pl-5 text-lg">
-        <li><strong>Now:</strong> check your inbox for a welcome email from me (peek in spam or promotions too). Hit reply to it, I'd love to hear from you.</li>
-        <li class="hidden" data-call-yes><strong>In January:</strong> you said yes to a research call, so I'll email you to find a time.</li>
-        <li><strong>Early February 2027:</strong> VIP invitations to join go out, before anyone else gets them.</li>
-        <li><strong>March 2027:</strong> the Inner Circle opens.</li>
+  <section class="thanks-glow bg-black px-6 py-14 text-center text-white sm:py-20">
+    <img src="/images/about/kylie-disco.jpg" width="560" height="840" alt="Kylie holding up a disco ball with a drink in hand" class="mx-auto w-52 rounded-t-full border-4 border-pink sm:w-64" />
+    <p class="mt-8 text-xs font-semibold uppercase tracking-[0.25em] text-[#d4ff3a]">✦ Inner Circle ✦</p>
+    <h1 class="mx-auto mt-4 max-w-3xl font-serif text-[clamp(2.6rem,7vw,5rem)] font-bold leading-[1.05] text-balance">You're on the <em class="text-pink">VIP list</em> 🎉</h1>
+  </section>
+
+  <CrossingRibbons first={['INNER CIRCLE', 'VIP LIST', 'MARCH 2027']} />
+
+  <section class="bg-[#f1e6f3] px-6 py-16 sm:py-20">
+    <div class="mx-auto max-w-5xl">
+      <h2 class="text-center font-serif text-4xl font-bold sm:text-5xl">Here's what happens <em class="text-pink-deep">next</em></h2>
+      <ol class="relative mt-12 grid gap-10 before:absolute before:bottom-3 before:left-[11px] before:top-3 before:w-0.5 before:bg-black md:auto-cols-fr md:grid-flow-col md:gap-8 md:before:bottom-auto md:before:left-3 md:before:right-3 md:before:h-0.5 md:before:w-auto">
+        <li class="relative pl-10 md:pl-0 md:pt-12">
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-2 border-black bg-[#d4ff3a]" aria-hidden="true"></span>
+          <strong class="block font-serif text-2xl font-bold">Now</strong>
+          <span class="mt-2 block">Check your inbox for a welcome email from me (peek in spam or promotions too). Hit reply to it, I'd love to hear from you.</span>
+        </li>
+        <li class="relative hidden pl-10 md:pl-0 md:pt-12" data-call-yes>
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-2 border-black bg-[#d4ff3a]" aria-hidden="true"></span>
+          <strong class="block font-serif text-2xl font-bold">In January</strong>
+          <span class="mt-2 block">You said yes to a research call, so I'll email you to find a time.</span>
+        </li>
+        <li class="relative pl-10 md:pl-0 md:pt-12">
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-2 border-black bg-[#d4ff3a]" aria-hidden="true"></span>
+          <strong class="block font-serif text-2xl font-bold">Early February 2027</strong>
+          <span class="mt-2 block">VIP invitations to join go out, before anyone else gets them.</span>
+        </li>
+        <li class="relative pl-10 md:pl-0 md:pt-12">
+          <span class="absolute left-0 top-0 h-6 w-6 rounded-full border-2 border-black bg-[#d4ff3a]" aria-hidden="true"></span>
+          <strong class="block font-serif text-2xl font-bold">March 2027</strong>
+          <span class="mt-2 block">The Inner Circle opens.</span>
+        </li>
       </ol>
-      <p class="mt-8">Cheering you on always,<br />Kylie x</p>
     </div>
   </section>
+
+  <section class="thanks-glow overflow-hidden bg-black pt-16 text-center text-white">
+    <p class="px-6 font-serif text-3xl font-bold sm:text-4xl">Cheering you on always,<br />Kylie x</p>
+    <div class="mt-10 pb-6 font-serif text-[clamp(4rem,11vw,9rem)] text-white/20"><FooterMarquee /></div>
+  </section>
+
   <script>
     if (new URLSearchParams(location.search).get('call') === 'yes') document.querySelector('[data-call-yes]')?.classList.remove('hidden');
   </script>
 </Layout>
+
+<style>
+  .thanks-glow {
+    background-image: radial-gradient(circle at 50% 25%, rgba(224, 64, 251, 0.35), transparent 55%);
+  }
+</style>
