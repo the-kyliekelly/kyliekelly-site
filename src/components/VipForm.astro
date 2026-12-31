@@ -1,0 +1,115 @@
+---
+// The VIP list sign-up form. Posts to /api/vip. Same Cloudflare Turnstile check as the other sign-up forms.
+const TURNSTILE_SITE_KEY = '0x4AAAAAAF6sbZzxdQlcet6q';
+const ranges = ['US$1k to US$3k', 'US$3k to US$5k', 'US$5k to US$10k', 'US$10k to US$20k', 'Over US$20k'];
+const now = ['Under US$1k', ...ranges];
+const field = 'mt-1.5 block w-full rounded-2xl border border-black/20 bg-white px-4 py-3 text-base font-normal text-black outline-none focus:border-pink focus:ring-4 focus:ring-pink/25';
+const label = 'block text-sm font-semibold';
+---
+<div id="join" class="scroll-mt-4 rounded-[1.75rem] border border-black/10 bg-white p-6 shadow-[0_20px_60px_rgba(0,0,0,0.10)] sm:p-8" data-vip data-sitekey={TURNSTILE_SITE_KEY}>
+  <h2 class="font-serif text-3xl italic">Join the VIP list</h2>
+  <form novalidate action="/api/vip" method="post" class="mt-5 space-y-4" data-vip-form aria-label="Join the Inner Circle VIP list">
+    <label class={label}>First name
+      <input class={field} type="text" name="firstName" maxlength="120" autocomplete="given-name" required />
+    </label>
+    <label class={label}>Email
+      <input class={field} type="email" name="email" maxlength="200" autocomplete="email" inputmode="email" required />
+    </label>
+    <label class={label}>What kind of business do you run?
+      <input class={field} type="text" name="business" maxlength="200" required />
+    </label>
+    <label class={label}>Current monthly revenue
+      <select class={field} name="revenue" required>
+        <option value="">Choose one</option>
+        {now.map((r) => <option>{r}</option>)}
+      </select>
+    </label>
+    <label class={label}>What do you want it to be in 12 months?
+      <select class={field} name="goal" required>
+        <option value="">Choose one</option>
+        {ranges.map((r) => <option>{r}</option>)}
+      </select>
+    </label>
+    <label class={label}>What's the main thing in your way? <span class="font-normal text-muted">(optional)</span>
+      <textarea class={field} name="obstacle" rows="3" maxlength="2000"></textarea>
+    </label>
+    <fieldset>
+      <legend class={label}>Would you do a short research call?</legend>
+      <div class="mt-2 flex gap-6">
+        <label class="flex items-center gap-2"><input type="radio" name="call" value="yes" class="h-4 w-4 accent-[#e040fb]" required /> Yes</label>
+        <label class="flex items-center gap-2"><input type="radio" name="call" value="no" class="h-4 w-4 accent-[#e040fb]" /> No</label>
+      </div>
+    </fieldset>
+    <input type="text" name="website" maxlength="200" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <div data-vip-ts></div>
+    <button type="submit" class="btn-pink w-full !py-4 !font-semibold disabled:opacity-70" data-vip-submit>Put me on the VIP list →</button>
+    <p class="text-xs leading-relaxed text-muted">By signing up you're joining my email list, so I'll email you about the Inner Circle and my other goodies. You can unsubscribe any time. <a class="underline" href="/privacy-policy#privacy">Privacy Policy</a></p>
+    <p class="hidden text-sm font-semibold text-[#b3261e]" role="alert" data-vip-error></p>
+  </form>
+</div>
+
+<script>
+  import { turnstileFor } from '../scripts/turnstile';
+
+  const root = document.querySelector<HTMLElement>('[data-vip]');
+  if (root) {
+    const form = root.querySelector<HTMLFormElement>('[data-vip-form]')!;
+    const button = root.querySelector<HTMLButtonElement>('[data-vip-submit]')!;
+    const errorBox = root.querySelector<HTMLElement>('[data-vip-error]')!;
+    const check = turnstileFor(root.querySelector<HTMLElement>('[data-vip-ts]')!, root.dataset.sitekey ?? '');
+    const shownAt = Date.now();
+    let sending = false;
+    const missing = 'Please fill in everything except the optional box, with a valid email address.';
+
+    form.addEventListener('focusin', () => check.prepare(), { once: true });
+
+    const showError = (message: string) => {
+      errorBox.textContent = message;
+      errorBox.classList.remove('hidden');
+    };
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (sending) return;
+      errorBox.classList.add('hidden');
+
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+      const needed = ['firstName', 'email', 'business', 'revenue', 'goal', 'call'];
+      if (needed.some((k) => !String(data[k] ?? '').trim()) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email.trim())) {
+        showError(missing);
+        return;
+      }
+
+      sending = true;
+      button.disabled = true;
+      try {
+        const token = await check.getToken();
+        if (!token) {
+          showError("I couldn't confirm you're human just now. Please try again.");
+          check.reset();
+          return;
+        }
+        const response = await fetch('/api/vip', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...data, token, elapsed: Date.now() - shownAt }),
+        });
+        const result = await response.json().catch(() => ({ ok: false }));
+        if (result && result.ok) {
+          window.location.assign(`/vip-thank-you?call=${data.call}`);
+          return;
+        }
+        if (result && result.error === 'captcha') showError("That check didn't go through. Please try again.");
+        else if (result && result.error === 'missing-fields') showError(missing);
+        else showError('Something went wrong. Please try again in a moment.');
+        check.reset();
+      } catch {
+        showError('Something went wrong. Please try again in a moment.');
+        check.reset();
+      } finally {
+        sending = false;
+        button.disabled = false;
+      }
+    });
+  }
+</script>

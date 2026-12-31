@@ -1,0 +1,91 @@
+---
+import Layout from '../layouts/Layout.astro';
+import VipForm from '../components/VipForm.astro';
+
+const perks = [
+  ['The details first.', "You'll hear from me before I share the Inner Circle with everyone else."],
+  ['First go at joining.', 'Invitations go to the VIP list first, in early February 2027.'],
+  ['A say in what goes into it.', "If you're up for a short research call, I'd love to hear what you need."],
+];
+// Real client quotes, word for word as already published on this site (src/data/testimonials.json).
+const results = [
+  { quote: "I have close to 500 people on my email list AND I've just gotten two course sales! In 2 months, I have had more success with this than I did in 5 years of blogging & waiting passively for subscribers (& income) to find me!", name: 'Vanessa R.' },
+  { quote: "I've gone from 45 to currently just under 800 active subscribers in less than a month!", name: 'Amy G.' },
+  { quote: 'If you want a coach who’s going to show up, tell you the truth, push you, support you, and actually help you make money ... Kylie is it.', name: 'Julie B.' },
+];
+const forYou = [
+  "You've made something to sell and people have paid you for it",
+  "You've started an email list, even if it's a small one",
+  'You love cheering other women on and sharing what you know',
+  "You'll take the next step before it's perfect",
+  'You want to grow without needing social media',
+];
+const notForYou = [
+  "You haven't made your first sale yet",
+  "You're after 1:1 coaching (this is a group)",
+  'You want someone to do it all for you',
+  'You mainly want a social media strategy',
+  "You're not ready to give it 12 months",
+];
+---
+<Layout
+  title="Join the Inner Circle VIP list | Kylie Kelly"
+  description="For coaches, course creators and service providers who want to be seen and make more sales without needing social media. The Inner Circle opens in March 2027."
+  noindex
+  bare
+>
+  <section class="bg-offwhite px-6 py-10 sm:py-16">
+    <div class="mx-auto grid max-w-6xl gap-x-14 gap-y-8 lg:grid-cols-[1.1fr_0.9fr] lg:grid-rows-[auto_1fr] lg:items-start">
+      <div class="lg:col-start-1 lg:row-start-1">
+        <p class="text-xs font-semibold uppercase tracking-[0.25em] text-pink-deep">For coaches, course creators and service providers</p>
+        <h1 class="mt-4 font-serif text-[clamp(2.25rem,5vw,3.9rem)] leading-[1.05] text-balance">Let's get you <em class="text-pink">seen and selling</em>, without needing social media.</h1>
+        <a href="#join" class="btn-primary mt-6 lg:!hidden">Join the VIP list ↓</a>
+      </div>
+
+      <div class="lg:col-start-2 lg:row-start-1 lg:row-span-2">
+        <VipForm />
+      </div>
+
+      <div class="lg:col-start-1 lg:row-start-2">
+        <p class="text-lg">I'm putting together the Inner Circle: a small group for women who want me in their corner for a WHOLE year. We'll work on getting you seen, working out what to focus on next and selling what you've made.</p>
+        <p class="mt-4 text-lg">It opens in March 2027. Think deeper support, actual implementation and a small group of women doing it alongside you, plus every course in my shop while you're in (including the new ones I create along the way 🎉).</p>
+
+        <h2 class="mt-10 font-serif text-3xl">What you get on the <em class="text-pink">VIP list</em></h2>
+        <ul class="mt-5 space-y-4">
+          {perks.map(([title, text]) => (
+            <li class="flex gap-3"><span class="text-pink" aria-hidden="true">✦</span><span><strong>{title}</strong> {text}</span></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 py-16">
+    <div class="mx-auto max-w-6xl">
+      <h2 class="text-center font-serif text-3xl sm:text-4xl">From women I've <em class="text-pink">worked with</em></h2>
+      <div class="mt-10 grid gap-6 md:grid-cols-3">
+        {results.map((r) => (
+          <figure class="flex flex-col justify-between rounded-[1.75rem] bg-offwhite p-7">
+            <blockquote class="font-serif text-lg italic leading-relaxed">“{r.quote}”</blockquote>
+            <figcaption class="mt-5 text-sm font-semibold uppercase tracking-widest">{r.name}</figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="mx-auto mt-6 max-w-2xl text-center text-xs text-muted">These are from women who've worked with me before, in their own words. The Inner Circle is new, so nobody has results from it yet. Your results depend on your business, your offer, your list and the work you put in, so I can't promise you the same results or any particular income. <a class="underline" href="/disclaimer">Disclaimer</a></p>
+    </div>
+  </section>
+
+  <section class="bg-black px-6 py-16 text-white">
+    <div class="mx-auto grid max-w-5xl gap-12 md:grid-cols-2">
+      <div>
+        <h2 class="font-serif text-3xl italic text-pink">This is for you if</h2>
+        <ul class="mt-5 space-y-3">{forYou.map((t) => <li class="flex gap-3"><span class="text-pink" aria-hidden="true">✓</span>{t}</li>)}</ul>
+      </div>
+      <div>
+        <h2 class="font-serif text-3xl italic">This isn't for you if</h2>
+        <ul class="mt-5 space-y-3 text-warmgray">{notForYou.map((t) => <li class="flex gap-3"><span aria-hidden="true">✕</span>{t}</li>)}</ul>
+      </div>
+    </div>
+    <p class="mt-12 text-center"><a href="#join" class="btn-pink">Join the VIP list ↑</a></p>
+  </section>
+</Layout>

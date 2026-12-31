@@ -1,0 +1,21 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+<Layout title="You're on the VIP list | Kylie Kelly" noindex bare>
+  <section class="bg-offwhite px-6 py-20 sm:py-28">
+    <div class="mx-auto max-w-2xl">
+      <h1 class="font-serif text-4xl sm:text-5xl">You're on the VIP list <em class="text-pink">🎉</em></h1>
+      <p class="mt-6 text-lg">Here's what happens next:</p>
+      <ol class="mt-5 list-decimal space-y-4 pl-5 text-lg">
+        <li><strong>Now:</strong> check your inbox for a welcome email from me (peek in spam or promotions too). Hit reply to it, I'd love to hear from you.</li>
+        <li class="hidden" data-call-yes><strong>In January:</strong> you said yes to a research call, so I'll email you to find a time.</li>
+        <li><strong>Early February 2027:</strong> VIP invitations to join go out, before anyone else gets them.</li>
+        <li><strong>March 2027:</strong> the Inner Circle opens.</li>
+      </ol>
+      <p class="mt-8">Cheering you on always,<br />Kylie x</p>
+    </div>
+  </section>
+  <script>
+    if (new URLSearchParams(location.search).get('call') === 'yes') document.querySelector('[data-call-yes]')?.classList.remove('hidden');
+  </script>
+</Layout>
