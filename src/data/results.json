@@ -93,7 +93,8 @@
     },
     {
       "name": "Leanne",
-      "src": "/videos/results/leanne.mp4"
+      "src": "/videos/results/leanne.mp4",
+      "poster": "/videos/results/leanne.jpg"
     }
   ],
   "wall": [

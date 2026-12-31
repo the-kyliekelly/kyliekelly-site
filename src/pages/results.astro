@@ -143,8 +143,8 @@ const cardColours = ['bg-white shadow-[6px_6px_0_#ee8bfd]', 'bg-white', 'bg-blac
       <ul class="grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7">
         {videos.map((v, i) => (
           <li class="pop tilt bg-white text-black p-3 pb-2 shadow-2xl mx-auto w-full max-w-[300px]" style={`--tilt:${[-3, 2, -1.5, 2.5][i % 4]}deg`}>
-            <video controls playsinline preload="metadata" class="w-full aspect-[3/4] bg-black object-cover" aria-label={`Video from ${v.name}`}>
-              <source src={`${v.src}#t=0.5`} type="video/mp4" />
+            <video controls playsinline preload="metadata" poster={(v as { poster?: string }).poster} class="w-full aspect-[3/4] bg-black object-cover" aria-label={`Video from ${v.name}`}>
+              <source src={'poster' in v ? v.src : `${v.src}#t=0.5`} type="video/mp4" />
             </video>
             <p class="font-serif italic font-semibold text-2xl text-center pt-2">{v.name}</p>
           </li>
