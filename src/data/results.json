@@ -9,20 +9,20 @@
       "photo": "/images/results/laura-a-35e30698.webp"
     },
     {
-      "name": "Doctor Christiane",
-      "tagline": "Business & Wellness Coach | Author",
-      "big": "3,000+",
-      "label": "new email subscribers",
-      "quote": "Growing my email list by 3,000+ subscribers, while becoming more confident and consistent with my weekly emails!",
-      "photo": "/images/results/doctor-christiane-0206a5af.webp"
+      "name": "Allison Hardy",
+      "tagline": "Email Marketing Strategist",
+      "big": "10,000+",
+      "label": "email subscribers, by hosting her own bundles",
+      "quote": "As a direct result of the bundle, more enrollments have come 100%.",
+      "photo": "/images/results/allison-hardy.webp"
     },
     {
-      "name": "Dr. Carly Finseth",
-      "tagline": "Founder & Creative Educator @ Cozy Writing Co.",
-      "big": "1,200+",
-      "label": "subscribers on her first list, up from basically six",
-      "quote": "Using what she taught me, I grew my first list from basically six people to over 1,200. Then I started a brand-new list and hit 100+ sign-ups in under a month… with a 65% open rate and a 14.5% CTR. Absolutely wild.",
-      "photo": "/images/results/dr-carly-finseth-a0f7a3a6.webp"
+      "name": "Julie C Butler",
+      "tagline": "Virtual Summit Coach",
+      "big": "3x",
+      "label": "last month’s income, less than two months in",
+      "quote": "Nothing seemed to be working, and I was this close to giving up. …the results speak for themselves. I’ve already tripled last month’s income.",
+      "photo": "/images/results/julie-c-butler-c94c23bc.webp"
     }
   ],
   "stories": [
@@ -46,16 +46,6 @@
         "as a result of learning from her and joining some of the collabs that she's shared, my email list has grown from those 49 people to nearly 400 people as of writing this note."
       ],
       "photo": "/images/results/rachel-gaddis-6312a835.webp"
-    },
-    {
-      "name": "Julie C Butler",
-      "tagline": "Virtual Summit Coach",
-      "headline": "Tripled last month’s income",
-      "before": "I was honestly discouraged and exhausted. Nothing seemed to be working, and I was this close to giving up.",
-      "now": [
-        "…the results speak for themselves. I’ve already tripled last month’s income."
-      ],
-      "photo": "/images/results/julie-c-butler-c94c23bc.webp"
     },
     {
       "name": "Vanessa Ruiz",
@@ -116,6 +106,15 @@
       "photo": "/images/results/amy-grace-a78aecbf.webp"
     },
     {
+      "name": "Dr. Carly Finseth",
+      "tagline": "Founder & Creative Educator @ Cozy Writing Co.",
+      "groups": [
+        "List growth"
+      ],
+      "quote": "Using what she taught me, I grew my first list from basically six people to over 1,200. Then I started a brand-new list and hit 100+ sign-ups in under a month… with a 65% open rate and a 14.5% CTR. Absolutely wild.",
+      "photo": "/images/results/dr-carly-finseth-a0f7a3a6.webp"
+    },
+    {
       "name": "Laurel Vines",
       "tagline": "Brand and Showit Web Designer",
       "groups": [
@@ -142,6 +141,15 @@
       ],
       "quote": "When we started I told her I had a 3/10 in confidence when it came to email - now... I'm at a 9/10 🤯 I have gone from not knowing what to send, to having a doable emailing routine I feel SO confident about!",
       "photo": "/images/results/debra-verrall-00661d7f.webp"
+    },
+    {
+      "name": "Doctor Christiane",
+      "tagline": "Business & Wellness Coach | Author",
+      "groups": [
+        "List growth"
+      ],
+      "quote": "Growing my email list by 3,000+ subscribers, while becoming more confident and consistent with my weekly emails!",
+      "photo": "/images/results/doctor-christiane-0206a5af.webp"
     },
     {
       "name": "Tara Kuchta",
