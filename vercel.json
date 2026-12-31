@@ -633,6 +633,8 @@
     }
   ],
   "headers": [
+    { "source": "/vip", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
+    { "source": "/vip-thank-you", "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow" }] },
     {
       "source": "/(.*)",
       "headers": [
