@@ -18,13 +18,15 @@ const label = 'block text-sm font-semibold';
     <label class={label}>What kind of business do you run?
       <input class={field} type="text" name="business" maxlength="200" required />
     </label>
-    <p id="vip-revenue-note" class="text-sm leading-snug text-black/70">There's no minimum. You might be building this around a 9-to-5, and that's fine. I just want to know where you're starting from.</p>
-    <label class={label}>Current monthly revenue
-      <select class={field} name="revenue" required aria-describedby="vip-revenue-note">
-        <option value="">Choose one</option>
-        {now.map((r) => <option>{r}</option>)}
-      </select>
-    </label>
+    <div>
+      <label class={label}>Current monthly revenue
+        <select class={field} name="revenue" required aria-describedby="vip-revenue-note">
+          <option value="">Choose one</option>
+          {now.map((r) => <option>{r}</option>)}
+        </select>
+      </label>
+      <p id="vip-revenue-note" class="mt-2 text-sm leading-snug text-black/70">There's no minimum. You might be building this around a 9-to-5, and that's fine. I just want to know where you're starting from.</p>
+    </div>
     <label class={label}>What do you want it to be in 12 months?
       <select class={field} name="goal" required>
         <option value="">Choose one</option>
