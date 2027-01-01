@@ -88,19 +88,6 @@ const notForYou = [
       </div>
     </div>
 
-    <div class="mx-auto mt-16 max-w-5xl rounded-[2rem] bg-offwhite px-6 py-12 text-center text-black shadow-[14px_14px_0_#e040fb] sm:px-10 sm:py-14">
-      <h2 class="font-serif text-4xl font-bold sm:text-6xl">Why <em class="text-pink">me?</em></h2>
-      <ul class="mt-10 grid gap-10 sm:grid-cols-3 sm:gap-0 sm:divide-x sm:divide-black/15">
-        {proof.map(([num, label]) => (
-          <li class="sm:px-6">
-            <span class="block whitespace-nowrap font-serif text-6xl font-bold text-black lg:text-7xl">{num}</span>
-            <span class="mx-auto mt-4 block max-w-[16rem]">{label}</span>
-          </li>
-        ))}
-      </ul>
-      <p class="mt-10 text-xs text-black/60">The six figures is revenue, before expenses. These are my own results, so I can't promise you the same.</p>
-    </div>
-
     <div class="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-2">
       {inside.map(([title, items]) => (
         <div class="rounded-[2rem] border border-black/10 bg-white p-8 shadow-[10px_10px_0_#d5b9db]">
@@ -112,6 +99,19 @@ const notForYou = [
       ))}
     </div>
     <p class="mx-auto mt-12 max-w-2xl text-center text-xl leading-relaxed">Plus every course in my shop while you're in (including the new ones I create along the way 🎉). It opens in March 2027!</p>
+  </section>
+
+  <section class="vip-hero bg-black px-6 py-8 text-center text-white">
+    <h2 class="font-sans text-xs font-semibold uppercase tracking-[0.3em] text-[#e1ff6b]">Why me?</h2>
+    <ul class="mx-auto mt-5 grid max-w-5xl items-start gap-6 md:grid-cols-3">
+      {proof.map(([num, label]) => (
+        <li>
+          <span class="block whitespace-nowrap font-serif text-4xl font-bold sm:text-5xl">{num}</span>
+          <span class="mx-auto mt-2 block max-w-[15rem] text-sm leading-snug">{label}</span>
+        </li>
+      ))}
+    </ul>
+    <p class="mx-auto mt-6 max-w-3xl text-[11px] text-white/70">The six figures is revenue, before expenses. These are my own results, so I can't promise you the same.</p>
   </section>
 
   <section class="bg-[#f1e6f3] px-6 py-16 sm:py-20">
