@@ -20,8 +20,8 @@ const results = [
   { quote: 'If you want a coach who’s going to show up, tell you the truth, push you, support you, and actually help you make money, Kylie is it.', name: 'Julie B.', photo: juliePhoto },
 ];
 const inside = [
-  ['To keep you moving', ['A live 90-minute hot seat every month', 'A new recorded training every month', 'A review day every month for your sales page, email or checkout', 'A planning day once a quarter', "Every course in my shop while you're in (including the new ones I create along the way 🎉)"]],
-  ['To get you seen', ['A guest spot on my podcast, The Email Growth Show', 'Warm introductions from me', 'Priority in my bundles', 'Collab swaps with the other women in the circle', 'Help with your PR pitches and features']],
+  ['To keep you moving:', ['A live 90-minute hot seat every month', 'A new recorded training every month', 'A review day every month for your sales page, email or checkout', 'A planning day once a quarter', "Every course in my shop while you're in (including the new ones I create along the way 🎉)"]],
+  ['To get you seen:', ['A guest spot on my podcast, The Email Growth Show', 'Warm introductions from me', 'Priority in my bundles', 'Collab swaps with the other women in the circle', 'Help with your PR pitches and features']],
 ] as const;
 // Kylie's own numbers, worded as on the Services and Meet Kylie pages.
 const proof = [
@@ -90,7 +90,7 @@ const notForYou = [
 
     <div class="mx-auto mt-16 grid max-w-5xl gap-8 md:grid-cols-2">
       {inside.map(([title, items]) => (
-        <div class="rounded-[2rem] border border-black/10 bg-white p-8 shadow-[10px_10px_0_#000]">
+        <div class="rounded-[2rem] border border-black/10 bg-white p-8 shadow-[10px_10px_0_#e040fb]">
           <h2 class="font-serif text-3xl font-bold">{title}</h2>
           <ul class="mt-6 space-y-4 text-lg">
             {items.map((t) => <li class="flex gap-3"><span class="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#d4ff3a] text-sm font-bold" aria-hidden="true">✓</span>{t}</li>)}
@@ -100,7 +100,8 @@ const notForYou = [
     </div>
     <div class="mx-auto mt-14 max-w-3xl text-center">
       <p class="font-serif text-4xl font-bold sm:text-5xl">Six founding <em>spots</em></p>
-      <p class="mt-4 text-xl leading-relaxed">US$6,000 for the year, or US$500 a month. <span class="block">We start 1 March 2027.</span></p>
+      <p class="mt-4 text-xl leading-relaxed">$6k for the year, or $500 p/m. <span class="block">We start 1 March 2027.</span></p>
+      <p class="mt-2 text-sm text-black/60">Prices in USD.</p>
     </div>
   </section>
 
